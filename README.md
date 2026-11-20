@@ -7,11 +7,11 @@ This repository documents the development of the arm across **Generation 1 → G
 ## Overview  
 Robo-Arm is a compact, low-cost robotic arm prototype. The design draws on ideas from:
 
-**Al-Fahaam, Davis & Nefti-Meziani (2020)**  
-*Design and Control of a Multi-Material Soft Robotic Arm With Embedded Fabric Sensors*  
+**Abdul Wahit, Ahmad, Marhaban, Wada & Izhar (2020)**  
+*3D Printed Robot Hand Structure Using Four-Bar Linkage Mechanism for Prosthetic Application*  
 https://www.mdpi.com/1424-8220/20/15/4174
 
-I reverse-engineered aspects of the paper’s geometry—not the soft robotic materials—to understand how motion can be made more efficient through **mechanical advantage**, **distributed motion**, and **linkage ratios**.  
+I reverse-engineered aspects of the paper’s four-bar finger geometry to understand how motion can be made more efficient through **mechanical advantage**, **distributed motion**, and **linkage ratios**.  
 The goal was to replicate the efficiency principles using rigid 3D-printed parts and hobby-grade actuators.
 
 ---
@@ -114,4 +114,4 @@ This project shows how mechanical optimisation and thoughtful geometry can drama
 ---
 
 ## Reference  
-Al-Fahaam, H., Davis, S., & Nefti-Meziani, S. (2020). *Design and Control of a Multi-Material Soft Robotic Arm With Embedded Fabric Sensors.* Sensors, 20(15), 4174. https://www.mdpi.com/1424-8220/20/15/4174
+Abdul Wahit, M. A., Ahmad, S. A., Marhaban, M. H., Wada, C., & Izhar, L. I. (2020). *3D Printed Robot Hand Structure Using Four-Bar Linkage Mechanism for Prosthetic Application.* Sensors, 20(15), 4174. https://www.mdpi.com/1424-8220/20/15/4174
