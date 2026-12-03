@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hand 2 check</title>
+<style>
+  :root { --bg:#f6f6f4; --card:#fff; --fg:#1b1b1f; --muted:#62626c; --line:#dcdcd6; --acc:#c2185b; --warn:#9a5b00; --warnbg:#fff4dd; --good:#1b7f3b; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#17171a; --card:#1f1f24; --fg:#f0f0f2; --muted:#9a9aa6; --line:#33333b; --acc:#ff6fb1; --warn:#ffcf7a; --warnbg:#2c2416; --good:#6fdc8c; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.55 "Segoe UI", system-ui, sans-serif; }
+  main { max-width: 940px; margin: 0 auto; padding: 32px 16px 80px; }
+  h1 { font-size: 32px; margin: 0 0 4px; }
+  h2 { font-size: 21px; margin: 42px 0 10px; padding-top: 12px; border-top: 3px solid var(--acc); }
+  h3 { font-size: 17px; margin: 22px 0 6px; }
+  p.lead { color: var(--muted); margin-top: 0; }
+  nav { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px 16px; margin: 18px 0; font-size: 15px; columns: 2; }
+  nav a { color: var(--acc); text-decoration: none; display: block; }
+  @media (max-width: 600px) { nav { columns: 1; } }
+  .wrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; background: var(--card); font-size: 15px; margin: 8px 0 14px; }
+  th, td { border: 1px solid var(--line); padding: 7px 10px; text-align: left; vertical-align: top; }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .note { background: var(--warnbg); color: var(--warn); border-left: 4px solid currentColor; padding: 10px 14px; margin: 12px 0; }
+  .fig { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 12px; margin: 10px 0 16px; }
+  .fig.dark { background: #17171a; }
+  .fig svg, .fig img, .fig video { width: 100%; height: auto; display: block; }
+  .cap { color: var(--muted); font-size: 14px; margin: -8px 0 16px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; }
+  .grid img { width: 100%; border-radius: 8px; border: 1px solid var(--line); display: block; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 12px 0; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px; }
+  .card p { margin: 6px 0 0; color: var(--muted); font-size: 14px; }
+  .big { font-size: 30px; font-weight: 700; color: var(--acc); line-height: 1.1; }
+  .sw { display:inline-block; width: 14px; height: 14px; border-radius: 3px; border: 1px solid #888; vertical-align: -2px; margin-right: 6px; }
+  code { background: var(--card); border: 1px solid var(--line); padding: 1px 5px; border-radius: 4px; font-size: 14px; }
+</style>
+</head>
+<body>
+<main>
+<p style="background:#fff4dd;color:#7a4a00;border-left:4px solid #c88a00;padding:10px 14px;margin:0 0 16px">Archived working page, kept as it was on 2 Dec 2026. The current write-up is the <a href="../design.html">finger design page</a> and the plan and status are on the <a href="../index.html">main page</a>.</p>
+<h1>Hand 2 check</h1>
+<p class="lead">Renders, open-and-close motion, kinematics, link forces, FEA and the thumb layout for the Iteration 6 <code>Hand 2.SLDASM</code>. Updated 2 Dec 2026 from a fresh export taken at 3:15 pm, after the middle and pinky changes. The palm is left out because it isn't finished. The assembly was opened read-only and closed without saving, so no SolidWorks file was changed.</p>
+
+<nav>
+<a href="#changes">What changed since last night</a><a href="#motion">Open and close</a><a href="#renders">Renders</a><a href="#closing">How far each finger closes</a>
+<a href="#lengths">Bone and link lengths</a><a href="#forces">Link forces</a><a href="#fea">Link FEA</a><a href="#thumb">Thumb with LA-WR actuators</a>
+<a href="#files">Files</a><a href="status.html">Scope and status &rarr;</a>
+</nav>
+
+<div class="cards">
+  <div class="card"><div class="big">95&deg;</div><p>Middle-finger knuckle at full travel now, with 0.9 mm of stroke spare. It was 77&deg; last night.</p></div>
+  <div class="card"><div class="big">26.1 mm</div><p>New middle phalanx on the middle finger (human average 26.3). The pinky's is now 18.2 mm (average 18.1).</p></div>
+  <div class="card"><div class="big">35 N</div><p>Fingertip load at which the middle finger's LinkPIP holes reach PLA yield (model). The longer finger loads its links about 28% harder.</p></div>
+</div>
+
+<h2 id="changes">What changed since last night</h2>
+<div class="wrap"><table>
+<tr><th>Part</th><th>1 Dec export</th><th>2 Dec export</th><th>Effect</th></tr>
+<tr><td>Middle finger, middle phalanx (new configs <i>Middle L/R</i>)</td><td class="n">22.1 mm</td><td class="n">26.1 mm</td><td>Human proportion; 5.4 mm more reach</td></tr>
+<tr><td>Middle finger, LinkDIP (config <i>Middle</i>)</td><td class="n">20.0 mm</td><td class="n">24.0 mm</td><td>Keeps the DIP coupling with the longer phalanx</td></tr>
+<tr><td>Middle finger, distal (config <i>middle</i>)</td><td>shared</td><td>own config</td><td>Same 7.0 mm crank</td></tr>
+<tr><td>Middle actuator rear pivot, behind the knuckle</td><td class="n">96.3 mm</td><td class="n">92.8 mm</td><td>Now closes fully; see the next section</td></tr>
+<tr><td>Pinky, middle phalanx (configs <i>Pinky L/R</i>)</td><td class="n">22.1 mm</td><td class="n">18.2 mm</td><td>Human proportion</td></tr>
+<tr><td>Pinky, LinkDIP (config <i>Pinky</i>)</td><td class="n">20.0 mm</td><td class="n">16.0 mm</td><td>Matches the shorter phalanx</td></tr>
+<tr><td>Index and ring</td><td colspan="2">unchanged</td><td>Numbers agree with last night to 0.1 mm</td></tr>
+</table></div>
+<p>Each change was read back from the pin holes in the exported meshes, not from the SolidWorks dimensions.</p>
+
+<h2 id="motion">Open and close</h2>
+<div class="fig dark"><video src="../../renders/hand2/hand2-open-close.mp4" autoplay loop muted playsinline></video></div>
+<p class="cap">All four fingers driven together, each over its own usable actuator travel. Made in Blender from the exported meshes, with the linkage solved from each finger's pin holes. Also saved as <code>renders/hand2/hand2-open-close.gif</code>.</p>
+
+<h2 id="renders">Renders</h2>
+<div class="grid">
+  <img src="../../renders/hand2/hand2-hero-open.png" alt="Hand open, three-quarter view">
+  <img src="../../renders/hand2/hand2-hero-closed.png" alt="Hand closed, three-quarter view">
+  <img src="../../renders/hand2/hand2-side-open.png" alt="Side view, open">
+  <img src="../../renders/hand2/hand2-side-closed.png" alt="Side view, closed">
+  <img src="../../renders/hand2/hand2-top-open.png" alt="Top view, open">
+  <img src="../../renders/hand2/hand2-back-closed.png" alt="From behind, closed">
+  <img src="../../renders/hand2/hand2-front-closed.png" alt="Fist from the front">
+</div>
+<p class="cap">Colours and finishes are the appearances set in SolidWorks, read from each part over the API:</p>
+<div class="wrap"><table>
+<tr><th>Parts</th><th>SolidWorks appearance</th><th>Colour</th></tr>
+<tr><td>Knuckle base, proximal and distal phalanges</td><td>Textured plastic (MT-11050)</td><td><span class="sw" style="background:#ffffff"></span>white</td></tr>
+<tr><td>Middle phalanges, LinkPIP, LinkDIP</td><td>Light grey high gloss plastic</td><td><span class="sw" style="background:#7f7f7f"></span>RGB 127, 127, 127</td></tr>
+<tr><td>Actuator housing and end cap</td><td>Textured plastic</td><td><span class="sw" style="background:#1c1c1e"></span>RGB 28, 28, 30</td></tr>
+<tr><td>Rod end</td><td>Polypropylene</td><td><span class="sw" style="background:#1c1c1e"></span>RGB 28, 28, 30</td></tr>
+<tr><td>Outer tube</td><td>Satin finish aluminium</td><td><span class="sw" style="background:#cdcfd4"></span>RGB 205, 207, 212</td></tr>
+<tr><td>Inner rod</td><td>Polished steel</td><td><span class="sw" style="background:#bec0c4"></span>RGB 190, 192, 196</td></tr>
+<tr><td>Screws and nuts</td><td>Satin finish stainless steel</td><td><span class="sw" style="background:#fff2e8"></span>RGB 255, 242, 232</td></tr>
+<tr><td>Cable</td><td>Two wires, red and black</td><td><span class="sw" style="background:#c81e28"></span><span class="sw" style="background:#141416"></span></td></tr>
+</table></div>
+<p class="cap">The Blender scene is <code>renders/hand2/Hand 2 fingers.blend</code>, rendered in Cycles. The textured plastics get a fine noise bump to stand in for the MT-11050 texture.</p>
+
+<h2 id="closing">How far each finger closes</h2>
+<div class="wrap"><table>
+<tr><th>Finger</th><th>Actuator</th><th class="n">Rear pivot behind knuckle</th><th class="n">Usable travel</th><th class="n">Knuckle</th><th class="n">PIP</th><th class="n">DIP</th><th class="n">Total curl</th></tr>
+<tr><td>Index (2-1)</td><td>S25</td><td class="n">91.3 mm</td><td class="n">0 to 22.6 mm</td><td class="n">95&deg; (cap)</td><td class="n">110&deg;</td><td class="n">92&deg;</td><td class="n">297&deg;</td></tr>
+<tr><td>Middle (2-2)</td><td>S25</td><td class="n">92.8 mm</td><td class="n">0 to 24.1 mm</td><td class="n">95&deg; (cap)</td><td class="n">111&deg;</td><td class="n">90&deg;</td><td class="n">296&deg;</td></tr>
+<tr><td>Ring (2-3)</td><td>S25</td><td class="n">91.3 mm</td><td class="n">0 to 22.6 mm</td><td class="n">95&deg; (cap)</td><td class="n">110&deg;</td><td class="n">92&deg;</td><td class="n">297&deg;</td></tr>
+<tr><td>Pinky (2-4)</td><td>S20</td><td class="n">86.3 mm</td><td class="n">0 to 20 mm</td><td class="n">78&deg;</td><td class="n">93&deg;</td><td class="n">83&deg;</td><td class="n">254&deg;</td></tr>
+</table></div>
+<p>I capped the knuckle at 95&deg; because the knuckle stop's exact value didn't export. The middle finger now reaches that cap like the index and ring, so moving its mount forward fixed last night's problem. The pinky still runs out of stroke at 78&deg;. An S25 would fit the same housing, but it's 5 mm longer, so the pinky's rear pivot would have to move 5 mm forward to keep the same open pose.</p>
+<div class="note">With the actuator fully retracted, the model puts the middle knuckle 12&deg; past straight (index and ring 5&deg;, pinky 4&deg;), because its mount is still 1.5 mm further back than theirs. If the finger has a stop at straight, the middle rod will stall about 2 mm short of fully retracted. That's harmless, but the firmware should stop driving at the open end rather than wait for the actuator's own limit switch. Moving the pivot 1.5 mm further forward, to 91.3 mm, would match the index and ring.</div>
+<div class="fig">
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, sans-serif" font-size="14">
+  <!-- 1 mm = 7 px; knuckle at x = 800 -->
+  <text x="20" y="28" fill="#1b1b1f" font-weight="600">Actuator rear pivots, side view, to scale (1 mm = 7 px)</text>
+  <line x1="800" y1="45" x2="800" y2="285" stroke="#999" stroke-dasharray="4 4"/>
+  <text x="806" y="60" fill="#62626c">knuckle</text>
+  <g>
+    <text x="20" y="100" fill="#1b1b1f">Index, ring</text>
+    <line x1="161" y1="95" x2="800" y2="95" stroke="#c9c9c3" stroke-width="2"/>
+    <circle cx="161" cy="95" r="7" fill="#1b1b1f"/>
+    <text x="175" y="88" fill="#62626c">91.3 mm</text>
+  </g>
+  <g>
+    <text x="20" y="170" fill="#c2185b" font-weight="600">Middle</text>
+    <circle cx="126" cy="165" r="7" fill="none" stroke="#c2185b" stroke-dasharray="3 2"/>
+    <text x="40" y="190" fill="#c2185b" font-size="12">1 Dec, 96.3</text>
+    <line x1="150.5" y1="165" x2="800" y2="165" stroke="#c9c9c3" stroke-width="2"/>
+    <circle cx="150.5" cy="165" r="7" fill="#c2185b"/>
+    <text x="165" y="158" fill="#c2185b">92.8 mm now, 1.5 mm behind the index</text>
+    <path d="M133 165 L143 165" stroke="#c2185b" stroke-width="2" marker-end="url(#ar)"/>
+  </g>
+  <g>
+    <text x="20" y="250" fill="#1b1b1f">Pinky</text>
+    <line x1="196" y1="245" x2="800" y2="245" stroke="#c9c9c3" stroke-width="2"/>
+    <circle cx="196" cy="245" r="7" fill="#1b1b1f"/>
+    <text x="210" y="238" fill="#62626c">86.3 mm (S20)</text>
+  </g>
+  <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#c2185b"/></marker></defs>
+</svg>
+</div>
+<p class="cap">Distances are measured along the finger from the knuckle pin to the actuator's rear hole.</p>
+
+<h2 id="lengths">Bone and link lengths</h2>
+<p>Pin centre to pin centre, from the 2 Dec meshes. Human averages are the ones used in the characterisation.</p>
+<div class="wrap"><table>
+<tr><th>Length</th><th class="n">Index, ring</th><th class="n">Middle</th><th class="n">Pinky</th></tr>
+<tr><td>Proximal, knuckle to PIP</td><td class="n">37.6</td><td class="n">37.6 (human 44.6)</td><td class="n">30.1</td></tr>
+<tr><td>Middle phalanx, PIP to DIP</td><td class="n">22.1 (human 22.4)</td><td class="n">26.1 (human 26.3)</td><td class="n">18.2 (human 18.1)</td></tr>
+<tr><td>Knuckle to fingertip, straight</td><td class="n">79.9</td><td class="n">88.9</td><td class="n">68.3</td></tr>
+<tr><td>LinkPIP</td><td class="n">35.0</td><td class="n">35.0</td><td class="n">27.5</td></tr>
+<tr><td>LinkDIP</td><td class="n">20.0</td><td class="n">24.0</td><td class="n">16.0</td></tr>
+<tr><td>Actuator lever, knuckle to rod pin</td><td class="n">15.44</td><td class="n">15.44</td><td class="n">15.44</td></tr>
+</table></div>
+<p>All in mm. The middle finger's proximal is still the biggest gap from a human hand, at 7 mm short.</p>
+
+<h2 id="forces">Link forces, per 1 N at the fingertip</h2>
+<p>This is the same load case as in the characterisation: a straight finger, a 1 N load across the fingertip, and the knuckle held. It's solved from the Hand 2 pin positions.</p>
+<div class="wrap"><table>
+<tr><th>Part</th><th class="n">Index, ring</th><th class="n">Middle</th><th class="n">Pinky</th></tr>
+<tr><td>LinkPIP, compression</td><td class="n">14.7 N</td><td class="n">18.9 N</td><td class="n">12.8 N</td></tr>
+<tr><td>LinkDIP, compression</td><td class="n">3.5 N</td><td class="n">4.3 N</td><td class="n">3.6 N</td></tr>
+<tr><td>PIP joint</td><td class="n">18.5 N</td><td class="n">23.5 N</td><td class="n">16.7 N</td></tr>
+<tr><td>Moment at the knuckle</td><td class="n">0.174 N&middot;m</td><td class="n">0.209 N&middot;m</td><td class="n">0.148 N&middot;m</td></tr>
+<tr><td>Actuator force to hold it</td><td class="n">12.6 N</td><td class="n">15.3 N</td><td class="n">10.6 N</td></tr>
+<tr><th>Straight-finger tip force with a 60 N actuator</th><th class="n">4.8 N</th><th class="n">3.9 N</th><th class="n">5.7 N</th></tr>
+</table></div>
+<p>The longer middle finger has a longer lever against the same 15.44 mm actuator lever, so it pushes about 20% less at the tip and loads its links harder. The pinky is the reverse.</p>
+
+<h2 id="fea">Link FEA</h2>
+<p>PLA, E 3500 MPa, quadratic tets, pin-bearing load, meshed from the STL export (<code>fea/fea_link_stl.py</code>). Loads are the 16 N fingertip case through each finger's own link forces. LinkPIP geometry didn't change, so its results are last night's runs scaled to the new loads. Both new LinkDIPs were meshed and solved again.</p>
+<div class="wrap"><table>
+<tr><th>Link</th><th class="n">Load at 16 N tip</th><th class="n">Bar peak</th><th class="n">Loaded hole, 95%</th><th class="n">Hole peak</th><th class="n">Tip load to yield the hole</th></tr>
+<tr><td>LinkPIP, index/ring, 35.0 mm</td><td class="n">235 N</td><td class="n">12.7 MPa</td><td class="n">17.9 MPa</td><td class="n">37.4 MPa</td><td class="n">about 45 N</td></tr>
+<tr><td>LinkPIP, middle, 35.0 mm</td><td class="n">302 N</td><td class="n">16.3 MPa</td><td class="n">23.0 MPa</td><td class="n">48.1 MPa</td><td class="n">about 35 N</td></tr>
+<tr><td>LinkPIP, pinky, 27.5 mm</td><td class="n">205 N</td><td class="n">11.7 MPa</td><td class="n">18.2 MPa</td><td class="n">37.2 MPa</td><td class="n">about 44 N</td></tr>
+<tr><td>LinkDIP, index/ring, 20.0 mm</td><td class="n">56 N</td><td class="n">3.2 MPa</td><td class="n">4.6 MPa</td><td class="n">10.0 MPa</td><td class="n">over 150 N</td></tr>
+<tr><td>LinkDIP, middle, 24.0 mm (new run)</td><td class="n">69 N</td><td class="n">4.0 MPa</td><td class="n">5.6 MPa</td><td class="n">7.4 MPa</td><td class="n">about 140 N</td></tr>
+<tr><td>LinkDIP, pinky, 16.0 mm (new run)</td><td class="n">58 N</td><td class="n">3.3 MPa</td><td class="n">4.8 MPa</td><td class="n">8.7 MPa</td><td class="n">over 150 N</td></tr>
+<tr><td>Old Link1A, 2.5 mm (for comparison)</td><td class="n">237 N</td><td class="n">33.5 MPa</td><td class="n">46.4 MPa</td><td class="n">61 MPa</td><td class="n">about 17 N</td></tr>
+</table></div>
+<div class="fig dark"><img src="../../fea/hand2/linkpip-imr.png" alt="LinkPIP stress, index/middle/ring"></div>
+<p class="cap">LinkPIP (index, middle, ring share this part) at 237 N. Only the bearing edge of the loaded hole warms up on the 0 to 50 MPa scale.</p>
+<div class="fig dark"><img src="../../fea/hand2/linkdip-middle.png" alt="LinkDIP stress, middle finger"></div>
+<p class="cap">The new 24 mm middle LinkDIP at 69 N.</p>
+<div class="fig dark"><img src="../../fea/hand2/linkdip-pinky.png" alt="LinkDIP stress, pinky"></div>
+<p class="cap">The new 16 mm pinky LinkDIP at 58 N.</p>
+<p>Mesh check on the index/middle/ring LinkPIP: going from a 1.0 to a 0.7 mm mesh changed the peaks by under 1% and the hole's 95% value by 10%. "Tip load to yield the hole" scales the 16 N result until the hole's 95% stress reaches 50 MPa.</p>
+<div class="note">The links are no longer the weak point. The pins are: with the same 1.0 mm paperclip wire in &Oslash;1.5 holes, the earlier estimate was that loose pins bend at about 4 N at the tip, and the middle finger's higher link loads bring that down to about 3 N. Dowel pins or snug M1.5 hardware would lift the whole finger's limit. The phalanges and fingertips weren't analysed.</div>
+
+<h2 id="thumb">Thumb with LA-WR actuators</h2>
+<p>The thumb plan from 30 Nov: a swivel on the index edge of the palm 55 mm behind the index knuckle, swing axis parallel to the index line, thumb resting 45&deg; out on a 30 mm bracket, proximal 39.6 mm and distal 23.25 mm with one link. Two actuators: one to swing the thumb across the palm, one to curl it. Drawing it to scale with S10 LA-WR actuators (67.5 mm hole to hole, about 77 mm overall):</p>
+<div class="fig">
+<svg viewBox="0 0 680 450" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, sans-serif" font-size="13" role="img" aria-label="Thumb layout with LA-WR actuators, plan view, to scale">
+<polygon points="256,80 504,80 462.5,350 297.5,350" fill="#ececea" stroke="#b4b2a9" stroke-width="0.8"/>
+<g fill="#ececea" stroke="#b4b2a9" stroke-width="0.8">
+<rect x="261.5" y="20" width="51.6" height="60" rx="8"/><rect x="323.3" y="20" width="51.6" height="60" rx="8"/>
+<rect x="385.1" y="20" width="51.6" height="60" rx="8"/><rect x="446.9" y="20" width="51.6" height="60" rx="8"/></g>
+<text x="287" y="14" text-anchor="middle" fill="#62626c">index</text>
+<text x="473" y="14" text-anchor="middle" fill="#62626c">pinky</text>
+<g fill="none" stroke="#62626c" stroke-width="0.8" stroke-dasharray="4 3">
+<rect x="267" y="108" width="40" height="252" rx="6"/><rect x="329" y="108" width="40" height="267" rx="6"/>
+<rect x="391" y="108" width="40" height="252" rx="6"/><rect x="453" y="108" width="40" height="237" rx="6"/></g>
+<line x1="281" y1="150" x2="281" y2="345" stroke="#D85A30" stroke-width="1" stroke-dasharray="6 4"/>
+<line x1="281" y1="245" x2="217.4" y2="181.4" stroke="#888780" stroke-width="12" stroke-linecap="round"/>
+<line x1="217.4" y1="181.4" x2="133.4" y2="97.4" stroke="#5DCAA5" stroke-width="34" stroke-linecap="round"/>
+<line x1="133.4" y1="97.4" x2="84.1" y2="48.1" stroke="#1D9E75" stroke-width="30" stroke-linecap="round"/>
+<circle cx="217.4" cy="181.4" r="5" fill="#fff" stroke="#1b1b1f"/>
+<circle cx="133.4" cy="97.4" r="5" fill="#fff" stroke="#1b1b1f"/>
+<g transform="translate(370,334) rotate(-135)" fill="#F5C4B3" stroke="#D85A30" stroke-width="0.8">
+<circle cx="0" cy="0" r="15"/><rect x="14.3" y="-30" width="112.5" height="60" rx="3"/>
+<rect x="126.8" y="-19.5" width="49.3" height="39" rx="9"/><rect x="176.1" y="-13.5" width="26.4" height="27" rx="4"/>
+<circle cx="202.5" cy="0" r="13.5"/>
+<circle cx="0" cy="0" r="6.3" fill="#fff"/><circle cx="202.5" cy="0" r="6.3" fill="#fff"/></g>
+<rect x="296" y="196" width="232" height="28" rx="6" fill="none" stroke="#E24B4A" stroke-width="1.2" stroke-dasharray="5 3"/>
+<line x1="484" y1="190" x2="484" y2="230" stroke="#E24B4A" stroke-width="1.2"/>
+<circle cx="281" cy="245" r="8" fill="#D85A30"/>
+<text x="540" y="206" fill="#E24B4A">S10 across palm:</text>
+<text x="540" y="222" fill="#E24B4A">overhangs about 15 mm</text>
+<line x1="40" y1="385" x2="62" y2="385" stroke="#D85A30" stroke-dasharray="6 4"/>
+<text x="70" y="389" fill="#1b1b1f">Swing axis, swivel 55 mm behind index knuckle</text>
+<rect x="40" y="398" width="22" height="12" rx="2" fill="#F5C4B3" stroke="#D85A30"/>
+<text x="70" y="409" fill="#1b1b1f">S10 thumb curl actuator, palm side</text>
+<rect x="40" y="418" width="22" height="12" rx="2" fill="none" stroke="#62626c" stroke-dasharray="4 3"/>
+<text x="70" y="429" fill="#1b1b1f">Finger actuators, back of hand</text>
+<line x1="380" y1="385" x2="402" y2="385" stroke="#5DCAA5" stroke-width="8" stroke-linecap="round"/>
+<text x="410" y="389" fill="#1b1b1f">Thumb: 30 bracket, 39.6, 23.25</text>
+<rect x="380" y="398" width="22" height="12" rx="2" fill="none" stroke="#E24B4A" stroke-dasharray="5 3"/>
+<text x="410" y="409" fill="#1b1b1f">S10 for the swing, won't fit</text>
+</svg>
+</div>
+<p class="cap">Plan view from the back of a right hand, 1 mm = 3 px. Palm 82.5 mm wide at the knuckles, 55 mm at the wrist, 90 mm long.</p>
+<ul>
+<li><b>Curl fits.</b> An S10 running diagonally from the thumb's first joint back into the palm, on the palm side, sits where the thumb muscles are. It pins to a lever on the thumb proximal the same way the fingers do, and it rides on the bracket, so it swings with the thumb.</li>
+<li><b>Swing doesn't fit.</b> To swing the thumb, an actuator has to push across the palm, and an S10 is about 77 mm overall against a palm about 66 mm wide at the swivel. At 45&deg; it loses 30% of its force and pokes past the wrist. The back of the hand is already full of finger actuators.</li>
+<li><b>Options for the swing:</b> a small servo directly on the swivel axis, or keep the swivel locked at one position for the first build (stage 1 of the 30 Nov plan) and add the swing later.</li>
+</ul>
+<p><code>cad/Iteration 6/Thumb.SLDASM</code> (1 Dec) hasn't been opened in this check.</p>
+
+<h2 id="files">Files</h2>
+<div class="wrap"><table>
+<tr><td><code>renders/hand2/</code></td><td>Stills, <code>hand2-open-close.mp4</code>, <code>hand2-open-close.gif</code>, <code>frames/</code> and the .blend, all in the SolidWorks colours. Last night's versions in my own palette are in <code>renders/hand2/old-palette/</code>.</td></tr>
+<tr><td><code>fea/fea_link_stl.py</code></td><td>Link FEA from an STL</td></tr>
+<tr><td><code>fea/hand2/</code></td><td>Link STLs in hole-aligned frames, results .json and stress pictures, including <code>linkdip-middle</code> and <code>linkdip-pinky</code></td></tr>
+</table></div>
+<p>Related pages: <a href="status.html">scope and status</a>, <a href="characterisation.html">finger characterisation</a>, <a href="build-plan.html">build plan</a>, <a href="../workspace-3d.html">3D workspace</a>.</p>
+</main>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gundam Hand</title>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<main>
+<nav class="top"><a class="here" href="index.html">Gundam Hand</a><a href="design.html">Finger design</a><a href="thumb.html">Thumb</a><a href="workspace-3d.html">3D workspace</a><a href="print-log.html">First print</a><a href="reading-list.html">Reading list</a></nav>
+
+<h1>Gundam Hand</h1>
+<p class="sub">A human-size robot hand with linkage fingers and visible linear actuators &middot; updated 2 Dec 2026</p>
+
+<figure>
+<img src="img/renders/hero-closed.jpg" alt="Hand 2 fingers closed">
+<figcaption>Hand 2, the four fingers in the current CAD, rendered in Blender. The colours are for the render only; the parts will be printed in PA6 or a similar nylon. The palm and thumb are still being drawn.</figcaption>
+</figure>
+
+<p>My girlfriend's biomed society built a tendon-driven hand. I missed out on that project and didn't want to build the same thing, and I had just watched Gundam. So this is a mecha hand: rigid linkages instead of strings, and pistons you can see. The fingers start from the four-bar finger in Abdul Wahit et al. (2020), a 3D-printed prosthetic hand. They are redrawn to my own hand and driven by one small linear actuator each, and the goal is to beat that finger's range of motion and strength. The hand should be human size and grip real objects: a pen, a can, a screwdriver. Each finger has three joints that curl together from one actuator. The thumb gets two actuators, one to curl and one to swing. Everything is printed, with M3 screws at the joints, and the palm ends in a flat face so a wrist can be added later.</p>
+<p>The detailed write-up, comparing the finger with the paper's on geometry, range and strength, is <a href="design.html">the finger design page</a>. This page is the plan and where things stand.</p>
+
+<h2 id="status">Where it stands</h2>
+<div class="bar"><i style="width:36%;background:var(--good)"></i><i style="width:28%;background:var(--warn)"></i><i style="width:36%;background:var(--line)"></i></div>
+<p style="font-size:14.5px;color:var(--muted)">14 workstreams: 5 done, 4 in progress, 5 not started. That counts workstreams, not hours. Most of the work left is building and testing.</p>
+<div class="wrap"><table>
+<tr><th>Workstream</th><th>Status</th><th>Where it stands</th></tr>
+<tr><td>Paper review and targets</td><td><span class="tag done">done</span></td><td>85&deg; / 110&deg; / 90&deg; designed, 225&deg; total measured on their print, pin bent at 16 N. <a href="reading-list.html">Reading list</a>.</td></tr>
+<tr><td>Finger linkage (Iteration 6)</td><td><span class="tag done">done</span></td><td>Crossed four-bars, 6.40 mm cranks, 6 mm links, separate configurations for index/ring, middle and pinky.</td></tr>
+<tr><td>Kinematics and range</td><td><span class="tag done">done</span></td><td>Solved from the CAD. 95&deg; knuckle and about 296&deg; total curl on three fingers; the pinky reaches 254&deg;. <a href="design.html#range">Design &sect;4</a>.</td></tr>
+<tr><td>Link FEA</td><td><span class="tag done">done</span></td><td>Link holes yield at 35 to 45 N at the tip (model). <a href="design.html#strength">Design &sect;5</a>.</td></tr>
+<tr><td>Actuator choice and CAD library</td><td><span class="tag done">done</span></td><td>LA-WR mini, S10 to S30 modelled. S25 on index, middle and ring, S20 on the pinky.</td></tr>
+<tr><td>Hand 2 finger assembly</td><td><span class="tag prog">in progress</span></td><td>All four fingers mounted and closing. Open: middle rear pivot 1.5 mm behind the others, pinky stops at 78&deg;.</td></tr>
+<tr><td>Fingertips</td><td><span class="tag prog">in progress</span></td><td>Distal parts reworked; the contact-sensing tip is design only (<a href="#fingertips">below</a>).</td></tr>
+<tr><td>Palm</td><td><span class="tag prog">in progress</span></td><td>Being redrawn: finger bases, thumb swivel, curl actuator pocket, wrist face.</td></tr>
+<tr><td>Thumb</td><td><span class="tag prog">in progress</span></td><td>Laid out to scale. The curl actuator fits; the swing drive is undecided. <a href="thumb.html">Thumb page</a>.</td></tr>
+<tr><td>Pins</td><td><span class="tag todo">not started</span></td><td>1.0 mm wire in 1.5 mm holes bends at about 4 N. Now the weakest part of every finger.</td></tr>
+<tr><td>Electronics and wiring</td><td><span class="tag todo">not started</span></td><td>Planned <a href="#wiring">below</a>.</td></tr>
+<tr><td>Firmware</td><td><span class="tag todo">not started</span></td><td>Close until the fingertip switch or the position limit; stop at the open end.</td></tr>
+<tr><td>Print and assemble</td><td><span class="tag todo">not started</span></td><td>Gen 1 and Gen 2 single fingers were printed. Hand 2 hasn't been.</td></tr>
+<tr><td>Bench tests against the paper</td><td><span class="tag todo">not started</span></td><td>Angles from photos, tip load in 100 g steps on three fingers, a grasp set.</td></tr>
+</table></div>
+
+<h2 id="next">Next steps</h2>
+<ol>
+<li><b>Thumb and palm.</b> Choose the thumb swing drive (a servo on the swivel, or lock the swivel for the first build), then finish the palm around it and fit the curl actuator in <code>Thumb.SLDASM</code>. The layout and the reasoning are on the <a href="thumb.html">thumb page</a>.</li>
+<li><b>Pins.</b> Pick 1.5 mm steel dowels or screws and size the link holes to suit. This moves the first failure from about 4 N to 35 to 45 N.</li>
+<li><b>Collision and access check.</b> Run the whole hand through its curl in SolidWorks, and check that a hex key reaches every M3 head with the fingers on the palm.</li>
+<li><b>One actuator first.</b> Measure its real force and stall current before ordering the rest and wiring the drivers.</li>
+<li><b>Print one finger and test it.</b> Joint angles and the tip-load test against the paper's numbers, then print the hand.</li>
+</ol>
+<div class="wrap"><table>
+<caption>Open decisions</caption>
+<tr><th>Decision</th><th>Options</th><th>What the numbers say</th></tr>
+<tr><td>Thumb swing drive</td><td>Servo on the swivel axis; or locked for stage 1</td><td>An S10 across the palm overhangs about 15 mm and loses 30% of its force at 45&deg;.</td></tr>
+<tr><td>Pinky actuator</td><td>Keep the S20 (78&deg; knuckle); or S25 with the rear pivot 5 mm forward</td><td>Same housing. The S25 would match the other fingers' 95&deg;.</td></tr>
+<tr><td>Middle rear pivot</td><td>Leave at 92.8 mm; or move it 1.5 mm forward</td><td>It already reaches 95&deg;. Moving it stops the 12&deg; backwards bend and the stall at the open end.</td></tr>
+<tr><td>Middle proximal</td><td>Keep 37.6 mm; or lengthen it towards 44.6 mm</td><td>The biggest gap left from a human hand. LinkPIP and the lever would need redoing.</td></tr>
+</table></div>
+
+<h2 id="plan">How the improvement will be shown</h2>
+<p>The paper gives three things to beat: its designed joint ranges (85&deg;, 110&deg; and 90&deg;, 285&deg; in total), the 224.6&deg; its print actually reached, and the tip load at which a pin started to bend (16 N) and the finger broke (27 N). It doesn't give its linkage dimensions or any grip force, so those can't be compared directly. The proof is a bench test on a printed finger, in three parts. First, photograph it square-on fully open and fully curled with a dot on each pin, and read the joint angles from the photos. Second, clamp the knuckle mount, lock the actuator lever, and hang weights from the tip in 100 g steps on three fingers, as the paper did. Third, run a fixed grasp set (pen, AA battery, can, tennis ball, screwdriver, phone) and record held or dropped. The linkage model and the FEA on the <a href="design.html">design page</a> are there to predict those results before printing. They are not a substitute for the tests.</p>
+
+<h2 id="parts">Actuators and electronics</h2>
+<p>Each finger has an LA-WR mini linear actuator pinned to a lever 15.44 mm from the knuckle: an S25 on the index, middle and ring, and an S20 on the pinky, which is too short for an S25 without moving its mount. The thumb needs one more for its curl, and either a servo or nothing for its swing. The cheap actuators have no position feedback, so a slide potentiometer beside each rod gives position on an analogue input. A switch in each fingertip tells the firmware when it has touched something. The earlier plan compared geared micro push-rods, a DIY leadscrew, tiny linear servos and the Actuonix PQ12. The push-rod type won on force and looks, and the LA-WR is that type.</p>
+<div class="wrap"><table>
+<caption>Electronics, estimate in A$ (prices from 30 Nov listings, not a cart)</caption>
+<tr><th>Item</th><th class="n">Qty</th><th>Notes</th></tr>
+<tr><td>LA-WR mini linear actuator</td><td class="n">5 to 6</td><td>S25 &times; 3, S20 &times; 1, thumb S10 &times; 1 (+1 if the swing uses one)</td></tr>
+<tr><td>DRV8833 dual motor driver</td><td class="n">3</td><td>About 1.2 A per channel; check the actuator stall current first</td></tr>
+<tr><td>ESP32 DevKit</td><td class="n">1</td><td></td></tr>
+<tr><td>PCA9685 16-channel PWM board</td><td class="n">1</td><td>Twelve motor PWM signals over I2C</td></tr>
+<tr><td>10 k&Omega; slide potentiometer, 20 to 30 mm</td><td class="n">6</td><td>Position feedback</td></tr>
+<tr><td>Fingertip switch</td><td class="n">5</td><td>See <a href="#fingertips">fingertips</a></td></tr>
+<tr><td>Supply, capacitor, fuse, wire, connectors</td><td class="n">1</td><td>Voltage to match the actuators bought (6 or 12 V), about 5 A</td></tr>
+</table></div>
+
+<h3 id="wiring">Wiring</h3>
+<p>Not built or tested yet. The PCA9685 carries all twelve motor PWM signals on one I2C bus. That leaves the ESP32's pins free for six position inputs and five fingertip switches, and keeps them off its boot-strapping pins.</p>
+<pre> Supply ──[3 A fuse]──┬── 1000 µF ──┬── VM on all three DRV8833 boards
+                      │             └── motors (via the drivers)
+                      └── ESP32 5V/VIN (or power the ESP32 from USB instead, never both)
+ GND: supply, ESP32, PCA9685 and all three DRV8833 boards joined
+ ESP32 3V3 ──── PCA9685 VCC, the top of all six pots, nSLEEP on each DRV8833
+ ESP32 GPIO21 (SDA), GPIO22 (SCL) ──── PCA9685
+ PCA9685 ch 0,1   → DRV8833 #1 A → index      ch 2,3   → DRV8833 #1 B → middle
+ PCA9685 ch 4,5   → DRV8833 #2 A → ring       ch 6,7   → DRV8833 #2 B → pinky
+ PCA9685 ch 8,9   → DRV8833 #3 A → thumb curl ch 10,11 → DRV8833 #3 B → thumb swing
+ Pot wipers         → GPIO 32, 33, 34, 35, 36, 39   (other end to GND)
+ Fingertip switches → GPIO 16, 17, 18, 19, 23       (to GND, internal pull-ups)</pre>
+<p>Use only GPIO 32 to 39 for the pots, because the other analogue pins stop working when Wi-Fi is on. Never power the motors from the ESP32's 3V3 or 5V pins: motor power goes to VM only. Keep the motor wires twisted and away from the pot wires, and put the capacitor close to the drivers. The firmware closes a finger until its fingertip switch closes or its pot reaches the limit, then stops. That gives a hold without crushing and without current sensing.</p>
+
+<h3 id="fingertips">Fingertips</h3>
+<p>The fingertips will tell the firmware when they touch something. The first version is simple: a rigid core on the distal phalanx, a cap that slides about 0.3 mm onto a 6 &times; 6 mm light-touch switch, and a soft TPU pad for grip. The wires run along the neutral side of each joint with a loop at each pin. This is a design only, starting with the index and thumb, which is enough for a pinch that stops on contact. A later version could follow LightTact (Lin et al.), a camera-based fingertip that senses contact optically rather than by deformation, so it picks up very light touches.</p>
+
+<h3 id="wrist">Wrist</h3>
+<p>The palm ends in a flat face with four M3 holes on a square and a centre hole for the cable bundle, so the hand unplugs from whatever it is mounted on. All the actuators live in the hand, not the forearm, so a later wrist only has to carry the hand. The first wrist to add would be roll only, then flex.</p>
+
+<h2 id="history">How it got here</h2>
+<p>Gen 1 and Gen 2 were single printed fingers on a hobby servo. Gen 1 proved the idea but had a small range and awkward link angles. Gen 2 reworked the four-bar ratios for a larger, smoother range. The CAD then went through six iterations: one finger, a finger with a servo mount, a first hand, a traced copy of the paper's finger, renamed parts with new links, and finally Iteration 6. Iteration 6 is the paper-derived finger scaled to my hand with 6.40 mm cranks. Hand 2, its four-finger assembly, added the linear actuators, the 6 mm links and per-finger proportions.</p>
+<div class="thumbs">
+<figure><img src="img/gen1-gen2.jpg" alt="Gen 1 and Gen 2 printed fingers"><figcaption>Gen 1 and Gen 2 printed fingers.</figcaption></figure>
+<figure><img src="img/renders/side-open.jpg" alt="Hand 2 side view"><figcaption>Hand 2 from the side, open.</figcaption></figure>
+<figure><img src="img/renders/back-closed.jpg" alt="Hand 2 from behind"><figcaption>The actuators on the back of the hand.</figcaption></figure>
+</div>
+<div class="wrap"><table>
+<caption>Log</caption>
+<tr><th>Date</th><th>What happened</th></tr>
+<tr><td>30 Nov 2026</td><td>Plan written: paper targets, actuator options, wiring, thumb and wrist. Iteration 6 finger tuned (one new hole for a 92&deg; DIP).</td></tr>
+<tr><td>1 Dec 2026</td><td>Finger characterised against the paper, first 3D workspace, link FEA (2.5 mm links yield at about 17 N). Actuator libraries for the Glideforce GF01 and LA-WR mini. Hand 2 assembled.</td></tr>
+<tr><td>1&ndash;2 Dec, overnight</td><td>First renders and animation; links widened to 6 mm (2.6&times; lower stress). The middle finger was found to close only to 77&deg;.</td></tr>
+<tr><td>2 Dec 2026</td><td>Middle finger lengthened to human proportions and its actuator moved forward; it now closes to 95&deg;. Pinky middle phalanx shortened. Thumb laid out to scale. Docs rewritten around the paper comparison, with the half-section animation, links shown with their FEA in place, SolidWorks sketches and the Hand 2 workspace.</td></tr>
+<tr><td>3 Dec 2026</td><td>First index finger sent to the printer in black PETG as a fit check, with a one-click STEP export and a four-finger parts list. <a href="print-log.html">Slicing and print settings</a>.</td></tr>
+</table></div>
+
+<h2 id="pages">Pages</h2>
+<div class="cards">
+<a class="card" href="design.html"><b>Finger design</b><span>The finger against the paper: mechanism, geometry and sketches, range, FEA, and whether it's stronger.</span></a>
+<a class="card" href="thumb.html"><b>Thumb</b><span>The next step: thumb layout to scale with LA-WR actuators.</span></a>
+<a class="card" href="workspace-3d.html"><b>3D workspace</b><span>All four fingers swept through their curl, in place on the hand.</span></a>
+<a class="card" href="reading-list.html"><b>Reading list</b><span>Hand papers, with free copies where there are any.</span></a>
+</div>
+<ol class="refs">
+<li>Abdul Wahit, M. A., Ahmad, S. A., Marhaban, M. H., Wada, C., &amp; Izhar, L. I. (2020). 3D Printed Robot Hand Structure Using Four-Bar Linkage Mechanism for Prosthetic Application. <i>Sensors</i>, 20(15), 4174.</li>
+<li>Lin, C., et al. LightTact: A Visual&ndash;Tactile Fingertip Sensor for Deformation-Independent Contact Sensing. arXiv:2512.20591; Robotics: Science and Systems XXII. <a href="https://arxiv.org/abs/2512.20591">arxiv.org/abs/2512.20591</a></li>
+</ol>
+</main>
+<script src="site.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+link 24.02 mm between pins, 6.00 mm thick; 17775 tets, mesh 1 s
+{
+ "stl": "fea/hand2/linkdip-middle.stl",
+ "force_N": 69.0,
+ "pin_to_pin_mm": 24.015640924197708,
+ "thickness_mm": 6.000000000000002,
+ "hole_r_mm": 0.75,
+ "tets": 17775,
+ "mesh_mm": 0.7,
+ "reaction_N": -68.99999999999474,
+ "max_disp_mm": 0.014520984348478838,
+ "vm_body_peak_MPa": 4.026322296311526,
+ "vm_body_p95_MPa": 2.2428231933536567,
+ "vm_loaded_hole_peak_MPa": 7.408829187650755,
+ "vm_loaded_hole_p95_MPa": 5.5881941368228665,
+ "bearing_hand_MPa": 7.666666666666663
+}
+saved fea/hand2/linkdip-middle

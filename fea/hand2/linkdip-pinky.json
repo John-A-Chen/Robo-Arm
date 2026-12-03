@@ -1,0 +1,16 @@
+{
+ "stl": "fea/hand2/linkdip-pinky.stl",
+ "force_N": 58.0,
+ "pin_to_pin_mm": 16.007492308291138,
+ "thickness_mm": 6.000005495353772,
+ "hole_r_mm": 0.75,
+ "tets": 13322,
+ "mesh_mm": 0.7,
+ "reaction_N": -57.99999999999958,
+ "max_disp_mm": 0.009398785533915575,
+ "vm_body_peak_MPa": 3.2777847247781864,
+ "vm_body_p95_MPa": 1.9635641873304854,
+ "vm_loaded_hole_peak_MPa": 8.71127874644928,
+ "vm_loaded_hole_p95_MPa": 4.774494453757429,
+ "bearing_hand_MPa": 6.444438542032836
+}

@@ -1,0 +1,16 @@
+{
+ "stl": "fea/hand2/linkpip-imr.stl",
+ "force_N": 237.0,
+ "pin_to_pin_mm": 34.99955822578336,
+ "thickness_mm": 6.000003814690681,
+ "hole_r_mm": 0.75,
+ "tets": 11502,
+ "mesh_mm": 1.0,
+ "reaction_N": -236.99999999998727,
+ "max_disp_mm": 0.05938228935870157,
+ "vm_body_peak_MPa": 12.920950163810817,
+ "vm_body_p95_MPa": 5.976647401921717,
+ "vm_loaded_hole_peak_MPa": 37.604772646828934,
+ "vm_loaded_hole_p95_MPa": 19.773067430806616,
+ "bearing_hand_MPa": 26.333316591090433
+}

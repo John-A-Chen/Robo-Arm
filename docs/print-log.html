@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gundam Hand: first finger print</title><link rel="stylesheet" href="site.css"></head><body><main>
+<nav class="top"><a href="index.html">Gundam Hand</a><a href="design.html">Finger design</a><a href="thumb.html">Thumb</a><a class="here" href="print-log.html">First print</a></nav>
+<h1>Printing the first index finger</h1>
+<p class="sub">3 December 2026 &middot; Bambu Lab P1S, 0.4 mm nozzle &middot; black PETG</p>
+<div class="abstract"><p>One complete index finger, eight printed parts, on a single plate. The final parts are meant to be nylon; this PETG set is for checking fits, pin holes and motion. Sliced at the 0.16 mm preset with adaptive layer height and no supports.</p></div>
+<figure><img src="img/print/index-finger-timelapse.gif" alt="Timelapse of the first Iteration 6 index finger printing in black PETG"><figcaption>The whole print, one frame per layer, from the printer's camera.</figcaption></figure>
+<div class="stats">
+<div class="stat"><b>1 h 9 min</b><span>estimated total, about 6 min of it preparation</span></div>
+<div class="stat"><b>16.7 g</b><span>of PETG, no filament changes</span></div>
+<div class="stat"><b>224</b><span>layers as counted by the printer, 21.7 mm tall</span></div>
+<div class="stat"><b>14 s</b><span>of overhang wall in the whole job, so supports stayed off</span></div></div>
+<p>The STEP files come straight from <code>export-for-print.bat</code>. The eight loaded were Base (Index Finger), Proximal IR left and right, Middle left and right, Distal (Default), LinkPIP (IR) and LinkDIP (Default), as separate objects. The printer and its AMS were synced first; slot A3 holds the black spool, set as Generic PETG, and all parts were assigned to it.</p>
+<div class="thumbs three contain">
+<figure><img src="img/print/ams.jpg" alt="AMS after syncing: black PETG in slot A3."><figcaption>AMS after syncing: black PETG in slot A3.</figcaption></figure>
+<figure><img src="img/print/plate.jpg" alt="The eight parts after auto-orient and arrange."><figcaption>The eight parts after auto-orient and arrange.</figcaption></figure>
+<figure><img src="img/print/parts-list.jpg" alt="The object list: the green icon marks a part with adaptive layers."><figcaption>The object list: the green icon marks a part with adaptive layers.</figcaption></figure>
+</div>
+<p>The process preset is <i>0.16mm Optimal</i>, left otherwise at its defaults: 15% sparse infill and 2 wall loops. Supports are off. Adaptive layer height is set per object in Bambu Studio, so it was applied to each of the eight parts at the default quality/speed setting of 0.50. It thins the layers where the surface is curved or sloped, mostly on the distal pad and the base, and keeps them thicker on the flat plates and links.</p>
+<div class="thumbs three contain">
+<figure><img src="img/print/support.jpg" alt="Support settings: support disabled."><figcaption>Support settings: support disabled.</figcaption></figure>
+<figure><img src="img/print/adaptive.jpg" alt="Adaptive layer height applied to the distal phalanx."><figcaption>Adaptive layer height applied to the distal phalanx.</figcaption></figure>
+<figure><img src="img/print/sliced.jpg" alt="Slicing result: 16.66 g, 1 h 9 min."><figcaption>Slicing result: 16.66 g, 1 h 9 min.</figcaption></figure>
+<figure><img src="img/print/layer-height.jpg" alt="Preview coloured by layer height."><figcaption>Preview coloured by layer height.</figcaption></figure>
+<figure><img src="img/print/line-type.jpg" alt="Preview coloured by line type. Overhang wall is 0.3% of the time, bridges 0.85 g"><figcaption>Preview coloured by line type. Overhang wall is 0.3% of the time, bridges 0.85 g.</figcaption></figure>
+<figure><img src="img/print/send.jpg" alt="Send dialog: PETG mapped to A3, timelapse on, auto bed levelling turned on."><figcaption>Send dialog: PETG mapped to A3, timelapse on, auto bed levelling turned on.</figcaption></figure>
+</div>
+<figure><img src="img/print/started.jpg" alt="Job accepted: bed heating to 70 &deg;C, nozzle to 255 &deg;C, filament loading."><figcaption>Job accepted: bed heating to 70 &deg;C, nozzle to 255 &deg;C, filament loading.</figcaption></figure>
+<h2>To check when it comes off the plate</h2>
+<p>The link pin holes are 1.5 mm and small printed holes usually come out tight, so try the wire before opening anything up. Check that the M3 screws pass through K, P and Q and that the nuts seat in their hex pockets, that the PIP slot lets the crank pin run to its stop without binding, and that the links sit between the plates without rubbing. With 2 walls and 15% infill this set says little about strength: a tip-load test would want more walls, and nylon.</p>
+<p class="note">The sliced project is saved as <code>print/index-finger-petg-016.3mf</code>. Part counts for all four fingers are in <code>print/bom.html</code>.</p>
+</main><script src="site.js"></script></body></html>

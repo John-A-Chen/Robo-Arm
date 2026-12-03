@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gundam Hand: build plan</title>
+<style>
+  :root { --bg:#f6f6f4; --card:#fff; --fg:#1b1b1f; --muted:#62626c; --line:#dcdcd6; --acc:#c2185b; --warn:#9a5b00; --warnbg:#fff4dd; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#17171a; --card:#1f1f24; --fg:#f0f0f2; --muted:#9a9aa6; --line:#33333b; --acc:#ff6fb1; --warn:#ffcf7a; --warnbg:#2c2416; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.55 "Segoe UI", system-ui, sans-serif; }
+  main { max-width: 900px; margin: 0 auto; padding: 32px 16px 80px; }
+  h1 { font-size: 32px; margin: 0 0 4px; }
+  h2 { font-size: 22px; margin: 44px 0 10px; padding-top: 14px; border-top: 3px solid var(--acc); }
+  h3 { font-size: 17px; margin: 24px 0 6px; }
+  p.lead { color: var(--muted); margin-top: 0; }
+  .wrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; background: var(--card); font-size: 15px; margin: 8px 0 14px; }
+  th, td { border: 1px solid var(--line); padding: 7px 10px; text-align: left; vertical-align: top; }
+  th { font-weight: 600; }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .note { background: var(--warnbg); color: var(--warn); border-left: 4px solid currentColor; padding: 10px 14px; margin: 12px 0; }
+  code { background: var(--card); border: 1px solid var(--line); padding: 1px 5px; border-radius: 4px; font-size: 14px; }
+  pre { background: var(--card); border: 1px solid var(--line); padding: 14px; overflow-x: auto; font: 13.5px/1.45 Consolas, monospace; }
+  li { margin: 4px 0; }
+  .tag { display:inline-block; font-size:12px; font-weight:600; padding:1px 8px; border-radius:10px; border:1px solid currentColor; color:var(--muted); margin-left:6px; }
+</style>
+</head>
+<body>
+<main>
+<p style="background:#fff4dd;color:#7a4a00;border-left:4px solid #c88a00;padding:10px 14px;margin:0 0 16px">Archived working page, kept as it was on 2 Dec 2026. The current write-up is the <a href="../design.html">finger design page</a> and the plan and status are on the <a href="../index.html">main page</a>.</p>
+<h1>Gundam Hand: build plan</h1>
+<p class="lead">Written 30 Nov 2026. A human-size, linkage-driven hand that grips real objects, driven by visible linear actuators. Each number is marked with where it comes from.</p>
+<div class="note"><b>2 Dec 2026:</b> this is the original plan and is kept as written. Since then the actuator became the LA-WR mini (S25 on three fingers, S20 on the pinky, on the 15.44 mm lever), which replaces the 10 mm choice in section 5. The thumb swing can't use an S10 across the palm (<a href="hand2.html#thumb">Hand 2 thumb layout</a>). Progress against the order of work in section 9 is tracked on <a href="status.html">scope and status</a>.</div>
+
+<h2>1. The story</h2>
+<p>My girlfriend's biomed society built a tendon-driven hand. I missed out on that project and didn't want to build the same thing. I had just watched Gundam, so I set out to build a mecha hand instead: rigid linkages, no strings, and pistons you can see.</p>
+<p>The starting point is the four-bar finger in Abdul Wahit et al. (2020). The claim to prove is that my changes give more joint angle and a better grasp than the paper's finger.</p>
+
+<h2>2. What the paper gives us to beat</h2>
+<p>Read from the full text on PubMed Central (PMC7435972).</p>
+<div class="wrap"><table>
+<tr><th>Index finger joint</th><th class="n">Designed range</th><th class="n">Measured on their print</th><th class="n">Achieved</th></tr>
+<tr><td>MCP (knuckle)</td><td class="n">85°</td><td class="n">73.9°</td><td class="n">86.7%</td></tr>
+<tr><td>PIP (middle joint)</td><td class="n">110°</td><td class="n">76.3°</td><td class="n">72.6%</td></tr>
+<tr><td>DIP (end joint)</td><td class="n">90°</td><td class="n">74.4°</td><td class="n">82.7%</td></tr>
+<tr><th>Total curl</th><th class="n">285°</th><th class="n">224.6°</th><th class="n">78.8%</th></tr>
+</table></div>
+<p>The PIP design range is 105° in the paper's Table 3 and 110° in its Table 7. The table above uses Table 7, because that is the one the measurements are compared against.</p>
+<div class="wrap"><table>
+<tr><th>Other figures</th><th>Value</th></tr>
+<tr><td>Bone lengths (proximal / middle / distal)</td><td>39.6 / 24.0 / 23.25 mm</td></tr>
+<tr><td>Linkage</td><td>Three double-rocker four-bars in series; one servo per finger; 5 servos</td></tr>
+<tr><td>Servo</td><td>1.8 kg·cm at 4.8 V, 0.1 s per 60°</td></tr>
+<tr><td>Load at the fingertip, 98.9 mm from the fixing</td><td>A pin starts to bend at 1.63 kg (average of 3); the finger breaks at 2.73 kg</td></tr>
+<tr><td>Material</td><td>ABS, 30% infill, ten shell layers</td></tr>
+<tr><td>How angles were measured</td><td>Motion capture, eight cameras, markers on the thumb and index finger only</td></tr>
+</table></div>
+<div class="note"><b>The paper does not give its linkage dimensions.</b> There are no coupler or crank lengths in it, only bone lengths, so its linkage cannot be rebuilt exactly. It also reports no fingertip or grip force. The comparison has to be against the numbers above.</div>
+
+<h2>3. How to prove the improvement</h2>
+<p>Three checks, in order of how convincing they are.</p>
+<h3>A. Bench test on the printed finger <span class="tag">the proof</span></h3>
+<ul>
+<li><b>Angle:</b> photograph the finger square-on, fully open and fully curled, with a dot on each pin. A script reads the joint angles from the two photos. Compare with 73.9° / 76.3° / 74.4° and the 224.6° total.</li>
+<li><b>Load:</b> repeat the paper's test. Clamp the base, hang weights from the fingertip in 100 g steps, and record when something first bends and when it breaks. Compare with 1.63 kg and 2.73 kg. Print three fingers, as they did.</li>
+<li><b>Grasp:</b> the paper only shows a small and a large cylinder. Use a fixed object set (pen, AA battery, soft-drink can, tennis ball, screwdriver, phone) and record held or dropped for each.</li>
+</ul>
+<h3>B. Linkage model <span class="tag">predicts A</span></h3>
+<p>A calculator that takes the link lengths and gives each joint's range, the fingertip path, and fingertip force per newton of actuator force. It shows whether a change to a link helps before printing it. The force part goes beyond the paper, which never reports grip force.</p>
+<h3>C. FEA on the weakest link <span class="tag">supports the load test</span></h3>
+<p>The same check that was run on the mecanum hub: load the fingertip, find the peak stress, and predict the bending load.</p>
+
+<h2>4. My finger, measured from CAD</h2>
+<p>Measured from <code>cad/Iteration 5/Finger.SLDASM</code>, exported to STEP, pin hole to pin hole.</p>
+<p>The bone lengths are modelled on my own finger. The paper uses average adult hand dimensions from another study, which is why the two differ slightly.</p>
+<div class="wrap"><table>
+<tr><th>Part</th><th class="n">Mine</th><th class="n">Paper</th></tr>
+<tr><td>Proximal phalanx, MCP to PIP</td><td class="n">40.0 mm</td><td class="n">39.6 mm</td></tr>
+<tr><td>Middle phalanx, PIP to DIP</td><td class="n">22.5 mm</td><td class="n">24.0 mm</td></tr>
+<tr><td>Metacarpal link (first coupler)</td><td class="n">38.15 mm</td><td class="n">not given</td></tr>
+<tr><td>Phalangeal link (second coupler)</td><td class="n">20.83 mm</td><td class="n">not given</td></tr>
+<tr><td>Crank radius at every joint</td><td class="n">3.55 mm</td><td class="n">not given</td></tr>
+<tr><td>Pin holes</td><td class="n">Ø1.775 mm</td><td class="n">not given</td></tr>
+</table></div>
+<div class="note"><b>The saved Iteration 5 assembly is not a connected linkage yet.</b> The far end of the metacarpal link is not pinned to the middle phalanx, so nothing drives the middle joint, and the second link sits at a dead point when the finger is straight. Solving the linkage from the part geometry, with the link pinned to the middle phalanx's crank hole, the middle joint turns about 0.73° for each degree of knuckle. For the paper's 85° of knuckle travel that is about 62° at the middle joint, below the paper's measured 76°. The cause is that the crank at both ends of the link is 3.55 mm. To gear the middle joint up, the fixed-end offset needs to be larger than the crank on the middle phalanx (about 1.3 to 1.5 times). This is a model result with an assumed assembly, not a measurement.</div>
+<p>The printed Gen 2 finger is the real evidence. <a href="../angle-check.html">angle-check.html</a> measures its joint ranges from the open and curled photos already in this folder.</p>
+
+<h3>Iteration 6 finger against the paper</h3>
+<p>Solved from the pin positions of <code>NotMyFinger.SLDASM</code> as exported from Iteration 4 on 30 Nov 2026. The Iteration 6 copy has not been re-exported. Open means the middle joint is straight; the end joint is then still bent about 11&deg;.</p>
+<div class="wrap"><table>
+<tr><th>Joint range</th><th class="n">Mine, 85&deg; knuckle (model)</th><th class="n">Mine, 79&deg; actuator (model)</th><th class="n">Paper design</th><th class="n">Paper print</th></tr>
+<tr><td>MCP</td><td class="n">85&deg;</td><td class="n">79&deg;</td><td class="n">85&deg;</td><td class="n">74&deg;</td></tr>
+<tr><td>PIP</td><td class="n">117&deg;</td><td class="n">110&deg;</td><td class="n">110&deg;</td><td class="n">76&deg;</td></tr>
+<tr><td>DIP</td><td class="n">78&deg;</td><td class="n">77&deg;</td><td class="n">90&deg;</td><td class="n">74&deg;</td></tr>
+<tr><th>Total</th><th class="n">279&deg;</th><th class="n">266&deg;</th><th class="n">285&deg;</th><th class="n">225&deg;</th></tr>
+</table></div>
+<div class="note">Design against design, this finger does not gain total angle over the paper: 279&deg; against 285&deg;. Only a measured print can be compared with their 225&deg;. The coupler transmission angle falls to about 30&deg; near both ends of travel, where friction and play will matter most. Collisions between parts are not modelled.</div>
+
+<h3>Tuned version: one new hole (corrected 30 Nov 2026)</h3>
+<p>An earlier version of this section said to change a 5.50 mm dimension on the proximal to 6.40 mm. In the CAD that dimension also drives the stop slot, so the middle phalanx's crank pin had to move with it. That let the knuckle travel to about 98&deg; before the stop, where the proximal runs over the link pin hole in the base. Do not change the slot or the crank.</p>
+<div class="wrap"><table>
+<tr><th>Dimension (from the PIP pin)</th><th class="n">Keep or change</th></tr>
+<tr><td>Stop slot pitch radius on Phalanx Proximal</td><td class="n">keep 5.50 mm</td></tr>
+<tr><td>Crank pin hole on Phalanx Middle</td><td class="n">keep 5.50 mm</td></tr>
+<tr><td>Link1A (base to middle)</td><td class="n">keep 34.84 mm</td></tr>
+<tr><td>Link2A pivot hole on Phalanx Proximal, on its own dimension</td><td class="n">5.50 &rarr; 6.40 mm, same direction</td></tr>
+</table></div>
+<div class="wrap"><table>
+<tr><th>Up to the stop (model)</th><th class="n">Original</th><th class="n">With the new hole</th><th class="n">Paper design</th><th class="n">Paper print</th></tr>
+<tr><td>Knuckle</td><td class="n">78.5&deg;</td><td class="n">78.5&deg;</td><td class="n">85&deg;</td><td class="n">74&deg;</td></tr>
+<tr><td>PIP</td><td class="n">110&deg;</td><td class="n">110&deg;</td><td class="n">110&deg;</td><td class="n">76&deg;</td></tr>
+<tr><td>DIP</td><td class="n">77&deg;</td><td class="n">92&deg;</td><td class="n">90&deg;</td><td class="n">74&deg;</td></tr>
+<tr><th>Total</th><th class="n">265&deg;</th><th class="n">281&deg;</th><th class="n">285&deg;</th><th class="n">225&deg;</th></tr>
+</table></div>
+<p>The stop is the 120&deg; slot at the PIP joint, which ends the curl at about 110&deg; of PIP bend. The knuckle range is unchanged, so the proximal clears the base hole as it did before. The new hole needs a local lug on the R7.5 boss for wall thickness. Collisions are not modelled.</p>
+
+<h2>5. Linear actuators: bill of materials</h2>
+<p>Six actuators: one per finger, plus two for the thumb (curl, and swing across the palm). The brief is visible pistons, cheap.</p>
+<div class="wrap"><table>
+<tr><th>Option</th><th>What it is</th><th class="n">Force</th><th class="n">Stroke</th><th class="n">Each (est.)</th><th>Verdict</th></tr>
+<tr><td><b>A. Geared micro push-rod</b></td><td>6 V metal-bodied mini actuator sold as "micro linear actuator", 10 to 30 mm stroke</td><td class="n">30 to 64 N at 15 mm/s</td><td class="n">10 / 21 / 30 mm</td><td class="n">about A$21</td><td><b>Recommended.</b> Looks like a piston, strong enough to grip. Over the A$15 target. No position feedback.</td></tr>
+<tr><td>B. DIY leadscrew</td><td>N20 gearmotor with an M3 or M4 threaded output shaft, printed nut and slider</td><td class="n">about 20 to 40 N</td><td class="n">any</td><td class="n">about A$7</td><td>Cheapest and fits the budget, but you design and print the slider, and it looks less like a piston.</td></tr>
+<tr><td>C. 1.5 g linear servo</td><td>Tiny hobby linear servo with built-in position control</td><td class="n">about 1 to 2 N</td><td class="n">7 to 10 mm</td><td class="n">about A$10</td><td>Too weak to grip anything. Fine only for a posing hand.</td></tr>
+<tr><td>D. Actuonix PQ12</td><td>Proper micro actuator with feedback, 20 mm stroke</td><td class="n">18 to 50 N</td><td class="n">20 mm</td><td class="n">about A$190</td><td>The reference part. Six would cost over A$1,100.</td></tr>
+</table></div>
+<div class="note">Prices are estimates. Option A is from US$13.83 to US$14.15 listings found on 30 Nov 2026, converted. Option D is from distributor prices of £94 to £114. Options B and C are from memory and not checked against a cart. Force figures are the sellers' claims.</div>
+<h3>Shopping list for option A</h3>
+<div class="wrap"><table>
+<tr><th>Item</th><th class="n">Qty</th><th class="n">Each</th><th class="n">Line</th></tr>
+<tr><td>6 V micro linear actuator, 10 mm stroke, 64 N / 15 mm/s version</td><td class="n">6</td><td class="n">$21</td><td class="n">$126</td></tr>
+<tr><td>DRV8833 dual motor driver board</td><td class="n">3</td><td class="n">$3</td><td class="n">$9</td></tr>
+<tr><td>ESP32 DevKit (30 or 38 pin)</td><td class="n">1</td><td class="n">$10</td><td class="n">$10</td></tr>
+<tr><td>PCA9685 16-channel PWM board</td><td class="n">1</td><td class="n">$6</td><td class="n">$6</td></tr>
+<tr><td>10 kΩ linear slide potentiometer, 20 to 30 mm travel (position feedback)</td><td class="n">6</td><td class="n">$2</td><td class="n">$12</td></tr>
+<tr><td>Light-touch tactile switch, 6 × 6 mm, about 1 N</td><td class="n">5</td><td class="n">$0.30</td><td class="n">$1.50</td></tr>
+<tr><td>6 V 5 A supply, or 2S LiPo with a 6 V 5 A buck converter</td><td class="n">1</td><td class="n">$20</td><td class="n">$20</td></tr>
+<tr><td>1000 µF 16 V capacitor, 3 A fuse and holder, wire, JST connectors</td><td class="n">1</td><td class="n">$12</td><td class="n">$12</td></tr>
+<tr><th>Total (estimate)</th><th></th><th></th><th class="n">about A$197</th></tr>
+</table></div>
+<p>With option B actuators the total is about A$113.</p>
+<h3>Chosen on 30 Nov: 10 mm stroke <span class="tag">superseded by LA-WR S25 / S20</span></h3>
+<ul>
+<li>64.5 mm retracted, 74.5 mm extended (a seller's "54.5 mm + stroke" formula), 12 &times; 16 mm tube, 4 mm mounting holes. Confirm against the drawing of the one you buy.</li>
+<li>Pins to a 7.1 mm lever at the knuckle. Using 9 of the 10 mm leaves margin and gives about 79&deg; of knuckle travel.</li>
+<li>Rear pivot 69.5 mm behind the knuckle pin, actuator axis 7.1 mm above it, lever square to the actuator at mid-travel. Extending curls the finger.</li>
+<li>Calculated: about 0.45 N&middot;m at the knuckle. Through the Iteration 6 linkage that is about 2 N at the tip when straight, 4 N at half curl and 11 N near full curl, before friction.</li>
+</ul>
+
+<h2>6. Wiring guide</h2>
+<p>For option A or B (plain DC motors inside the actuators). Not built or tested yet.</p>
+<pre>
+ 6 V supply ──[3 A fuse]──┬── 1000 µF ──┬── VM on all three DRV8833 boards
+                          │             └── motors (via the drivers)
+                          └── ESP32 5V/VIN pin  (or power the ESP32 from USB instead, never both)
+ GND: supply, ESP32, PCA9685 and all three DRV8833 boards joined together
+
+ ESP32 3V3 ──── PCA9685 VCC, the top of all six pots, nSLEEP on each DRV8833
+ ESP32 GPIO21 (SDA), GPIO22 (SCL) ──── PCA9685
+
+ PCA9685 ch 0,1   → DRV8833 #1 AIN1,AIN2 → index actuator
+ PCA9685 ch 2,3   → DRV8833 #1 BIN1,BIN2 → middle actuator
+ PCA9685 ch 4,5   → DRV8833 #2 AIN1,AIN2 → ring actuator
+ PCA9685 ch 6,7   → DRV8833 #2 BIN1,BIN2 → little actuator
+ PCA9685 ch 8,9   → DRV8833 #3 AIN1,AIN2 → thumb curl
+ PCA9685 ch 10,11 → DRV8833 #3 BIN1,BIN2 → thumb swing
+
+ Position pots (wiper)      → GPIO 32, 33, 34, 35, 36, 39      (one per actuator, other end to GND)
+ Fingertip switches         → GPIO 16, 17, 18, 19, 23          (other leg to GND, internal pull-ups on)
+</pre>
+<ul>
+<li><b>Why the PCA9685:</b> six motors need twelve PWM signals. Putting them on one I2C board leaves the ESP32's pins free for the six position inputs and five fingertip switches, and avoids its boot-strapping pins.</li>
+<li><b>Position:</b> the cheap actuators have no feedback. A slide pot fixed beside each rod gives position on an analogue input. Use only GPIO 32 to 39 for these; the other analogue pins stop working when Wi-Fi is on.</li>
+<li><b>Grip detection:</b> each fingertip switch closes at about 1 N. The firmware closes a finger until its switch closes or the pot reaches its limit, then stops. That gives a hold without crushing, and without current sensing.</li>
+<li><b>Current:</b> the DRV8833 handles about 1.2 A continuous per channel. Measure one actuator's stall current at 6 V before wiring all six. If it is over 1.2 A, limit the PWM duty or use a bigger driver.</li>
+<li><b>Never</b> power the motors from the ESP32's 3V3 or 5V pin. Motor power goes to VM only.</li>
+<li>Keep motor wires twisted and away from the pot wires, and put the 1000 µF capacitor close to the drivers.</li>
+</ul>
+
+<h2>7. Light-touch fingertip iteration</h2>
+<ul>
+<li>A two-piece fingertip: a rigid core fixed to the distal phalanx, and a cap that slides or hinges about 0.3 mm onto a 6 × 6 mm light-touch switch.</li>
+<li>A soft TPU pad over the cap for grip, the same lesson as the rollers on the mecanum wheel.</li>
+<li>Two thin wires per finger. Route them along the neutral side of each joint with a small loop at each pin so they don't pull tight when the finger curls.</li>
+<li>Start with the index finger and thumb only. That is enough for a pinch that stops on contact.</li>
+</ul>
+
+<h2>8. Wrist: design for it now, build it later</h2>
+<ul>
+<li>End the palm in a flat mounting face with four M3 holes on a square pattern and a centre hole for the cable bundle. The mecanum hub's four-bolt pattern is a good one to reuse.</li>
+<li>Bring all wires out through that centre hole on one connector, so the hand unplugs from whatever it is mounted to.</li>
+<li>Keep the six actuators inside the palm and the back of the hand, not the forearm. Then a later wrist only has to carry the hand, not route linkages through a joint.</li>
+<li>First wrist to add later: roll only (one actuator), then flex.</li>
+</ul>
+
+<h2>9. Order of work</h2>
+<ol>
+<li>Measure the printed Gen 2 finger with <a href="../angle-check.html">angle-check.html</a>.</li>
+<li>Fix the Iteration 5 assembly: pin the metacarpal link to the middle phalanx and change the crank ratio (section 4).</li>
+<li>Build the linkage calculator and get joint ranges, fingertip force and actuator stroke.</li>
+<li>Print three Iteration 5 fingers and run the angle and load tests against the paper's numbers.</li>
+<li>Order one actuator, measure its real force and stall current, then order the rest.</li>
+<li>Thumb, palm with the wrist face, then the light-touch fingertips.</li>
+</ol>
+
+<p class="lead">Reference: Abdul Wahit, Ahmad, Marhaban, Wada &amp; Izhar (2020). 3D Printed Robot Hand Structure Using Four-Bar Linkage Mechanism for Prosthetic Application. Sensors 20(15), 4174.</p>
+</main>
+</body>
+</html>

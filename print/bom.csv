@@ -1,0 +1,25 @@
+﻿Item,Source,Index / ring 1,Middle,Index / ring 2,Pinky,Total
+Base Index Finger.STEP,"print, PA6",1,1,1,1,4
+Phalanx Proximal IR RIGHT.STEP,"print, PA6",1,1,1,0,3
+Phalanx Proximal IR LEFT.STEP,"print, PA6",1,1,1,0,3
+Phalanx Proximal P RIGHT.STEP,"print, PA6",0,0,0,1,1
+Phalanx Proximal P LEFT.STEP,"print, PA6",0,0,0,1,1
+Phalanx Middle RIGHT.STEP,"print, PA6",1,0,1,0,2
+Phalanx Middle Middle R.STEP,"print, PA6",0,1,0,0,1
+Phalanx Middle Pinky R.STEP,"print, PA6",0,0,0,1,1
+Phalanx Middle LEFT.STEP,"print, PA6",1,0,1,0,2
+Phalanx Middle Middle L.STEP,"print, PA6",0,1,0,0,1
+Phalanx Middle Pinky L.STEP,"print, PA6",0,0,0,1,1
+Phalanx Distal Default.STEP,"print, PA6",1,0,1,1,3
+Phalanx Distal middle.STEP,"print, PA6",0,1,0,0,1
+LinkPIP IR.STEP,"print, PA6",1,1,1,0,3
+LinkPIP Pinky.STEP,"print, PA6",0,0,0,1,1
+LinkDIP Default.STEP,"print, PA6",1,0,1,0,2
+LinkDIP Middle.STEP,"print, PA6",0,1,0,0,1
+LinkDIP Pinky.STEP,"print, PA6",0,0,0,1,1
+"LA-WR mini linear actuator, S20 (20 mm stroke)",buy,0,0,0,1,1
+"LA-WR mini linear actuator, S25 (25 mm stroke)",buy,1,1,1,0,3
+Socket head cap screw M3 x 20,buy,2,2,2,2,8
+"Prevailing torque hex nut, M3",buy,4,4,4,4,16
+Button head screw M3 x 0.5 x 6,buy,2,2,2,2,8
+"Link pin, 1.0 mm wire (not modelled; 1.5 mm dowel planned)",buy / cut,4,4,4,4,16

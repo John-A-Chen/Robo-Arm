@@ -1,0 +1,18 @@
+link 27.50 mm between pins, 6.00 mm thick; 26234 tets, mesh 1 s
+{
+ "stl": "fea/hand2/linkpip-pinky.stl",
+ "force_N": 253.0,
+ "pin_to_pin_mm": 27.49964888866765,
+ "thickness_mm": 6.000005620332383,
+ "hole_r_mm": 0.75,
+ "tets": 26234,
+ "mesh_mm": 0.7,
+ "reaction_N": -253.00000000000435,
+ "max_disp_mm": 0.053647746197005367,
+ "vm_body_peak_MPa": 14.500704918968156,
+ "vm_body_p95_MPa": 6.6480160970601325,
+ "vm_loaded_hole_peak_MPa": 45.99623752680453,
+ "vm_loaded_hole_p95_MPa": 22.46185993019177,
+ "bearing_hand_MPa": 28.11108477883776
+}
+saved fea/hand2/linkpip-pinky

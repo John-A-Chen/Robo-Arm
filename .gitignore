@@ -1,0 +1,5 @@
+~$*
+__pycache__/
+*.pyc
+renders/hand2/frames/
+renders/hand2/old-palette/

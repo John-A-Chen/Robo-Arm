@@ -1,0 +1,18 @@
+{
+ "volume": 5,
+ "force_N": 53.8,
+ "pin_to_pin_mm": 20.000000000000004,
+ "thickness_mm": 2.5000000000000995,
+ "hole_r_mm": 0.7500000000000004,
+ "tets": 13151,
+ "mesh_mm": [
+  1.0,
+  0.35
+ ],
+ "reaction_N": -53.79999999999825,
+ "max_disp_mm": 0.023506154762854357,
+ "vm_body_peak_MPa": 7.481963998310195,
+ "vm_loaded_hole_peak_MPa": 13.312676082274963,
+ "vm_loaded_hole_p95_MPa": 10.239348197941203,
+ "bearing_hand_MPa": 14.346666666666087
+}

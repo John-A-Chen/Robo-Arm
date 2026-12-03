@@ -1,117 +1,56 @@
-# Robo-Arm  
-A lightweight, actuator-efficient robotic arm inspired by research-grade robotic mechanisms.  
-This repository documents the development of the arm across **Generation 1 → Generation 2**, focusing on mechanical optimisation, linkage design, and SolidWorks validation.
+# Robo-Arm: Gundam Hand
 
----
+A human-size robot hand driven by rigid linkages and visible linear actuators instead of tendons. It started from the four-bar finger in Abdul Wahit et al. (2020) and is being redesigned to beat that finger's range of motion and strength.
 
-## Overview  
-Robo-Arm is a compact, low-cost robotic arm prototype. The design draws on ideas from:
+![Hand 2 fingers closed](renders/hand2/hand2-hero-closed.png)
 
-**Abdul Wahit, Ahmad, Marhaban, Wada & Izhar (2020)**  
-*3D Printed Robot Hand Structure Using Four-Bar Linkage Mechanism for Prosthetic Application*  
-https://www.mdpi.com/1424-8220/20/15/4174
+## First print (3 Dec 2026)
 
-I reverse-engineered aspects of the paper’s four-bar finger geometry to understand how motion can be made more efficient through **mechanical advantage**, **distributed motion**, and **linkage ratios**.  
-The goal was to replicate the efficiency principles using rigid 3D-printed parts and hobby-grade actuators.
+![Timelapse of the first Iteration 6 index finger printing in black PETG](docs/img/print/index-finger-timelapse.gif)
 
----
+The eight parts of one index finger on a Bambu Lab P1S: black PETG, 0.16 mm adaptive layers, no supports, one frame per layer. Fits and motion are not checked yet. Details are in [docs/print-log.html](docs/print-log.html).
 
-## Project Goals  
-- Develop an actuator-efficient robotic arm using simple, accessible components  
-- Improve performance by optimising a **four-bar linkage**  
-- Iterate from Gen 1 to Gen 2 with measurable improvements in range of motion  
-- Use SolidWorks simulation to validate design decisions  
-- Keep the design open-source and easy to replicate  
+## Where it stands (3 Dec 2026)
 
----
+- **Fingers:** Iteration 6 / Hand 2. Each finger has three joints coupled by two crossed four-bars (LinkPIP and LinkDIP, 6 mm thick), driven by one LA-WR mini linear actuator on a 15.44 mm lever at the knuckle. The index, middle and ring use S25 actuators and the pinky an S20. The middle and pinky have their own phalanx and link lengths, matched to human proportions.
+- **Range (model):** the index, middle and ring reach a 95° knuckle and about 296° of total curl. The paper designed for 285° and measured 225° on its print. The pinky reaches 254°.
+- **Strength (model):** the link holes reach PLA yield at 35 to 45 N at the fingertip, against about 17 N for the earlier 2.5 mm links. The 1.0 mm wire pins (about 4 N) are now the weakest part.
+- **In progress:** palm, fingertips, thumb (an S10 fits for the curl; the swing drive is still open).
+- **Not started:** pins, electronics, firmware, printing the rest of Hand 2, bench tests against the paper.
 
-## Generations
+The plan and status are on [docs/index.html](docs/index.html).
 
-### Generation 1  
-The baseline prototype.
+## Documentation
 
-**Characteristics:**  
-- Unoptimised four-bar linkage  
-- Limited range of motion (especially at extremes)  
-- High torque load on the main actuator  
-- Some binding and awkward linkage angles  
-- Served mainly as a functional proof of concept  
+Open these in a browser:
 
-### Generation 2  
-A significantly improved design informed by SolidWorks analysis.
+| Page | What it covers |
+|---|---|
+| [docs/index.html](docs/index.html) | Background, status of every workstream, next steps, plan, actuators and wiring |
+| [docs/design.html](docs/design.html) | The finger against Abdul Wahit et al. (2020): mechanism, geometry and SolidWorks sketches, range, FEA, and whether it's stronger |
+| [docs/thumb.html](docs/thumb.html) | Next step: thumb layout to scale with LA-WR actuators |
+| [docs/print-log.html](docs/print-log.html) | Printing the first index finger: slicing settings, screenshots and timelapse |
+| [docs/workspace-3d.html](docs/workspace-3d.html) | All four fingers swept through their curl, in place on the hand |
+| [docs/reading-list.html](docs/reading-list.html) | Related hand papers |
 
-**Key Improvements:**  
-- **Optimised four-bar linkage** (better ratios + reduced binding)  
-- Smoother and larger range of motion  
-- Improved actuator efficiency  
-- Reduced structural flex and backlash  
-- Cleaner and more compact geometry  
+Older working pages are in `docs/archive/`. Render colours are placeholders; the parts are meant to be printed in PA6 or a similar nylon.
 
----
-
-## Research Influence  
-Key ideas adapted from the Sensors paper include:  
-- Distributing motion across multiple joints instead of relying on one actuator  
-- Using geometry to reduce torque requirements  
-- Lightweight structural design to reduce inertia  
-- Kinematic reasoning for workspace prediction  
-
-These concepts were reverse-engineered and applied to a rigid linkage system to explore whether similar efficiency gains could be achieved without soft actuators.
-
----
-
-## CAD + Simulation  
-All parts were designed and refined in SolidWorks.
-
-**Engineering steps included:**  
-- Four-bar mechanism optimisation  
-- Motion studies + range-of-motion analysis  
-- Interference checks  
-- Evaluating torque requirements  
-- Iterative prototyping  
-
-Planned additions:  
-- STEP files  
-- Annotated engineering drawings  
-- Assembly instructions  
-- Photos of prototypes  
-
----
-
-## ROS / ROS2?  
-I am still uncertain whether ROS or ROS2 is necessary for a small arm like this.  
-While ROS would allow:  
-- higher-level planning  
-- simulation  
-- sensor fusion  
-- modular control  
-
-…it may also be overkill for:  
-- a small number of DOFs  
-- simple kinematic paths  
-- microcontroller-level control loops  
-
-For now, the project is hardware-focused, and ROS integration is a “maybe later” experiment.
-
----
-
-## Repository Structure  
-```
-
-/cad            SolidWorks source files
-/stl            STL exports for printing
-/docs           Notes and references
-/src            (future) control firmware
-README.md       Documentation
+## Repository structure
 
 ```
+cad/Iteration 1..6     SolidWorks parts and assemblies, one folder per iteration (Hand 2 is in Iteration 6)
+cad/Shared             Shared parts: fingertips, the LA-WR mini and Glideforce GF01 actuator libraries
+fea/                   Link FEA scripts (gmsh + scikit-fem) and results
+renders/hand2/         Blender renders, animation (mp4, gif) and the .blend
+docs/                  The pages above (images in docs/img, old pages in docs/archive)
+stl/                   STL exports for printing
+src/                   Firmware (not started)
+```
 
----
+## Earlier generations
 
-## Why This Project  
-This project shows how mechanical optimisation and thoughtful geometry can dramatically improve actuator performance, even with inexpensive hardware. Robotics is fun because it merges design, mechanics, simulation and experimentation—and iterating from Gen 1 to Gen 2 demonstrates real engineering progress.
+Gen 1 and Gen 2 were single printed fingers driven by a hobby servo. Gen 1 was the proof of concept, with a limited range and awkward linkage angles. Gen 2 reworked the four-bar ratios for a larger, smoother range. Photos are in `docs/` (`GEN1 compare GEN2.jpg`).
 
----
+## Reference
 
-## Reference  
 Abdul Wahit, M. A., Ahmad, S. A., Marhaban, M. H., Wada, C., & Izhar, L. I. (2020). *3D Printed Robot Hand Structure Using Four-Bar Linkage Mechanism for Prosthetic Application.* Sensors, 20(15), 4174. https://www.mdpi.com/1424-8220/20/15/4174

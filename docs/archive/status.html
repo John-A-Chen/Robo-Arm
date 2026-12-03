@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gundam Hand status</title>
+<style>
+  :root { --bg:#f6f6f4; --card:#fff; --fg:#1b1b1f; --muted:#62626c; --line:#dcdcd6; --acc:#c2185b; --warn:#9a5b00; --warnbg:#fff4dd; --good:#1b7f3b; --goodbg:#e7f5ea; --wip:#1f5fa8; --wipbg:#e6eefa; --todo:#62626c; --todobg:#efefec; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#17171a; --card:#1f1f24; --fg:#f0f0f2; --muted:#9a9aa6; --line:#33333b; --acc:#ff6fb1; --warn:#ffcf7a; --warnbg:#2c2416; --good:#6fdc8c; --goodbg:#16291c; --wip:#8ab8ff; --wipbg:#17233a; --todo:#9a9aa6; --todobg:#26262c; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.55 "Segoe UI", system-ui, sans-serif; }
+  main { max-width: 960px; margin: 0 auto; padding: 32px 16px 80px; }
+  h1 { font-size: 32px; margin: 0 0 4px; }
+  h2 { font-size: 21px; margin: 42px 0 10px; padding-top: 12px; border-top: 3px solid var(--acc); }
+  p.lead { color: var(--muted); margin-top: 0; }
+  .wrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; background: var(--card); font-size: 15px; margin: 8px 0 14px; }
+  th, td { border: 1px solid var(--line); padding: 7px 10px; text-align: left; vertical-align: top; }
+  .st { display:inline-block; font-size:12px; font-weight:600; padding:1px 9px; border-radius:10px; white-space: nowrap; }
+  .done { color: var(--good); background: var(--goodbg); }
+  .wip { color: var(--wip); background: var(--wipbg); }
+  .todo { color: var(--todo); background: var(--todobg); }
+  .open { color: var(--warn); background: var(--warnbg); }
+  .bar { display:flex; height: 16px; border-radius: 8px; overflow: hidden; border: 1px solid var(--line); margin: 6px 0 4px; }
+  .bar span { display:block; }
+  .legend { color: var(--muted); font-size: 14px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 12px 0; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px; }
+  .card a { color: var(--acc); font-weight: 600; text-decoration: none; }
+  .card p { margin: 6px 0 0; color: var(--muted); font-size: 14px; }
+  .hero { width: 100%; border-radius: 10px; border: 1px solid var(--line); display: block; margin: 14px 0 6px; }
+  .cap { color: var(--muted); font-size: 14px; margin: 0 0 16px; }
+  .note { background: var(--warnbg); color: var(--warn); border-left: 4px solid currentColor; padding: 10px 14px; margin: 12px 0; }
+  li { margin: 4px 0; }
+  code { background: var(--card); border: 1px solid var(--line); padding: 1px 5px; border-radius: 4px; font-size: 14px; }
+</style>
+</head>
+<body>
+<main>
+<p style="background:#fff4dd;color:#7a4a00;border-left:4px solid #c88a00;padding:10px 14px;margin:0 0 16px">Archived working page, kept as it was on 2 Dec 2026. The current write-up is the <a href="../design.html">finger design page</a> and the plan and status are on the <a href="../index.html">main page</a>.</p>
+<h1>Gundam Hand: scope and status</h1>
+<p class="lead">Where the whole project stands, 2 Dec 2026. A human-size, linkage-driven hand with visible linear actuators, built to beat the four-bar finger in Abdul Wahit et al. (2020). This page links to every other page in <code>docs/</code>.</p>
+
+<img class="hero" src="../../renders/hand2/hand2-hero-closed.png" alt="Hand 2 fingers closed, render">
+<p class="cap">Hand 2 fingers, rendered in the SolidWorks colours. The palm and thumb aren't in it yet.</p>
+
+<h2>Progress</h2>
+<div class="bar" role="img" aria-label="5 of 14 workstreams done, 4 in progress, 5 not started">
+  <span style="width:35.7%;background:#1b7f3b"></span><span style="width:28.6%;background:#1f5fa8"></span><span style="width:35.7%;background:#c9c9c3"></span>
+</div>
+<p class="legend">14 workstreams: 5 done, 4 in progress, 5 not started. That counts workstreams, not hours: the build and test work still to come is the larger part.</p>
+
+<h2>Scope</h2>
+<div class="wrap"><table>
+<tr><th>In scope</th><th>Out of scope for now</th></tr>
+<tr><td>
+<ul>
+<li>Four fingers, each with three joints coupled by two four-bars and driven by one linear actuator</li>
+<li>Thumb with curl, then swing across the palm</li>
+<li>Palm that holds all six actuators, with a flat wrist mounting face</li>
+<li>Light-touch fingertips that stop the grip on contact</li>
+<li>Electronics and firmware for open, close and grip-until-contact</li>
+<li>Bench tests against the paper: joint angles, fingertip load, grasp set</li>
+<li>Documentation: kinematics, FEA, renders, build notes</li>
+</ul>
+</td><td>
+<ul>
+<li>A powered wrist (the mounting face only)</li>
+<li>Finger splay (side-to-side) motion</li>
+<li>Position control better than a slide pot per actuator</li>
+<li>ROS integration</li>
+</ul>
+</td></tr>
+</table></div>
+
+<h2>Workstreams</h2>
+<div class="wrap"><table>
+<tr><th>Workstream</th><th>Status</th><th>Where it stands</th><th>Page</th></tr>
+<tr><td>Paper review and targets</td><td><span class="st done">done</span></td><td>MCP 85&deg;, PIP 110&deg;, DIP 90&deg; designed; 225&deg; total measured on their print; pin bent at 16 N.</td><td><a href="build-plan.html">build plan</a>, <a href="../reading-list.html">reading list</a></td></tr>
+<tr><td>Finger linkage design (Iteration 6)</td><td><span class="st done">done</span></td><td>Crossed four-bars, 6.40 mm cranks, LinkPIP and LinkDIP widened to 6 mm. Per-finger configurations: index/ring, middle (26.1 mm middle phalanx, 24 mm LinkDIP), pinky (18.2 mm, 16 mm).</td><td><a href="characterisation.html">characterisation</a></td></tr>
+<tr><td>Linkage model and range of motion</td><td><span class="st done">done</span></td><td>Solved from the CAD pin holes. Index, middle and ring reach a 95&deg; knuckle and about 296&deg; total curl; pinky 254&deg;.</td><td><a href="hand2.html#closing">Hand 2</a></td></tr>
+<tr><td>Link FEA</td><td><span class="st done">done</span></td><td>All six link variants checked. Weakest is the middle LinkPIP hole, yielding at about 35 N at the tip. The old Link1A yielded at about 17 N.</td><td><a href="hand2.html#fea">Hand 2</a></td></tr>
+<tr><td>Actuator choice and CAD library</td><td><span class="st done">done</span></td><td>LA-WR mini actuator modelled with S10 to S30 configurations. S25 on index, middle and ring; S20 on the pinky.</td><td><a href="hand2.html#closing">Hand 2</a></td></tr>
+<tr><td>Hand 2 finger assembly</td><td><span class="st wip">in progress</span></td><td>All four fingers mounted and closing. Open items: middle rear pivot 1.5 mm behind the others, pinky stops at 78&deg; on its S20, knuckle stop value.</td><td><a href="hand2.html">Hand 2</a></td></tr>
+<tr><td>Fingertips</td><td><span class="st wip">in progress</span></td><td>Distal parts reworked on 2 Dec. The light-touch switch tip (rigid core, sliding cap, TPU pad) isn't drawn yet. Not analysed.</td><td><a href="build-plan.html">build plan &sect;7</a></td></tr>
+<tr><td>Palm</td><td><span class="st wip">in progress</span></td><td>Being redrawn; the current part doesn't export. Needs the four finger bases, thumb swivel, curl actuator pocket and wrist face.</td><td></td></tr>
+<tr><td>Thumb</td><td><span class="st wip">in progress</span></td><td>Layout drawn to scale with LA-WR actuators. An S10 fits for the curl; an S10 can't fit across the palm for the swing. <code>Thumb.SLDASM</code> exists from 1 Dec.</td><td><a href="hand2.html#thumb">Hand 2</a></td></tr>
+<tr><td>Pins</td><td><span class="st todo">not started</span></td><td>1.0 mm paperclip wire in &Oslash;1.5 holes bends at about 3 to 4 N at the tip. Now the weakest part of every finger.</td><td><a href="characterisation.html#static">characterisation &sect;7</a></td></tr>
+<tr><td>Electronics and wiring</td><td><span class="st todo">not started</span></td><td>Plan: ESP32, PCA9685, three DRV8833, a slide pot per actuator, fingertip switches. Check the LA-WR voltage and stall current against the drivers first.</td><td><a href="build-plan.html">build plan &sect;6</a></td></tr>
+<tr><td>Firmware</td><td><span class="st todo">not started</span></td><td>Close until the fingertip switch or the pot limit; stop at the open end (see the middle-finger note).</td><td></td></tr>
+<tr><td>Print and assemble</td><td><span class="st todo">not started</span></td><td>Gen 1 and Gen 2 single fingers were printed earlier. Hand 2 hasn't been printed.</td><td></td></tr>
+<tr><td>Bench tests against the paper</td><td><span class="st todo">not started</span></td><td>Angle check from photos, fingertip load test in 100 g steps on three fingers, grasp set.</td><td><a href="../angle-check.html">angle check</a></td></tr>
+</table></div>
+
+<h2>Open decisions</h2>
+<div class="wrap"><table>
+<tr><th>Decision</th><th>Options</th><th>What the numbers say</th></tr>
+<tr><td>Thumb swing drive</td><td>Small servo on the swivel axis; or lock the swivel for the first build</td><td>An S10 across the palm overhangs about 15 mm; on a 45&deg; slant it loses 30% of its force.</td></tr>
+<tr><td>Pinky actuator</td><td>Keep the S20 (78&deg; knuckle); or S25 with the rear pivot 5 mm forward</td><td>Same housing; S25 adds 5 mm to the length and would match the other fingers' 95&deg;.</td></tr>
+<tr><td>Middle rear pivot</td><td>Leave at 92.8 mm; or move 1.5 mm forward to 91.3 mm</td><td>It already reaches 95&deg;. Moving it stops the rod stalling about 2 mm short at the open end.</td></tr>
+<tr><td>Link pins</td><td>1.5 mm hardened dowels; M1.5 screws; size the holes to the wire</td><td>Any snug pin moves the first failure from about 4 N to the plastic, at 35 to 45 N.</td></tr>
+<tr><td>Middle finger proximal</td><td>Keep 37.6 mm; or lengthen towards 44.6 mm</td><td>Biggest remaining gap from a human hand. LinkPIP and the lever geometry would need redoing.</td></tr>
+</table></div>
+
+<h2>Next steps</h2>
+<ol>
+<li>Finish the palm: finger bases, thumb swivel, thumb curl pocket on the palm side, wrist face.</li>
+<li>Pick the thumb swing drive, then open <code>Thumb.SLDASM</code> and fit the S10 curl actuator.</li>
+<li>Choose the pins and update the link holes to suit.</li>
+<li>Run the whole hand through its curl in SolidWorks for collisions, and check a hex key reaches every screw.</li>
+<li>Order one actuator, measure its force and stall current, then order the rest.</li>
+<li>Print one finger, run the angle and load tests, then print the hand.</li>
+</ol>
+
+<h2>Log</h2>
+<div class="wrap"><table>
+<tr><th>Date</th><th>What happened</th></tr>
+<tr><td>30 Nov 2026</td><td>Build plan written: paper targets, actuator options, wiring, thumb and wrist plan. Iteration 6 finger tuned (one new hole for a 92&deg; DIP).</td></tr>
+<tr><td>1 Dec 2026</td><td>Finger characterisation page, 3D workspace, link FEA (Link1A yields at about 17 N). Actuator libraries for the Glideforce GF01 and LA-WR mini. Hand 2 assembled with four fingers.</td></tr>
+<tr><td>1 to 2 Dec, overnight</td><td>First Hand 2 renders and animation in Blender, FEA of the widened 6 mm links (2.6&times; lower stress). The middle finger was found to close only to 77&deg;.</td></tr>
+<tr><td>2 Dec 2026</td><td>Middle finger lengthened to human proportions and its actuator mount moved forward; it now closes to 95&deg;. Pinky middle phalanx shortened. Thumb drawn to scale with LA-WR actuators. Renders redone in the SolidWorks colours.</td></tr>
+</table></div>
+
+<h2>All pages</h2>
+<div class="cards">
+  <div class="card"><a href="hand2.html">Hand 2 check</a><p>Renders, animation, how far each finger closes, link forces and FEA, thumb layout.</p></div>
+  <div class="card"><a href="characterisation.html">Finger characterisation</a><p>The single-finger write-up against the paper: dimensions, range, statics, grip and load test plan.</p></div>
+  <div class="card"><a href="build-plan.html">Build plan</a><p>The 30 Nov plan: targets, actuator options, wiring guide, fingertips, wrist.</p></div>
+  <div class="card"><a href="../workspace-3d.html">3D workspace</a><p>Fingertip point cloud for all four fingers.</p></div>
+  <div class="card"><a href="../angle-check.html">Angle check</a><p>Joint angles read from open and curled photos of the printed Gen 2 finger.</p></div>
+  <div class="card"><a href="../reading-list.html">Reading list</a><p>Hand papers, with free copies where there are any.</p></div>
+</div>
+</main>
+</body>
+</html>

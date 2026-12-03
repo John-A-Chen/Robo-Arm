@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gundam Hand design</title>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<main>
+<nav class="top"><a href="index.html">Gundam Hand</a><a class="here" href="design.html">Finger design</a><a href="thumb.html">Thumb</a><a href="workspace-3d.html">3D workspace</a><a href="reading-list.html">Reading list</a></nav>
+
+<h1>A linkage finger against the paper it came from</h1>
+<p class="sub">Hand 2, Iteration 6 &middot; design and analysis as of 2 Dec 2026 &middot; nothing on this page has been measured on a print yet</p>
+
+<div class="abstract">
+<p>The fingers of this hand started as the four-bar finger in Abdul Wahit et al. (2020), a 3D-printed prosthetic hand. This write-up asks one question of the current design: is it a stronger finger than the paper's, or just the same finger adapted to my hand and to linear actuators? The answer, from the CAD and the models, is that it is mostly adapted. It reaches slightly more curl than the paper designed for, and its links are about 1.5 times stronger than the load that broke the paper's finger. But the wire pins that hold the links are weaker than theirs. Until those pins are replaced, the finger as drawn would fail first, at about 4 N.</p>
+</div>
+
+<div class="stats">
+<div class="stat"><b>296&deg;</b><span>total curl of the index, middle and ring (model). The paper designed 285&deg; and measured 225&deg; on its print.</span></div>
+<div class="stat"><b>35&ndash;45 N</b><span>fingertip load at which the link pin holes reach yield (model). The paper's finger broke at 27 N.</span></div>
+<div class="stat"><b>about 4 N</b><span>where the 1.0 mm wire pins bend. This is the weak point, and it is weaker than the paper's.</span></div>
+<div class="stat"><b>1 per finger</b><span>LA-WR mini linear actuator, so every finger moves on its own.</span></div>
+</div>
+
+<h2 id="intro">1. Starting point</h2>
+<p>Abdul Wahit et al. built an index finger from three double-rocker four-bars in series, driven by a hobby servo, and printed it in ABS. They designed for 85&deg; at the knuckle, 110&deg; at the middle joint (PIP) and 90&deg; at the end joint (DIP), 285&deg; in total, and their print reached 224.6&deg;, or 79% of that. In a tip-load test on a straight finger, a pin started to bend at 16 N and the finger broke at 27 N. The paper gives bone lengths (39.6, 24.0 and 23.25 mm) but no linkage dimensions, so the links here were reverse-engineered by tracing the flat link drawings in its figures, then redrawn. Nothing in this design comes from their CAD. The finger was then scaled to my own hand, the cranks were moved out to 6.4 mm, and the drive was changed from a servo turning the knuckle to a linear actuator pushing a lever on the proximal phalanx. That last change is the point of the project: rigid links and pistons you can see, like a Gundam hand, instead of tendons.</p>
+
+<h2 id="mechanism">2. How the finger moves</h2>
+<figure>
+<img src="img/finger-section.gif" alt="Half-section of the index finger opening and closing">
+<figcaption><b>Figure 1.</b> The index finger in half section, opening and closing. The near half is cut away so the two links show. Outlines come from the exported CAD meshes, posed by solving the linkage at each actuator position. Hatched parts are cut by the section plane.</figcaption>
+</figure>
+<p>Three bones turn on M3 screws at K (knuckle), P (PIP) and Q (DIP). The actuator only drives the proximal phalanx: it pushes pin R, 15.44 mm from the knuckle, and turns the proximal about K. Everything else follows through two crossed four-bars. LinkPIP runs from a fixed pin A on the knuckle mount to a crank pin B on the middle phalanx. As the proximal turns, the distance from A to the PIP joint changes, so LinkPIP pulls the middle phalanx round P. LinkDIP does the same one joint further out. It runs from pin C on the proximal to a crank pin D on the distal, and pulls the distal round Q as the middle phalanx turns. Over the full 22.6 mm of usable stroke, the index goes from straight to 95&deg; at the knuckle, 110&deg; at the PIP and 92&deg; at the DIP. A curved slot in the proximal stops the PIP at 110&deg;.</p>
+<p>The paper drives each finger with its own servo, so independent fingers are not new. What changes here is the actuator: one LA-WR mini linear actuator per finger (S25 on the index, middle and ring, S20 on the pinky), mounted on the back of the hand. The renders below are from the Hand 2 assembly with each actuator set to a different stroke. The colours are only for the renders: the plan is to print every part in PA6 or a similar nylon.</p>
+<div class="thumbs three">
+<figure><img src="img/poses/point.jpg" alt="Pointing pose"><figcaption>Point: index open, the other three closed.</figcaption></figure>
+<figure><img src="img/poses/peace.jpg" alt="Two fingers open"><figcaption>Index and middle open, ring and pinky closed.</figcaption></figure>
+<figure><img src="img/poses/ripple.jpg" alt="Staggered fingers"><figcaption>Staggered: 0, 33, 66 and 100% stroke.</figcaption></figure>
+<figure><img src="img/poses/hook.jpg" alt="Hook grip"><figcaption>All at 55% stroke, a hook grip.</figcaption></figure>
+<figure><img src="img/poses/pinky-only.jpg" alt="Pinky closed"><figcaption>Pinky alone.</figcaption></figure>
+<figure><img src="img/poses/three.jpg" alt="Index closed"><figcaption>Index alone.</figcaption></figure>
+</div>
+<figure class="fig-narrow">
+<video src="img/wave.mp4" poster="img/poses/ripple.jpg" autoplay loop muted playsinline></video>
+<figcaption><b>Figure 2.</b> All four actuators driven out of phase. Rendered in Blender from the CAD export (fictional colours). More stills: <a href="img/renders/hero-closed.jpg">fist</a>, <a href="img/renders/hero-open.jpg">open</a>, <a href="img/renders/side-closed.jpg">side</a>, <a href="img/renders/top-open.jpg">top</a>, <a href="img/renders/back-closed.jpg">back</a>.</figcaption>
+</figure>
+
+<h2 id="geometry">3. Geometry and design intent</h2>
+<p>All of the kinematics come down to the pin-to-pin distances in Figure 3. The bones are measured from my own hand rather than the population average the paper used, so the index is shorter overall. It is 79.9 mm from knuckle to tip against the paper's 98.9 mm (measured to its fixing, so not quite the same reference). The middle finger and pinky get their own middle phalanges, 26.1 and 18.2 mm, close to average human proportions (26.3 and 18.1 mm). Their LinkDIPs are lengthened or shortened to match, 24 and 16 mm, so the DIP still follows the PIP the same way. The pinky's proximal and LinkPIP are shorter too. The crank radii stay the same on every finger: 6.40 mm for B and C, and 7.0 mm for D. That keeps the coupling ratios close across the hand. The 6.40 mm cranks were the main change from the traced paper geometry. On the original 5.5 mm crank the DIP reached only 77&deg;, and moving the LinkDIP pivot to 6.40 mm took it to 92&deg;.</p>
+<div class="thumbs three contain">
+<figure><img src="img/finger-dimensions-index.png" alt="Index finger dimensions"><figcaption><b>Figure 3a.</b> Index and ring.</figcaption></figure>
+<figure><img src="img/finger-dimensions-middle.png" alt="Middle finger dimensions"><figcaption><b>3b.</b> Middle.</figcaption></figure>
+<figure><img src="img/finger-dimensions-pinky.png" alt="Pinky dimensions"><figcaption><b>3c.</b> Pinky.</figcaption></figure>
+</div>
+<div class="wrap"><table>
+<caption>Table 1. Pin centre to pin centre, mm, from the CAD. The paper gives bone lengths only.</caption>
+<tr><th></th><th class="n">Index / ring</th><th class="n">Middle</th><th class="n">Pinky</th><th class="n">Paper (index)</th></tr>
+<tr><td>Proximal K&ndash;P</td><td class="n">37.6</td><td class="n">37.6</td><td class="n">30.1</td><td class="n">39.6</td></tr>
+<tr><td>Middle P&ndash;Q</td><td class="n">22.1</td><td class="n">26.1</td><td class="n">18.2</td><td class="n">24.0</td></tr>
+<tr><td>Knuckle to tip, straight</td><td class="n">79.9</td><td class="n">88.9</td><td class="n">68.3</td><td class="n">98.9 to fixing</td></tr>
+<tr><td>LinkPIP A&ndash;B</td><td class="n">35.0</td><td class="n">35.0</td><td class="n">27.5</td><td class="n">not given</td></tr>
+<tr><td>LinkDIP C&ndash;D</td><td class="n">20.0</td><td class="n">24.0</td><td class="n">16.0</td><td class="n">not given</td></tr>
+<tr><td>Cranks P&ndash;B, P&ndash;C / Q&ndash;D</td><td class="n" colspan="3" style="text-align:center">6.40 / 7.0 on every finger</td><td class="n">not given</td></tr>
+<tr><td>Actuator lever K&ndash;R</td><td class="n" colspan="3" style="text-align:center">15.44</td><td class="n">servo horn</td></tr>
+</table></div>
+<p>The sketches below are screenshots of the SolidWorks sketches themselves, captured with the parts opened read-only. They show the dimensions that drive each part, so anyone remaking the finger can see what was set on purpose and what follows from it. Most of the outline is radii chosen to clear the neighbouring link through the full curl. The dimensions that matter for the motion are the hole positions.</p>
+<div class="thumbs contain">
+<figure><img src="img/sketches/base.jpg" alt="Knuckle mount sketch"><figcaption>Knuckle mount. Ground pin A sits 7.25 mm behind and 1.75 mm below the knuckle hole, 7.46 mm away. This offset sets how hard LinkPIP pulls the PIP round.</figcaption></figure>
+<figure><img src="img/sketches/proximal-outline.jpg" alt="Proximal phalanx outline sketch"><figcaption>Proximal outline. K to P is 37.5 &times; 2.5 mm, giving 37.6. The lever hole R is 13.5 by 7.5 mm from K (15.44 mm). The R30 and R8.5 waist clears LinkPIP when the finger is closed.</figcaption></figure>
+<figure><img src="img/sketches/proximal-pip-end.jpg" alt="Proximal PIP end sketch"><figcaption>Proximal PIP end. The 110&deg; slot is the PIP stop: the crank pin B rides in it. The small hole is LinkDIP pivot C, 6.40 mm from P.</figcaption></figure>
+<figure><img src="img/sketches/middle-index.jpg" alt="Middle phalanx sketch, index"><figcaption>Middle phalanx, index and ring: 22.0 &times; 2.5 mm between the M3 holes. Each finger is a configuration of this one sketch.</figcaption></figure>
+<figure><img src="img/sketches/middle-middle.jpg" alt="Middle phalanx sketch, middle finger"><figcaption>Middle phalanx, middle finger: 26.0 mm (26.1 between the pins).</figcaption></figure>
+<figure><img src="img/sketches/middle-pinky.jpg" alt="Middle phalanx sketch, pinky"><figcaption>Middle phalanx, pinky: 18.0 mm (18.2 between the pins).</figcaption></figure>
+<figure><img src="img/sketches/middle-crank.jpg" alt="Middle phalanx crank sketch"><figcaption>Middle phalanx crank: pin B at 6.40 mm from P, 165&deg; round from the bone axis.</figcaption></figure>
+<figure><img src="img/sketches/distal.jpg" alt="Distal phalanx sketch"><figcaption>Distal: crank pin D 7.0 mm from Q at 22.5&deg;. The pad is 20 mm long with R7.5 and R4.5 corners.</figcaption></figure>
+<figure><img src="img/sketches/linkpip-imr.jpg" alt="LinkPIP sketch"><figcaption>LinkPIP: 35.0 mm (27.5 on the pinky). It is tapered from R5 to R3.43 to fit between the plates near B.</figcaption></figure>
+<figure><img src="img/sketches/linkdip-middle.jpg" alt="LinkDIP sketch"><figcaption>LinkDIP: 20, 24 or 16 mm by configuration, R3.25 ends, &oslash;1.5 pin holes.</figcaption></figure>
+</div>
+
+<h2 id="range">4. Range of motion</h2>
+<p>The linkage was solved from the pin holes in the exported Hand 2 meshes, finger by finger, at every actuator position from fully retracted to fully extended. Design against design, the index gains 11&deg; over the paper. Almost all of that is at the knuckle, which turns 95&deg; instead of 85&deg; because the 25 mm stroke on the 15.44 mm lever has room to spare. The PIP matches the paper's 110&deg; exactly, because the stop slot was drawn to it. The DIP gets 2&deg; more. So the gain in range is real but small, and it comes from the actuator rather than from a better linkage. The comparison that matters is with their measured 225&deg;: their print lost about a fifth of its designed range to play and friction. Whether this one does better can only be settled by photographing a printed finger.</p>
+<div class="wrap"><table>
+<caption>Table 2. Joint range at full stroke, degrees. Mine are from the linkage model; the paper's are from its Tables 3 and 7.</caption>
+<tr><th>Joint</th><th class="n">Index / ring</th><th class="n">Middle</th><th class="n">Pinky (S20)</th><th class="n">Paper, designed</th><th class="n">Paper, measured</th></tr>
+<tr><td>Knuckle (MCP)</td><td class="n">95</td><td class="n">95</td><td class="n">77.5</td><td class="n">85</td><td class="n">73.9</td></tr>
+<tr><td>PIP</td><td class="n">110</td><td class="n">111</td><td class="n">93</td><td class="n">110</td><td class="n">76.3</td></tr>
+<tr><td>DIP</td><td class="n">92</td><td class="n">90</td><td class="n">83</td><td class="n">90</td><td class="n">74.4</td></tr>
+<tr><td><b>Total</b></td><td class="n"><b>297</b></td><td class="n"><b>296</b></td><td class="n"><b>254</b></td><td class="n"><b>285</b></td><td class="n"><b>224.6</b></td></tr>
+</table></div>
+<p>The pinky is the exception. Its S20 actuator runs out of stroke at a 78&deg; knuckle, and an S25 would need its rear pivot moved 5 mm forward to fit. At the other end of the stroke, every finger bends slightly backwards when the actuator is fully retracted: 5&deg; at the index and ring knuckles and 12&deg; on the middle finger, whose actuator mount sits 1.5 mm further back than the others. With a stop at straight, the middle actuator would stall about 2 mm short of fully retracted, so the firmware should stop driving at the open end. The <a href="workspace-3d.html">3D workspace</a> shows all four fingers swept through their curl in their real positions on the hand. From the model, the fingertip paths enclose about 580 cm&sup3;, and a ball about 65 mm across fits inside them under the palm.</p>
+
+<h2 id="strength">5. Strength</h2>
+<p>The paper's strength test is a straight finger, knuckle held, loaded at the tip until something gives. The same case is modelled here. The important number is how much the linkage multiplies the load. To hold a tip load, the middle phalanx has to be held by LinkPIP, which acts on a 6.4 mm crank against a finger tens of millimetres long. So for every newton at the index fingertip, LinkPIP carries 14.7 N in compression and LinkDIP 3.5 N. On the longer middle finger the factors are 18.9 and 4.3, and on the shorter pinky 12.8 and 3.6. At the paper's 16 N, that is 235 N through the index LinkPIP and 302 N through the middle finger's. The bones see far less, so the links and their pins decide how strong the finger is.</p>
+<p>Each link was meshed from its CAD export and solved as a linear static 3D model (quadratic tetrahedra in gmsh and scikit-fem, PLA properties). One pin hole was fixed, and the other was loaded by its pin as a pressure on the half of the hole it bears on. Figure 4 puts every link back in its place on the straight finger, coloured by stress, at a 16 N tip load. Away from the holes the links are hardly working: 16 MPa at most in the bar of the most loaded link. The stress collects at the edge of the loaded hole, where a 1.5 mm pin presses on 6 mm of plastic. That hole edge sets the limit. Taking the 95th-percentile stress around the hole against a 50 MPa yield, the LinkPIP holes start to yield at about 45 N at the tip on the index and ring, 35 N on the middle finger and 44 N on the pinky. The LinkDIPs carry a quarter of the load and are good to over 140 N. In Iteration 6 before Hand 2 the links were 2.5 mm thick and yielded at about 17 N. Widening them to 6 mm cut the stress about 2.6 times.</p>
+<figure>
+<img src="img/fea-in-place.png" alt="Links coloured by von Mises stress on the straight finger at 16 N">
+<figcaption><b>Figure 4.</b> Straight fingers with 16 N pushing the pad back. Each link carries its own FEA stress field at the force the statics give for that finger, scaled linearly from the run. The bottom row zooms into the loaded LinkPIP hole. FEA scripts and results are in <code>fea/</code>.</figcaption>
+</figure>
+<p>Two cautions apply. First, the material. The models use PLA, but the hand will be printed in PA6 or similar. In a linear model with loads applied at the pins, the stresses do not depend on stiffness, so Figure 4 holds for nylon too. What changes is the allowable stress. Printed nylon is tougher than PLA, but its yield strength depends on moisture and print settings, so the yield loads above should be redone against the datasheet of the filament actually used. Second, the pins. The links are pinned with 1.0 mm paperclip wire in 1.5 mm holes. Loose wire bends like a short beam, at about 4 N at the tip on the index and about 3 N on the middle finger. That is well before any plastic yields, and it is a quarter of the load at which the paper's pin started to bend. Snug 1.5 mm steel dowels would move the first failure to the plastic, at 35 to 45 N.</p>
+<div class="wrap"><table>
+<caption>Table 3. First failure, straight finger, fingertip load. Mine are model predictions; the paper's are measured (average of three).</caption>
+<tr><th></th><th class="n">This finger (index)</th><th class="n">Middle</th><th class="n">Paper</th></tr>
+<tr><td>Pin starts to bend</td><td class="n">about 4 N (1.0 mm wire, loose)</td><td class="n">about 3 N</td><td class="n">16 N</td></tr>
+<tr><td>Link holes yield</td><td class="n">about 45 N</td><td class="n">about 35 N</td><td class="n">&ndash;</td></tr>
+<tr><td>Finger breaks</td><td class="n">not modelled</td><td class="n">&ndash;</td><td class="n">27 N</td></tr>
+<tr><td>Holding force from the drive, straight finger</td><td class="n">4.8 N (60 N actuator)</td><td class="n">3.9 N</td><td class="n">not reported</td></tr>
+</table></div>
+<p>The drive is the other half of strength. A 60 N actuator on the 15.44 mm lever holds 4.8 N at a straight index fingertip, and more as the finger closes, because the tip swings back towards the knuckle and the load gets a shorter lever. The paper reports no grip force at all, so there is nothing to compare this with except a person: a typical adult squeezes several hundred newtons, so this is a hand for holding and posing, not crushing.</p>
+
+<h2 id="discussion">6. So is it stronger, or just adapted?</h2>
+<p>Adapted, for now. The topology is still the paper's: three bones coupled by four-bars, one input per finger. The changes are in the proportions and the drive. The bones are scaled to my hand, with real per-finger lengths. The cranks are larger, so the DIP keeps up with the PIP. A linear actuator on a long lever has enough stroke to give the knuckle 10&deg; more than the servo design. On range, that is a modest gain on paper (296&deg; against 285&deg;), and it still has to survive the trip from CAD to a print, which cost the paper's finger a fifth of its range. On strength, the links as modelled are strong enough that a straight finger should take more than the 27 N that broke the paper's. But the current wire pins would give out at a quarter of the paper's pin load. The first change that would make this a stronger finger, not just a different one, is the pin, and it is a cheap one. After that, the claims in this write-up need a printed finger: joint angles from photos, and the tip-load test in 100 g steps on three fingers, as the paper did.</p>
+<p>Things the models leave out: collisions between parts through the curl, friction and play in the joints, the strength of the M3 joints and printed plates, and the palm and thumb, which are not finished. The thumb layout is on <a href="thumb.html">its own page</a>, and the plan and status of the whole hand is on the <a href="index.html">main page</a>.</p>
+
+<h2 id="refs">References</h2>
+<ol class="refs">
+<li>Abdul Wahit, M. A., Ahmad, S. A., Marhaban, M. H., Wada, C., &amp; Izhar, L. I. (2020). 3D Printed Robot Hand Structure Using Four-Bar Linkage Mechanism for Prosthetic Application. <i>Sensors</i>, 20(15), 4174. <a href="https://www.mdpi.com/1424-8220/20/15/4174">mdpi.com/1424-8220/20/15/4174</a></li>
+<li>Wu, H., et al. (2026). DexLink Hand: A Compact, Affordable, 16-DOF Linkage-Driven Hand with Human-Like Dexterity. arXiv:2606.17418.</li>
+</ol>
+<p class="note">Older working pages, kept for the record: the <a href="archive/characterisation.html">single-finger characterisation</a> (1 Dec), the <a href="archive/hand2.html">Hand 2 check</a> (2 Dec), and the <a href="angle-check.html">photo angle check</a> of the printed Gen 2 finger. Model files: <code>cad/Iteration 6</code>, link FEA in <code>fea/</code>.</p>
+</main>
+<script src="site.js"></script>
+</body>
+</html>

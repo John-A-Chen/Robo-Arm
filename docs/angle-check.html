@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finger angle check</title>
+<style>
+  :root { --bg:#f6f6f4; --card:#fff; --fg:#1b1b1f; --muted:#62626c; --line:#dcdcd6; --acc:#c2185b; --good:#1b7f3b; --bad:#b3261e; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#17171a; --card:#1f1f24; --fg:#f0f0f2; --muted:#9a9aa6; --line:#33333b; --acc:#ff6fb1; --good:#6fdc8c; --bad:#ff8a80; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.5 "Segoe UI", system-ui, sans-serif; }
+  main { max-width: 1100px; margin: 0 auto; padding: 28px 16px 70px; }
+  h1 { font-size: 30px; margin: 0 0 4px; } h2 { font-size: 20px; margin: 30px 0 8px; }
+  p.lead { color: var(--muted); margin: 0 0 16px; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 760px) { .pair { grid-template-columns: 1fr; } }
+  .panel { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+  .panel h3 { margin: 0 0 6px; font-size: 17px; }
+  canvas { width: 100%; display: block; border-radius: 6px; background: #000; cursor: crosshair; touch-action: none; }
+  .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 8px 0; }
+  button, input[type=file] { font: inherit; }
+  button { padding: 5px 12px; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); cursor: pointer; }
+  .next { color: var(--acc); font-weight: 600; }
+  .wrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; background: var(--card); font-size: 15px; }
+  th, td { border: 1px solid var(--line); padding: 7px 10px; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  th:first-child, td:first-child { text-align: left; }
+  .good { color: var(--good); font-weight: 600; } .bad { color: var(--bad); font-weight: 600; }
+  ol { margin: 6px 0; padding-left: 22px; }
+</style>
+</head>
+<body>
+<main>
+<h1>Finger angle check</h1>
+<p class="lead">Measures how far each joint of a printed finger moves, from two side-on photos, and compares it with the finger in Abdul Wahit et al. (2020).</p>
+
+<div class="panel">
+<ol>
+<li>Photograph the finger square-on from the side, once fully open and once fully curled. Keep the base still and the camera in the same place.</li>
+<li>On each photo, click five points in this order: <b>a point on the fixed base</b> (behind the knuckle, along the line of the palm), then the <b>knuckle pin</b>, the <b>middle joint pin</b>, the <b>end joint pin</b>, and the <b>fingertip</b>.</li>
+<li>Drag a point to adjust it. The table updates as you go.</li>
+</ol>
+</div>
+
+<div class="pair" style="margin-top:16px">
+  <div class="panel"><h3>Open</h3>
+    <div class="row"><input type="file" accept="image/*" data-for="open"><button data-undo="open">Undo point</button><button data-clear="open">Clear</button></div>
+    <canvas id="c-open"></canvas><div class="row"><span>Next click: </span><span class="next" id="n-open"></span></div></div>
+  <div class="panel"><h3>Curled</h3>
+    <div class="row"><input type="file" accept="image/*" data-for="curled"><button data-undo="curled">Undo point</button><button data-clear="curled">Clear</button></div>
+    <canvas id="c-curled"></canvas><div class="row"><span>Next click: </span><span class="next" id="n-curled"></span></div></div>
+</div>
+
+<h2>Result</h2>
+<div class="wrap"><table id="out"></table></div>
+<p class="lead" id="verdict" style="margin-top:10px"></p>
+<p class="lead">Paper figures are for its index finger: the range it designed for, and what motion capture measured on its print (Table 7). Clicking by hand is good to about ±2° per joint, so treat differences smaller than about 5° as a tie.</p>
+</main>
+<script>
+const NAMES = ["base point", "knuckle pin (MCP)", "middle joint pin (PIP)", "end joint pin (DIP)", "fingertip"];
+const PAPER = { MCP: [85, 73.94], PIP: [110, 76.26], DIP: [90, 74.41] };      // designed, measured
+const S = { open: { img: null, pts: [], src: "GEN2 Extended.jpg" }, curled: { img: null, pts: [], src: "GEN2 Retracted.jpg" } };
+const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+
+function load(key, src) {
+  const im = new Image();
+  im.onload = () => { S[key].img = im; S[key].pts = []; draw(key); update(); };
+  im.onerror = () => { S[key].img = null; draw(key); };
+  im.src = src;
+}
+function draw(key) {
+  const s = S[key], c = document.getElementById("c-" + key), g = c.getContext("2d");
+  const w = 1000, h = s.img ? Math.round(w * s.img.height / s.img.width) : 600;
+  c.width = w; c.height = h;
+  if (s.img) g.drawImage(s.img, 0, 0, w, h);
+  else { g.fillStyle = "#222"; g.fillRect(0, 0, w, h); g.fillStyle = "#aaa"; g.font = "28px Segoe UI"; g.fillText("Choose a photo", 40, 60); }
+  g.lineWidth = 5; g.strokeStyle = "#ff6fb1"; g.beginPath();
+  s.pts.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.stroke();
+  s.pts.forEach((p, i) => { g.beginPath(); g.arc(p[0], p[1], 11, 0, 7); g.fillStyle = i ? "#ff6fb1" : "#fff"; g.fill(); g.lineWidth = 3; g.strokeStyle = "#000"; g.stroke(); });
+  document.getElementById("n-" + key).textContent = s.pts.length < 5 ? NAMES[s.pts.length] : "done (drag to adjust)";
+}
+function pos(c, e) { const r = c.getBoundingClientRect(); return [(e.clientX - r.left) * c.width / r.width, (e.clientY - r.top) * c.height / r.height]; }
+for (const key of ["open", "curled"]) {
+  const c = document.getElementById("c-" + key); let drag = -1;
+  c.addEventListener("pointerdown", (e) => {
+    const p = pos(c, e), s = S[key];
+    drag = s.pts.findIndex((q) => Math.hypot(q[0] - p[0], q[1] - p[1]) < 26);
+    if (drag < 0 && s.pts.length < 5 && s.img) { s.pts.push(p); drag = s.pts.length - 1; }
+    c.setPointerCapture(e.pointerId); draw(key); update();
+  });
+  c.addEventListener("pointermove", (e) => { if (drag >= 0) { S[key].pts[drag] = pos(c, e); draw(key); update(); } });
+  c.addEventListener("pointerup", () => { drag = -1; });
+  load(key, S[key].src);
+}
+document.querySelectorAll("input[type=file]").forEach((i) => i.addEventListener("change", () => { if (i.files[0]) load(i.dataset.for, URL.createObjectURL(i.files[0])); }));
+document.querySelectorAll("[data-undo]").forEach((b) => b.addEventListener("click", () => { S[b.dataset.undo].pts.pop(); draw(b.dataset.undo); update(); }));
+document.querySelectorAll("[data-clear]").forEach((b) => b.addEventListener("click", () => { S[b.dataset.clear].pts = []; draw(b.dataset.clear); update(); }));
+
+// Bend at a joint: the turn between the segment coming in and the segment going out (0 = straight).
+function bends(pts) {
+  const out = [];
+  for (let i = 1; i <= 3; i++) {
+    const a = Math.atan2(pts[i][1] - pts[i - 1][1], pts[i][0] - pts[i - 1][0]);
+    const b = Math.atan2(pts[i + 1][1] - pts[i][1], pts[i + 1][0] - pts[i][0]);
+    let d = (b - a) * 180 / Math.PI; d = ((d + 540) % 360) - 180;
+    out.push(d);
+  }
+  return out;
+}
+function update() {
+  const t = document.getElementById("out"), v = document.getElementById("verdict");
+  const head = "<tr><th>Joint</th><th>Open</th><th>Curled</th><th>Your range</th><th>Paper, measured</th><th>Paper, designed</th><th>Against measured</th></tr>";
+  if (S.open.pts.length < 5 || S.curled.pts.length < 5) { t.innerHTML = head + "<tr><td colspan='7'>Click five points on each photo.</td></tr>"; v.textContent = ""; return; }
+  const o = bends(S.open.pts), c = bends(S.curled.pts);
+  const sign = Math.sign(c.reduce((a, x, i) => a + (x - o[i]), 0)) || 1;      // curl direction, whichever way the photo faces
+  let rows = "", tot = 0, pm = 0, pd = 0;
+  ["MCP", "PIP", "DIP"].forEach((j, i) => {
+    const r = sign * (c[i] - o[i]), [des, mea] = PAPER[j]; tot += r; pm += mea; pd += des;
+    rows += `<tr><td>${j}</td><td>${(sign * o[i]).toFixed(1)}°</td><td>${(sign * c[i]).toFixed(1)}°</td><td><b>${r.toFixed(1)}°</b></td><td>${mea.toFixed(1)}°</td><td>${des}°</td><td class="${r >= mea ? "good" : "bad"}">${(r - mea >= 0 ? "+" : "") + (r - mea).toFixed(1)}°</td></tr>`;
+  });
+  rows += `<tr><th>Total curl</th><th></th><th></th><th>${tot.toFixed(1)}°</th><th>${pm.toFixed(1)}°</th><th>${pd}°</th><th class="${tot >= pm ? "good" : "bad"}">${(tot - pm >= 0 ? "+" : "") + (tot - pm).toFixed(1)}°</th></tr>`;
+  t.innerHTML = head + rows;
+  v.textContent = tot >= pm ? `Your finger curls ${(tot - pm).toFixed(0)}° further in total than the paper's printed finger, and reaches ${(100 * tot / pd).toFixed(0)}% of the range the paper designed for.`
+                            : `Your finger curls ${(pm - tot).toFixed(0)}° less in total than the paper's printed finger.`;
+}
+update();
+</script>
+</body>
+</html>

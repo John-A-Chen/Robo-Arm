@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gundam Hand finger</title>
+<style>
+  :root { --bg:#f6f6f4; --card:#fff; --fg:#1b1b1f; --muted:#62626c; --line:#dcdcd6; --acc:#c2185b; --warn:#9a5b00; --warnbg:#fff4dd; --good:#1b7f3b; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#17171a; --card:#1f1f24; --fg:#f0f0f2; --muted:#9a9aa6; --line:#33333b; --acc:#ff6fb1; --warn:#ffcf7a; --warnbg:#2c2416; --good:#6fdc8c; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.55 "Segoe UI", system-ui, sans-serif; }
+  main { max-width: 940px; margin: 0 auto; padding: 32px 16px 80px; }
+  h1 { font-size: 32px; margin: 0 0 4px; }
+  h2 { font-size: 21px; margin: 42px 0 10px; padding-top: 12px; border-top: 3px solid var(--acc); }
+  h3 { font-size: 17px; margin: 22px 0 6px; }
+  p.lead { color: var(--muted); margin-top: 0; }
+  nav { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px 16px; margin: 18px 0; font-size: 15px; columns: 2; }
+  nav a { color: var(--acc); text-decoration: none; display: block; }
+  @media (max-width: 600px) { nav { columns: 1; } }
+  .wrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; background: var(--card); font-size: 15px; margin: 8px 0 14px; }
+  th, td { border: 1px solid var(--line); padding: 7px 10px; text-align: left; vertical-align: top; }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .note { background: var(--warnbg); color: var(--warn); border-left: 4px solid currentColor; padding: 10px 14px; margin: 12px 0; }
+  .fig { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 12px; margin: 10px 0 16px; }
+  .fig svg, .fig img { width: 100%; height: auto; display: block; }
+  .cap { color: var(--muted); font-size: 14px; margin: -8px 0 16px; }
+  .tag { display:inline-block; font-size:12px; font-weight:600; padding:1px 8px; border-radius:10px; border:1px solid currentColor; color:var(--muted); margin-left:6px; vertical-align: middle; }
+  .big { font-size: 34px; font-weight: 700; color: var(--acc); line-height: 1.1; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 12px 0; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px; }
+  .card p { margin: 6px 0 0; color: var(--muted); font-size: 14px; }
+  code { background: var(--card); border: 1px solid var(--line); padding: 1px 5px; border-radius: 4px; font-size: 14px; }
+</style>
+</head>
+<body>
+<main>
+<p style="background:#fff4dd;color:#7a4a00;border-left:4px solid #c88a00;padding:10px 14px;margin:0 0 16px">Archived working page, kept as it was on 2 Dec 2026. The current write-up is the <a href="../design.html">finger design page</a> and the plan and status are on the <a href="../index.html">main page</a>.</p>
+<h1>Gundam Hand finger</h1>
+<p class="lead">Design, analysis and test plan for the Iteration 6 index finger, written to match or go beyond the documentation in Abdul Wahit et al. (2020). Updated 1 Dec 2026. Numbers marked "model" come from the linkage and FEA models in this repo and have not been measured on a print yet.</p>
+<div class="note"><b>2 Dec 2026:</b> the Hand 2 assembly has moved on from this page. The links are now 6 mm thick and named LinkPIP (was Link1A) and LinkDIP (was Link2A), the middle and pinky fingers have their own phalanx and LinkDIP lengths, and the actuator is the LA-WR S25 (S20 on the pinky). Current numbers for all four fingers are on <a href="hand2.html">Hand 2 check</a>; the project tracker is <a href="status.html">scope and status</a>. The single-finger analysis below is the index finger as of 1 Dec.</div>
+
+<nav>
+<a href="#summary">Summary</a><a href="#story">1. Why and what for</a><a href="#kinematics">2. How the finger works</a><a href="#dims">3. Dimensions</a>
+<a href="#sketches">4. Sketches and design intent</a><a href="#history">5. Iterations</a><a href="#rom">6. Range of motion</a><a href="#static">7. Static analysis and FEA</a>
+<a href="#loadtest">8. Load test</a><a href="#grip">9. Grip force</a><a href="#fist">10. How strong is a fist?</a><a href="#workspace">11. Workspace</a>
+<a href="#actuation">12. Actuation</a><a href="#bom">13. Parts per finger</a><a href="#open">14. Limits and to-do</a><a href="#refs">References</a>
+</nav>
+
+<h2 id="summary">Summary</h2>
+<div class="cards">
+<div class="card"><div class="big">300&deg;</div><p>Total curl across the three joints (model). The paper designed for 285&deg; and measured 225&deg; on its print.</p></div>
+<div class="card"><div class="big">1</div><p>Actuator per finger. Two crossed four-bar linkages curl all three joints from one input at the knuckle.</p></div>
+<div class="card"><div class="big">about 4 N</div><p>Fingertip load on a straight finger at which the 1.0 mm paperclip pins start to bend (model). The paper's pin bent at 16 N.</p></div>
+<div class="card"><div class="big">27 to 92 N</div><p>Four-finger squeeze in a fist with 60 N actuators (model). An adult grips with roughly 250 to 500 N.</p></div>
+</div>
+
+<h2 id="story">1. Why and what for</h2>
+<p>My girlfriend's biomed society built a tendon-driven hand. I missed out on that project and didn't want to build the same thing, and I had just watched Gundam. So this is a mecha hand: rigid linkages instead of strings, and visible pistons.</p>
+<div class="wrap"><table>
+<tr><th>Requirement</th><th>Target</th></tr>
+<tr><td>Purpose</td><td>Grip real objects (a pen, a can, a screwdriver)</td></tr>
+<tr><td>Size</td><td>Human, 1:1, modelled on my own hand. Finger 17.2 mm wide.</td></tr>
+<tr><td>Actuation</td><td>One cheap linear actuator per finger, visible; two for the thumb</td></tr>
+<tr><td>Joints</td><td>Three per finger, coupled so they curl together, like the paper</td></tr>
+<tr><td>Build</td><td>3D printed, M3 screws at the joints, wire pins at the link ends</td></tr>
+<tr><td>Wrist</td><td>A mounting face now; the wrist itself later</td></tr>
+</table></div>
+
+<h2 id="kinematics">2. How the finger works</h2>
+<p>The finger is three bones in series (proximal, middle, distal) on M3 screws. The actuator turns only the proximal, about the knuckle. Two links make the other joints follow:</p>
+<ul>
+<li><b>Link1A</b> runs from a fixed pin on the knuckle mount (B) to a crank pin on the middle bone (M). As the proximal turns, Link1A pulls the middle bone round the PIP joint. This is a four-bar loop: knuckle mount, proximal, middle bone, Link1A.</li>
+<li><b>Link2A</b> runs from a pin on the proximal (Q) to a crank pin on the distal (E). As the middle bone turns, Link2A pulls the distal round the DIP joint. This is the second four-bar loop: proximal, middle bone, distal, Link2A.</li>
+<li><b>Stop:</b> the crank pin M rides in a 120&deg; curved slot in the proximal. The curl ends when it reaches the end of the slot, at 110&deg; of PIP bend.</li>
+</ul>
+<div class="fig"><svg viewBox="0 0 700 400" role="img" aria-label="Linkage stick diagram"><g opacity="1"><polyline points="120,70 293,70 395,70 489,77" fill="none" stroke="#888780" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><line x1="111" y1="103" x2="265" y2="59" stroke="#1D9E75" stroke-width="4"/><line x1="285" y1="98" x2="366" y2="55" stroke="#378ADD" stroke-width="4"/><line x1="293" y1="70" x2="265" y2="59" stroke="#888780" stroke-width="4"/><line x1="293" y1="70" x2="285" y2="98" stroke="#888780" stroke-width="4"/><line x1="395" y1="70" x2="366" y2="55" stroke="#888780" stroke-width="4"/><line x1="120" y1="70" x2="111" y2="103" stroke="#888780" stroke-width="4"/><circle cx="120" cy="70" r="6" fill="#fff" stroke="#222" stroke-width="2"/><circle cx="293" cy="70" r="6" fill="#fff" stroke="#222" stroke-width="2"/><circle cx="395" cy="70" r="6" fill="#fff" stroke="#222" stroke-width="2"/><circle cx="111" cy="103" r="4" fill="#fff" stroke="#222" stroke-width="2"/><circle cx="265" cy="59" r="4" fill="#fff" stroke="#222" stroke-width="2"/><circle cx="285" cy="98" r="4" fill="#fff" stroke="#222" stroke-width="2"/><circle cx="366" cy="55" r="4" fill="#fff" stroke="#222" stroke-width="2"/><text x="110" y="56" font-size="13" fill="#555">A knuckle</text><text x="119" y="119" font-size="13" fill="#555">B</text><text x="285" y="54" font-size="13" fill="#555">P  PIP</text><text x="255" y="81" font-size="13" fill="#555">M</text><text x="291" y="116" font-size="13" fill="#555">Q</text><text x="389" y="54" font-size="13" fill="#555">D  DIP</text><text x="374" y="73" font-size="13" fill="#555">E</text><text x="499" y="83" font-size="13" fill="#555">tip</text></g><g opacity="0.9"><polyline points="120,70 96,241 6,194 59,115" fill="none" stroke="#D4537E" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><line x1="111" y1="103" x2="115" y2="263" stroke="#1D9E75" stroke-width="4"/><line x1="69" y1="229" x2="-21" y2="212" stroke="#378ADD" stroke-width="4"/><line x1="96" y1="241" x2="115" y2="263" stroke="#D4537E" stroke-width="4"/><line x1="96" y1="241" x2="69" y2="229" stroke="#D4537E" stroke-width="4"/><line x1="6" y1="194" x2="-21" y2="212" stroke="#D4537E" stroke-width="4"/><line x1="120" y1="70" x2="111" y2="103" stroke="#D4537E" stroke-width="4"/><circle cx="120" cy="70" r="6" fill="#fff" stroke="#222" stroke-width="2"/><circle cx="96" cy="241" r="6" fill="#fff" stroke="#222" stroke-width="2"/><circle cx="6" cy="194" r="6" fill="#fff" stroke="#222" stroke-width="2"/><circle cx="111" cy="103" r="4" fill="#fff" stroke="#222" stroke-width="2"/><circle cx="115" cy="263" r="4" fill="#fff" stroke="#222" stroke-width="2"/><circle cx="69" cy="229" r="4" fill="#fff" stroke="#222" stroke-width="2"/><circle cx="-21" cy="212" r="4" fill="#fff" stroke="#222" stroke-width="2"/></g><text x="20" y="390" font-size="13" fill="#666">Grey: open. Pink: curled to the stop. Green: Link1A (B to M). Blue: Link2A (Q to E). Drawn at 4.6 px per mm.</text></svg></div>
+<p class="cap">Drawn from the pin positions in the CAD, exported 1 Dec 2026.</p>
+<p>The paper uses three double-rocker four-bars in series, one of them driving the proximal from the servo. Here the actuator acts on a lever on the proximal instead, and the two remaining loops do the coupling.</p>
+
+<h2 id="dims">3. Dimensions</h2>
+<p>Pin centre to pin centre, measured from the CAD. Paper values are only those it gives; its linkage dimensions are not published, so the links were reverse-engineered by tracing the flat link drawings in its figures and then redesigned.</p>
+<div class="wrap"><table>
+<tr><th>Item</th><th class="n">Mine</th><th class="n">Paper</th></tr>
+<tr><td>Proximal, MCP to PIP (M3 to M3)</td><td class="n">37.58 mm</td><td class="n">39.6 mm</td></tr>
+<tr><td>Middle, PIP to DIP (M3 to M3)</td><td class="n">22.14 mm (middle finger 26.1, pinky 18.2)</td><td class="n">24.0 mm</td></tr>
+<tr><td>Knuckle pin to fingertip, straight</td><td class="n">80 mm</td><td class="n">98.9 mm (to the fixing)</td></tr>
+<tr><td>Ground offset on the knuckle mount, A to B</td><td class="n">7.46 mm</td><td class="n">not given</td></tr>
+<tr><td>Link1A, B to M</td><td class="n">34.84 mm (LinkPIP 35.0 in Hand 2)</td><td class="n">not given</td></tr>
+<tr><td>Crank on the middle bone, P to M (and the stop slot radius)</td><td class="n">6.40 mm</td><td class="n">not given</td></tr>
+<tr><td>Link2A pivot on the proximal, P to Q</td><td class="n">6.40 mm</td><td class="n">not given</td></tr>
+<tr><td>Link2A, Q to E</td><td class="n">20.00 mm</td><td class="n">not given</td></tr>
+<tr><td>Crank on the distal, D to E</td><td class="n">7.00 mm</td><td class="n">not given</td></tr>
+<tr><td>Actuator lever on the proximal, A to lever pin</td><td class="n">15.44 mm</td><td class="n">servo horn</td></tr>
+<tr><td>Joint holes / link pin holes</td><td class="n">&Oslash;3.2 / &Oslash;1.5 mm</td><td class="n">not given</td></tr>
+<tr><td>Link and plate thickness</td><td class="n">2.5 mm (links 6 mm in Hand 2)</td><td class="n">not given</td></tr>
+<tr><td>Finger width</td><td class="n">17.2 mm</td><td class="n">not given</td></tr>
+</table></div>
+
+<h2 id="sketches">4. Sketches and design intent <span class="tag">to add</span></h2>
+<p>Images of the CAD sketches go here once they are cleaned up, one per part, each with a line on why it is drawn that way:</p>
+<ul>
+<li>The traced link drawings from the paper, next to my redrawn versions.</li>
+<li>Phalanx Proximal: the PIP end with the stop slot, the crank radius and the Link2A pivot, all on one 6.40 mm circle.</li>
+<li>Phalanx Middle: the crank pin and the DIP end.</li>
+<li>Phalanx Distal: the crank and the pad.</li>
+<li>Knuckle mount: the ground pin offset and the stop.</li>
+<li>The palm layout: 6&deg; splay, 20.6 mm knuckle pitch, staggered knuckles.</li>
+</ul>
+
+<h2 id="history">5. Iterations</h2>
+<div class="wrap"><table>
+<tr><th>Iteration</th><th>What changed</th></tr>
+<tr><td>1</td><td>A single finger, first take on the linkage</td></tr>
+<tr><td>2</td><td>Finger plus servo mount and servo linkage</td></tr>
+<tr><td>3</td><td>From finger to hand; links Link1A and Link2A</td></tr>
+<tr><td>4</td><td>Mirrored joints, first palm and thumb attempts; the traced-paper finger ("NotMyFinger")</td></tr>
+<tr><td>5</td><td>Renamed phalanges, new link geometry (not connected as a working linkage)</td></tr>
+<tr><td>6</td><td>Paper-derived finger scaled to my hand; cranks and Link2A pivot moved to 6.40 mm; new palm with 6&deg; splay</td></tr>
+</table></div>
+<p>Gen 1 and Gen 2 printed fingers are in the photos in this folder (<code>GEN1 compare GEN2.jpg</code>).</p>
+
+<h2 id="rom">6. Range of motion <span class="tag">paper Tables 3 and 7</span></h2>
+<div class="wrap"><table>
+<tr><th>Joint</th><th class="n">Mine, model</th><th class="n">Mine, measured</th><th class="n">Paper, designed</th><th class="n">Paper, measured</th></tr>
+<tr><td>MCP (knuckle)</td><td class="n">98&deg;</td><td class="n">to do</td><td class="n">85&deg;</td><td class="n">73.9&deg;</td></tr>
+<tr><td>PIP</td><td class="n">110&deg;</td><td class="n">to do</td><td class="n">110&deg;</td><td class="n">76.3&deg;</td></tr>
+<tr><td>DIP</td><td class="n">92&deg;</td><td class="n">to do</td><td class="n">90&deg;</td><td class="n">74.4&deg;</td></tr>
+<tr><th>Total</th><th class="n">300&deg;</th><th class="n"></th><th class="n">285&deg;</th><th class="n">224.6&deg;</th></tr>
+</table></div>
+<p>The end joint is still bent about 4&deg; when the finger is open. The paper measured angles with eight motion-capture cameras; here, two side-on photos and <a href="../angle-check.html">angle-check.html</a> do the same job for the open and fully curled positions. The paper's print reached 79% of its design range. The knuckle needs 98&deg; from the actuator to reach the full 300&deg; (section 12).</p>
+
+<h2 id="static">7. Static analysis and FEA <span class="tag">paper section 3.1</span></h2>
+<p>The paper loaded a straight finger at the tip and found the weakest part. The same case here, per newton at the fingertip, finger straight, knuckle held:</p>
+<div class="wrap"><table>
+<tr><th>Part</th><th class="n">Force per 1 N at the tip</th><th class="n">At 16 N (the paper's bending load)</th></tr>
+<tr><td>Link1A, compression</td><td class="n">15.2 N</td><td class="n">243 N</td></tr>
+<tr><td>Link2A, compression</td><td class="n">3.6 N</td><td class="n">58 N</td></tr>
+<tr><td>PIP joint (M3)</td><td class="n">19.1 N</td><td class="n">306 N</td></tr>
+<tr><td>Moment at the knuckle</td><td class="n">0.18 N&middot;m</td><td class="n">2.85 N&middot;m</td></tr>
+</table></div>
+<p>The linkage multiplies the tip load about 15 times in Link1A, because a 6.4 mm crank works against an 80 mm finger. Moving the crank from 5.5 to 6.4 mm cut this from 18 times.</p>
+<h3>FEA of the links</h3>
+<p>Linear static, quadratic tetrahedra (gmsh and scikit-fem). PLA, E = 3500 MPa, &nu; = 0.36. One pin hole fixed; the other loaded by its pin in compression, as a cosine-weighted pressure on the bearing half of the hole. Script: <code>fea/fea_link.py</code>. Force balance checked to 0.001 N; a mesh 2.7 times finer changed the results by under 2%.</p>
+<div class="fig"><img src="../img/fea-link1a.png" alt="Link1A stress"></div>
+<p class="cap">Link1A at 269 N: 38 MPa along the bar, 54 MPa over most of the loaded hole, 69 MPa at its edge.</p>
+<div class="fig"><img src="../img/fea-link2a.png" alt="Link2A stress"></div>
+<p class="cap">Link2A at 54 N: under 14 MPa everywhere.</p>
+<h3>Predicted failure order, straight finger</h3>
+<div class="wrap"><table>
+<tr><th>Part</th><th>Failure</th><th class="n">Tip load (model)</th></tr>
+<tr><td><b>Link1A wire pins</b>, loose in &Oslash;1.5</td><td>Wire bends</td><td class="n">about 4 N</td></tr>
+<tr><td>Link1A pin holes (PLA)</td><td>Hole edge yields</td><td class="n">about 17 N</td></tr>
+<tr><td>Link1A wire pins, snug fit</td><td>Wire shears</td><td class="n">about 29 N</td></tr>
+<tr><td>Link2A wire pins</td><td>Bend if loose, shear if snug</td><td class="n">about 18 N / over 100 N</td></tr>
+<tr><td>PIP joint: M3 hole in the 2.5 mm plates</td><td>Plate bearing</td><td class="n">about 40 N</td></tr>
+</table></div>
+<div class="note"><b>Hand 2 update:</b> widening the links to 6 mm cut the link stress about 2.6 times. The LinkPIP holes now yield at about 45 N at the tip on the index and ring, 35 N on the longer middle finger and 44 N on the pinky (<a href="hand2.html#fea">Hand 2 FEA</a>). The pins below are unchanged, so they are now the clear first failure.</div>
+<div class="note"><b>The weak spot is a pin, as in the paper.</b> Their pin bent at 16 N and the finger broke at 27 N. Here the PLA around the Link1A holes matches them (about 17 N), but the paperclip pins are only as good as their fit: loose 1.0 mm wire in a 1.5 mm hole bends at about 4 N. The wire is about 1.0 mm in the 1.5 mm holes, so the pins are loose and about 4 N is the expected first failure. 1.5 mm hardened steel dowel pins, or a hole sized to the wire, would move the first failure to the plastic.</div>
+
+<h2 id="loadtest">8. Load test <span class="tag">paper Table 6</span></h2>
+<ol>
+<li>Clamp the knuckle mount and lock the knuckle by pinning the actuator lever, so the actuator is not part of the test.</li>
+<li>Finger straight, pad up. Hang a container from the fingertip, about 80 mm from the knuckle pin, and add 100 g at a time.</li>
+<li>Record the load when anything first bends, and when the finger stops holding.</li>
+<li>Three fingers, as the paper did. Their results: 1.60, 1.70, 1.60 kg to bend; 2.70, 2.80, 2.70 kg to break.</li>
+</ol>
+
+<h2 id="grip">9. Grip force <span class="tag">not in the paper</span></h2>
+<p>Force at the fingertip, square to the knuckle-to-tip line, per finger, before friction. Knuckle travel measured from straight.</p>
+<div class="wrap"><table>
+<tr><th>Actuator at the knuckle</th><th class="n">40&deg;</th><th class="n">60&deg;</th><th class="n">80&deg;</th></tr>
+<tr><td>SG90 servo, 0.18 N&middot;m</td><td class="n">1.6 N</td><td class="n">2.8 N</td><td class="n">9.7 N</td></tr>
+<tr><td>60 N linear actuator on a 7.1 mm lever, 0.43 N&middot;m</td><td class="n">3.9 N</td><td class="n">6.7 N</td><td class="n">23 N</td></tr>
+<tr><td>100 N linear actuator on a 7.1 mm lever, 0.71 N&middot;m</td><td class="n">6.4 N</td><td class="n">11 N</td><td class="n">38 N</td></tr>
+</table></div>
+<p>Grip rises as the finger closes because the tip swings back towards the knuckle, shortening the lever the load acts on.</p>
+
+<h2 id="fist">10. How strong is a fist? <span class="tag">for fun</span></h2>
+<div class="cards">
+<div class="card"><div class="big">27 to 92 N</div><p>Squeeze with four fingers and 60 N actuators, from loosely closed (60&deg;) to nearly shut (80&deg;). About 3 to 9 kg on a scale.</p></div>
+<div class="card"><div class="big">44 to 152 N</div><p>The same with the 100 N actuators.</p></div>
+<div class="card"><div class="big">7 or 28 kg</div><p>A shopping bag hooked over the curled fingers: about 7 kg with loose paperclip pins, about 28 kg with snug pins, where the plastic gives first.</p></div>
+<div class="card"><div class="big">250 to 500 N</div><p>A typical adult's grip. So the hand squeezes with at most about a quarter of a person's grip, but could carry a heavy suitcase.</p></div>
+</div>
+<p>Why carrying beats squeezing: in a fist the fingertips sit almost under the knuckles, so a hanging load barely tries to open the finger (0.08 N&middot;m at the knuckle per 10 N). The actuators hardly notice; the load goes into the links and pins instead. Model numbers, with the same pin assumptions as section 7.</p>
+
+<h2 id="workspace">11. Workspace <span class="tag">not in the paper</span></h2>
+<div class="fig"><svg viewBox="0 0 700 420" role="img" aria-label="Fingertip path"><polyline points="120,70 293,70 395,70 489,77" fill="none" stroke="#888780" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity="0.45"/><polyline points="120,70 277,142 333,227 337,322" fill="none" stroke="#888780" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity="0.45"/><polyline points="120,70 233,201 199,296 106,317" fill="none" stroke="#888780" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity="0.45"/><polyline points="120,70 169,236 72,267 34,180" fill="none" stroke="#888780" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity="0.45"/><polyline points="120,70 96,241 6,194 59,115" fill="none" stroke="#888780" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity="0.45"/><polyline points="489,77 486,111 479,143 469,173 456,201 441,227 424,251 404,272 383,291 361,308 337,322 313,333 288,341 263,347 238,350 213,350 189,348 166,344 145,337 124,328 106,317 90,305 75,292 63,277 53,262 45,247 40,232 36,218 34,204 34,191 34,180 36,169 38,159 41,151 44,143 47,137 50,131 53,126 55,122 57,119 59,115" fill="none" stroke="#D4537E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="489" cy="77" r="7" fill="#D4537E"/><circle cx="59" cy="115" r="8" fill="none" stroke="#1D9E75" stroke-width="2.5"/><text x="503" y="82" font-size="14" fill="#D4537E">Open, 80 mm reach</text><text x="71" y="107" font-size="13" fill="#1D9E75">Stop</text><text x="20" y="410" font-size="13" fill="#666">Tip path 169 mm long, 61 mm deep. Grey: the finger at 0, 25, 50, 75 and 100% of its 98&#176; knuckle travel.</text></svg></div>
+<div class="wrap"><table>
+<tr><th>Four fingers, no thumb</th><th class="n">Value</th></tr>
+<tr><td>Splay: index, middle, ring, little</td><td class="n">+6&deg;, 0&deg;, &minus;6&deg;, &minus;12&deg;</td></tr>
+<tr><td>Knuckle pitch / gap between 17.2 mm fingers</td><td class="n">20.6 mm / 3.4 mm</td></tr>
+<tr><td>Open tips, index to little</td><td class="n">85 mm</td></tr>
+<tr><td>Gap between neighbouring fingers in a fist (estimate)</td><td class="n">about 0.6 mm</td></tr>
+<tr><td>Closed tip</td><td class="n">13 mm behind the knuckle, 10 mm below it</td></tr>
+</table></div>
+<p>Each fingertip moves along a single curve in its own splay plane. Without a thumb the hand can hook and wrap but not pinch.</p>
+<p><b><a href="../workspace-3d.html">Open the 3D workspace point cloud</a></b>: all four fingers swept through their curl, coloured by knuckle travel, in the style of the DexLink Hand paper (arXiv 2606.17418). From the model: the four fingertip paths enclose 325 cm&sup3;, the fingers sweep 360 cm&sup3;, and a ball about 55 mm across fits inside the fingertip envelope under the palm.</p>
+
+<h2 id="actuation">12. Actuation</h2>
+<div class="wrap"><table>
+<tr><th>Knuckle travel needed: 98&deg;</th><th class="n">Lever</th><th class="n">Stroke needed</th><th class="n">Torque at 60 N</th></tr>
+<tr><td>Lever as in the CAD now</td><td class="n">15.44 mm</td><td class="n">23.3 mm</td><td class="n">0.93 N&middot;m</td></tr>
+<tr><td>Lever from the build plan</td><td class="n">7.1 mm</td><td class="n">10.7 mm</td><td class="n">0.43 N&middot;m</td></tr>
+<tr><td>Example: 15 mm stroke actuator</td><td class="n">8.0 mm</td><td class="n">12.1 mm</td><td class="n">0.48 N&middot;m</td></tr>
+</table></div>
+<div class="note"><b>Chosen (1 Dec):</b> the LA-WR mini actuator, S25 on the 15.44 mm lever already in the CAD for the index, middle and ring, and S20 on the pinky. In Hand 2 the index, middle and ring reach a 95&deg; knuckle; the pinky reaches 78&deg; on its 20 mm stroke. A 60 N actuator holds about 4.8 N at a straight index fingertip. See <a href="hand2.html#closing">Hand 2</a>.</div>
+<div class="note">The 10 mm actuator reaches about 89&deg; on a 7.1 mm lever, and about 79&deg; if 1 mm is kept spare at each end. To use the full 98&deg;, either take the 15 mm stroke version on an 8 mm lever, or the 25 mm version on the 15.44 mm lever in the CAD (more torque, but a longer body to fit in the palm). Candidate: the 12 V micro actuator with eyes at both ends, A$16.59, 60 N / 15 mm/s.</div>
+
+<h2 id="bom">13. Parts per finger</h2>
+<div class="wrap"><table>
+<tr><th>Part</th><th class="n">Qty</th><th>Notes</th></tr>
+<tr><td>Knuckle mount (Base)</td><td class="n">1</td><td>Printed</td></tr>
+<tr><td>Phalanx Proximal, left and right</td><td class="n">2</td><td>Printed</td></tr>
+<tr><td>Phalanx Middle, left and right</td><td class="n">2</td><td>Printed</td></tr>
+<tr><td>Phalanx Distal</td><td class="n">1</td><td>Printed</td></tr>
+<tr><td>LinkPIP, LinkDIP (were Link1A, Link2A)</td><td class="n">1 + 1</td><td>Printed, 6 mm in Hand 2. Length per finger: <a href="hand2.html#lengths">Hand 2</a></td></tr>
+<tr><td>Actuator link</td><td class="n">1</td><td>Printed</td></tr>
+<tr><td>M3 socket cap screw and nylock nut</td><td class="n">4</td><td>Knuckle, PIP, DIP, lever. Length to suit the 17.2 mm stack</td></tr>
+<tr><td>Wire pins, &Oslash;1.5 holes</td><td class="n">4</td><td>Both ends of both links. 1.0 mm paperclip now (loose); 1.5 mm dowel pins recommended</td></tr>
+<tr><td>Linear actuator</td><td class="n">1</td><td>LA-WR mini, S25 (S20 on the pinky). Section 12</td></tr>
+</table></div>
+
+<h2 id="open">14. Limits and to-do</h2>
+<ul>
+<li>Measure on the print: joint angles (section 6), load test (section 8), grip on a kitchen scale (section 9).</li>
+<li>Replace the 1.0 mm paperclip pins with 1.5 mm dowel pins, or size the holes to the wire.</li>
+<li>The models do not check collisions between parts. Run the assembly through the full curl in SolidWorks.</li>
+<li>Check that a hex key reaches every M3 head with the fingers mounted on the palm.</li>
+<li><s>Pick the actuator stroke and lever pair (section 12).</s> Done: LA-WR S25 on the 15.44 mm lever, S20 on the pinky.</li>
+<li>Add the sketch images (section 4).</li>
+<li>The fingertip point and its pad come from an earlier export of the distal; check against the current part.</li>
+</ul>
+
+<h2 id="refs">References</h2>
+<p>Abdul Wahit, M. A., Ahmad, S. A., Marhaban, M. H., Wada, C., &amp; Izhar, L. I. (2020). 3D Printed Robot Hand Structure Using Four-Bar Linkage Mechanism for Prosthetic Application. <i>Sensors</i>, 20(15), 4174.</p>
+<p>Wu, H., Wang, Y., Feng, Y., Liu, J., Li, J., Zhou, J., &amp; Dong, H. (2026). DexLink Hand: A Compact, Affordable, 16-DOF Linkage-Driven Hand with Human-Like Dexterity. arXiv:2606.17418.</p>
+<p>Related pages: <a href="status.html">scope and status</a>, <a href="hand2.html">Hand 2 check</a>, <a href="../workspace-3d.html">3D workspace</a>, <a href="build-plan.html">build plan</a>, <a href="../angle-check.html">angle check</a>, <a href="../reading-list.html">reading list</a>.</p>
+</main>
+</body>
+</html>
