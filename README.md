@@ -4,6 +4,10 @@ A human-size robot hand driven by rigid linkages and visible linear actuators in
 
 ![Hand 2 fingers closed](renders/hand2/hand2-hero-closed.png)
 
+## How a finger moves
+
+![One actuator drives all three joints](docs/img/finger-drive.svg)
+
 ## First print (3 Dec 2026)
 
 ![Timelapse of the first Iteration 6 index finger printing in black PETG](docs/img/print/index-finger-timelapse.gif)
