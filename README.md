@@ -39,6 +39,24 @@ Open these in a browser:
 
 Older working pages are in `docs/archive/`. Render colours are placeholders; the parts are meant to be printed in PA6 or a similar nylon.
 
+## Open, print or re-run it
+
+**CAD:** open `cad/Iteration 6/Hand 2.SLDASM` in SolidWorks. There is no firmware yet, so there is nothing to upload.
+
+**Try the linkage in a browser:** the [finger calculator](https://john-a-chen.github.io/projects/four-bar.html) needs nothing installed.
+
+**Print:** settings for the first index finger are in [docs/print-log.html](docs/print-log.html). The files in `stl/` are from earlier fingers.
+
+**Re-run a strength check:** this checks one link of the finger at 16 N and takes about 10 seconds.
+
+```bash
+pip install numpy scipy pillow gmsh scikit-fem
+mkdir -p out
+python fea/fea_link.py 3 16 out/link1a 1.2 0.5
+```
+
+It writes a picture and a results file to `out/`. The last two numbers are the mesh size in mm: smaller is slower and more accurate.
+
 ## Repository structure
 
 ```
