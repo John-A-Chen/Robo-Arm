@@ -45,7 +45,9 @@ Older working pages are in `docs/archive/`. Render colours are placeholders; the
 
 **Try the linkage in a browser:** the [finger calculator](https://john-a-chen.github.io/projects/four-bar.html) needs nothing installed.
 
-**Print:** settings for the first index finger are in [docs/print-log.html](docs/print-log.html). The files in `stl/` are from earlier fingers.
+**See it in ROS 2:** follow [ros2/gundam_hand_description](ros2/gundam_hand_description/README.md).
+
+**Print:** settings for the first index finger are in [docs/print-log.html](docs/print-log.html). The files in `print/stl/` are from earlier fingers.
 
 **Re-run a strength check:** this checks one link of the finger at 16 N and takes about 10 seconds.
 
@@ -65,7 +67,9 @@ cad/Shared             Shared parts: fingertips, the LA-WR mini and Glideforce G
 fea/                   Link FEA scripts (gmsh + scikit-fem) and results
 renders/hand2/         Blender renders, animation (mp4, gif) and the .blend
 docs/                  The pages above (images in docs/img, old pages in docs/archive)
-stl/                   STL exports for printing
+print/                 Files to print (step/ for Hand 2, stl/ from earlier fingers) and the parts list
+ros2/                  ROS 2 model of the hand, for RViz on Ubuntu
+tools/                 SolidWorks export scripts
 src/                   Firmware (not started)
 ```
 

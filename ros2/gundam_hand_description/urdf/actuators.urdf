@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<robot name="hand_actuators">
+  <link name="hand_base"/>
+  <link name="index"/>
+  <joint name="index_actuator_joint" type="prismatic"><parent link="hand_base"/><child link="index"/><axis xyz="1 0 0"/><limit lower="0" upper="0.02257" effort="60" velocity="0.02"/></joint>
+  <link name="middle"/>
+  <joint name="middle_actuator_joint" type="prismatic"><parent link="hand_base"/><child link="middle"/><axis xyz="1 0 0"/><limit lower="0" upper="0.02406" effort="60" velocity="0.02"/></joint>
+  <link name="ring"/>
+  <joint name="ring_actuator_joint" type="prismatic"><parent link="hand_base"/><child link="ring"/><axis xyz="1 0 0"/><limit lower="0" upper="0.02257" effort="60" velocity="0.02"/></joint>
+  <link name="pinky"/>
+  <joint name="pinky_actuator_joint" type="prismatic"><parent link="hand_base"/><child link="pinky"/><axis xyz="1 0 0"/><limit lower="0" upper="0.02" effort="60" velocity="0.02"/></joint>
+</robot>

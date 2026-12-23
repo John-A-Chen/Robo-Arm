@@ -1,0 +1,343 @@
+<?xml version="1.0"?>
+<!-- Made by tools/export_ros2.py from Hand 2.SLDASM. Edit that, not this. -->
+<robot name="gundam_hand">
+  <material name="printed"><color rgba="0.92 0.92 0.93 1"/></material>
+  <material name="link"><color rgba="0.45 0.47 0.52 1"/></material>
+  <material name="steel"><color rgba="0.75 0.76 0.78 1"/></material>
+  <material name="actuator"><color rgba="0.12 0.12 0.13 1"/></material>
+  <material name="tube"><color rgba="0.8 0.81 0.83 1"/></material>
+  <link name="hand_base"/>
+  <link name="palm">
+    <inertial><origin xyz="0.15492711 -0.008085016 0.0049999999"/><mass value="0.0739046"/><inertia ixx="3.683e-05" ixy="-2.018e-06" ixz="-7.544e-21" iyy="4.375e-05" iyz="-4.715e-22" izz="7.935e-05"/></inertial>
+    <visual><geometry><mesh filename="package://gundam_hand_description/meshes/palm_printed.stl"/></geometry><material name="printed"/></visual>
+    <collision><geometry><mesh filename="package://gundam_hand_description/meshes/palm_collision.stl"/></geometry></collision>
+  </link>
+  <joint name="palm_joint" type="fixed">
+    <parent link="hand_base"/><child link="palm"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+  <link name="index_mount">
+    <inertial><origin xyz="-0.0034703304 -0.0003683557 -0.0012137118"/><mass value="0.00641343"/><inertia ixx="4.713e-07" ixy="8.107e-09" ixz="-3.854e-08" iyy="3.119e-07" iyz="2.909e-09" izz="5.314e-07"/></inertial>
+    <visual><geometry><mesh filename="package://gundam_hand_description/meshes/index_mount_printed.stl"/></geometry><material name="printed"/></visual>
+    <visual><geometry><mesh filename="package://gundam_hand_description/meshes/index_mount_steel.stl"/></geometry><material name="steel"/></visual>
+    <collision><geometry><mesh filename="package://gundam_hand_description/meshes/index_mount_collision.stl"/></geometry></collision>
+  </link>
+  <link name="index_proximal">
+    <inertial><origin xyz="0.022303944 0 0.0032065736"/><mass value="0.00751781"/><inertia ixx="4.48e-07" ixy="2.238e-14" ixz="3.661e-07" iyy="2.267e-06" iyz="7.871e-15" izz="2.346e-06"/></inertial>
+    <visual><geometry><mesh filename="package://gundam_hand_description/meshes/index_proximal_steel.stl"/></geometry><material name="steel"/></visual>
+    <visual><geometry><mesh filename="package://gundam_hand_description/meshes/index_proximal_printed.stl"/></geometry><material name="printed"/></visual>
+    <collision><geometry><mesh filename="package://gundam_hand_description/meshes/index_proximal_collision.stl"/></geometry></collision>
+  </link>
+  <link name="index_middle">
+    <inertial><origin xyz="0.013667719 -0.00045115531 -0.00010999548"/><mass value="0.00554722"/><inertia ixx="4.113e-07" ixy="2.14e-08" ixz="9.899e-09" iyy="6.166e-07" iyz="-7.241e-10" izz="9.063e-07"/></inertial>
+    <visual><geometry><mesh filename="package://gundam_hand_description/meshes/index_middle_steel.stl"/></geometry><material name="steel"/></visual>
+    <visual><geometry><mesh filename="package://gundam_hand_description/meshes/index_middle_link.stl"/></geometry><material name="link"/></visual>
+    <collision><geometry><mesh filename="package://gundam_hand_description/meshes/index_middle_collision.stl"/></geometry></collision>
+  </link>
+  <link name="index_distal">
+    <inertial><origin xyz="0.0098062804 -3.1092301e-08 -0.000883901"/><mass value="0.00539778"/><inertia ixx="2.422e-07" ixy="1.692e-13" ixz="9.515e-09" iyy="2.896e-07" iyz="1.984e-12" izz="3.477e-07"/></inertial>
+    <visual><geometry><mesh filename="package://gundam_hand_description/meshes/index_distal_printed.stl"/></geometry><material name="printed"/></visual>
+    <collision><geometry><mesh filename="package://gundam_hand_description/meshes/index_distal_collision.stl"/></geometry></collision>
+  </link>
+  <link name="index_link_pip">
+    <inertial><origin xyz="0.015376934 0 0"/><mass value="0.00238834"/><inertia ixx="2.158e-08" ixy="5.48e-22" ixz="-3.896e-24" iyy="3.51e-07" iyz="-3.684e-24" izz="3.438e-07"/></inertial>
+    <visual><geometry><mesh filename="package://gundam_hand_description/meshes/index_link_pip_link.stl"/></geometry><material name="link"/></visual>
+  </link>
+  <link name="index_link_dip">
+    <inertial><origin xyz="0.01 0 0"/><mass value="0.00109143"/><inertia ixx="6.997e-09" ixy="6.613e-23" ixz="-2.444e-23" iyy="6.04e-08" iyz="1.21e-24" izz="5.996e-08"/></inertial>
+    <visual><geometry><mesh filename="package://gundam_hand_description/meshes/index_link_dip_link.stl"/></geometry><material name="link"/></visual>
+  </link>
+  <link name="index_actuator_body">
+    <inertial><origin xyz="0.02853675 -3.5282647e-06 -6.3396852e-05"/><mass value="0.0215665"/><inertia ixx="1.021e-06" ixy="-2.221e-09" ixz="-5.788e-08" iyy="8.133e-06" iyz="4.824e-12" izz="7.854e-06"/></inertial>
+    <visual><geometry><mesh filename="package://gundam_hand_description/meshes/index_actuator_body_actuator.stl"/></geometry><material name="actuator"/></visual>
+    <visual><geometry><mesh filename="package://gundam_hand_description/meshes/index_actuator_body_tube.stl"/></geometry><material name="tube"/></visual>
+    <collision><geometry><mesh filename="package://gundam_hand_description/meshes/index_actuator_body_collision.stl"/></geometry></collision>
+  </link>
+  <link name="index_actuator_rod">
+    <inertial><origin xyz="-0.02022235 0 0"/><mass value="0.00813817"/><inertia ixx="3.991e-08" ixy="1.074e-23" ixz="1.321e-22" iyy="9.934e-07" iyz="1.948e-14" izz="9.908e-07"/></inertial>
+    <visual><geometry><mesh filename="package://gundam_hand_description/meshes/index_actuator_rod_actuator.stl"/></geometry><material name="actuator"/></visual>
+    <visual><geometry><mesh filename="package://gundam_hand_description/meshes/index_actuator_rod_steel.stl"/></geometry><material name="steel"/></visual>
+  </link>
+  <joint name="index_mount_joint" type="fixed">
+    <parent link="palm"/><child link="index_mount"/>
+    <origin xyz="0.20719401 0.025440225 0.0087500005" rpy="0 0 0.12217305"/>
+  </joint>
+  <joint name="index_mcp_joint" type="revolute">
+    <parent link="index_mount"/><child link="index_proximal"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/><limit lower="-0.0971732" upper="1.66775" effort="2" velocity="6"/>
+  </joint>
+  <joint name="index_pip_joint" type="revolute">
+    <parent link="index_proximal"/><child link="index_middle"/>
+    <origin xyz="0.037583241 0 0" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/><limit lower="-0.105882" upper="1.92418" effort="2" velocity="6"/>
+  </joint>
+  <joint name="index_dip_joint" type="revolute">
+    <parent link="index_middle"/><child link="index_distal"/>
+    <origin xyz="0.022138012 0 -0.00039801572" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/><limit lower="-0.0878584" upper="1.60818" effort="2" velocity="6"/>
+  </joint>
+  <joint name="index_link_pip_joint" type="revolute">
+    <parent link="index_mount"/><child link="index_link_pip"/>
+    <origin xyz="-0.0017499999 0 -0.00725" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/><limit lower="-0.355564" upper="1.49965" effort="2" velocity="6"/>
+  </joint>
+  <joint name="index_link_dip_joint" type="revolute">
+    <parent link="index_proximal"/><child link="index_link_dip"/>
+    <origin xyz="0.035799208 0 -0.0061463086" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/><limit lower="-0.541844" upper="1.65878" effort="2" velocity="6"/>
+  </joint>
+  <joint name="index_actuator_pivot_joint" type="revolute">
+    <parent link="index_mount"/><child link="index_actuator_body"/>
+    <origin xyz="-0.091249999 0 0.0012499938" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/><limit lower="-0.166348" upper="-0.0468809" effort="2" velocity="6"/>
+  </joint>
+  <joint name="index_actuator_joint" type="prismatic">
+    <parent link="index_actuator_body"/><child link="index_actuator_rod"/>
+    <origin xyz="0.0825 0 0" rpy="0 0 0"/>
+    <axis xyz="1 0 0"/><limit lower="0" upper="0.02257" effort="60" velocity="0.02"/>
+  </joint>
+  <link name="middle_mount">
+    <inertial><origin xyz="-0.003470329 -0.0003683557 -0.0012137113"/><mass value="0.00641343"/><inertia ixx="4.713e-07" ixy="8.107e-09" ixz="-3.854e-08" iyy="3.119e-07" iyz="2.909e-09" izz="5.314e-07"/></inertial>
+    <visual><geometry><mesh filename="package://gundam_hand_description/meshes/middle_mount_printed.stl"/></geometry><material name="printed"/></visual>
+    <visual><geometry><mesh filename="package://gundam_hand_description/meshes/middle_mount_steel.stl"/></geometry><material name="steel"/></visual>
+    <collision><geometry><mesh filename="package://gundam_hand_description/meshes/middle_mount_collision.stl"/></geometry></collision>
+  </link>
+  <link name="middle_proximal">
+    <inertial><origin xyz="0.022303944 0 0.0032065733"/><mass value="0.00751781"/><inertia ixx="4.48e-07" ixy="3.522e-14" ixz="3.661e-07" iyy="2.267e-06" iyz="6.368e-15" izz="2.346e-06"/></inertial>
+    <visual><geometry><mesh filename="package://gundam_hand_description/meshes/middle_proximal_printed.stl"/></geometry><material name="printed"/></visual>
+    <visual><geometry><mesh filename="package://gundam_hand_description/meshes/middle_proximal_steel.stl"/></geometry><material name="steel"/></visual>
+    <collision><geometry><mesh filename="package://gundam_hand_description/meshes/middle_proximal_collision.stl"/></geometry></collision>
+  </link>
+  <link name="middle_middle">
+    <inertial><origin xyz="0.015925216 -0.00042207886 -1.6762099e-05"/><mass value="0.00592935"/><inertia ixx="4.409e-07" ixy="2.574e-08" ixz="1.245e-08" iyy="8.389e-07" iyz="-8.73e-10" izz="1.149e-06"/></inertial>
+    <visual><geometry><mesh filename="package://gundam_hand_description/meshes/middle_middle_link.stl"/></geometry><material name="link"/></visual>
+    <visual><geometry><mesh filename="package://gundam_hand_description/meshes/middle_middle_steel.stl"/></geometry><material name="steel"/></visual>
+    <collision><geometry><mesh filename="package://gundam_hand_description/meshes/middle_middle_collision.stl"/></geometry></collision>
+  </link>
+  <link name="middle_distal">
+    <inertial><origin xyz="0.012320419 -4.7929176e-08 -0.0020522928"/><mass value="0.00703758"/><inertia ixx="3.279e-07" ixy="5.761e-13" ixz="3.962e-08" iyy="4.877e-07" iyz="2.795e-12" izz="5.623e-07"/></inertial>
+    <visual><geometry><mesh filename="package://gundam_hand_description/meshes/middle_distal_printed.stl"/></geometry><material name="printed"/></visual>
+    <collision><geometry><mesh filename="package://gundam_hand_description/meshes/middle_distal_collision.stl"/></geometry></collision>
+  </link>
+  <link name="middle_link_pip">
+    <inertial><origin xyz="0.015376934 0 0"/><mass value="0.00238834"/><inertia ixx="2.158e-08" ixy="-6.296e-24" ixz="3.388e-23" iyy="3.51e-07" iyz="-1.166e-24" izz="3.438e-07"/></inertial>
+    <visual><geometry><mesh filename="package://gundam_hand_description/meshes/middle_link_pip_link.stl"/></geometry><material name="link"/></visual>
+  </link>
+  <link name="middle_link_dip">
+    <inertial><origin xyz="0.012 0 0"/><mass value="0.00126918"/><inertia ixx="8.156e-09" ixy="4.656e-26" ixz="-3.402e-23" iyy="9.273e-08" iyz="1.074e-25" izz="9.219e-08"/></inertial>
+    <visual><geometry><mesh filename="package://gundam_hand_description/meshes/middle_link_dip_link.stl"/></geometry><material name="link"/></visual>
+  </link>
+  <link name="middle_actuator_body">
+    <inertial><origin xyz="0.02853675 -3.5281366e-06 -6.3396845e-05"/><mass value="0.0215665"/><inertia ixx="1.021e-06" ixy="-2.221e-09" ixz="-5.788e-08" iyy="8.133e-06" iyz="4.824e-12" izz="7.854e-06"/></inertial>
+    <visual><geometry><mesh filename="package://gundam_hand_description/meshes/middle_actuator_body_actuator.stl"/></geometry><material name="actuator"/></visual>
+    <visual><geometry><mesh filename="package://gundam_hand_description/meshes/middle_actuator_body_tube.stl"/></geometry><material name="tube"/></visual>
+    <collision><geometry><mesh filename="package://gundam_hand_description/meshes/middle_actuator_body_collision.stl"/></geometry></collision>
+  </link>
+  <link name="middle_actuator_rod">
+    <inertial><origin xyz="-0.02022235 0 0"/><mass value="0.00813817"/><inertia ixx="3.991e-08" ixy="-1.037e-23" ixz="-2.386e-16" iyy="9.934e-07" iyz="1.948e-14" izz="9.908e-07"/></inertial>
+    <visual><geometry><mesh filename="package://gundam_hand_description/meshes/middle_actuator_rod_actuator.stl"/></geometry><material name="actuator"/></visual>
+    <visual><geometry><mesh filename="package://gundam_hand_description/meshes/middle_actuator_rod_steel.stl"/></geometry><material name="steel"/></visual>
+  </link>
+  <joint name="middle_mount_joint" type="fixed">
+    <parent link="palm"/><child link="middle_mount"/>
+    <origin xyz="0.21275 0 0.00875" rpy="0 0 -5.7167961e-26"/>
+  </joint>
+  <joint name="middle_mcp_joint" type="revolute">
+    <parent link="middle_mount"/><child link="middle_proximal"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/><limit lower="-0.213452" upper="1.66657" effort="2" velocity="6"/>
+  </joint>
+  <joint name="middle_pip_joint" type="revolute">
+    <parent link="middle_proximal"/><child link="middle_middle"/>
+    <origin xyz="0.037583243 0 0" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/><limit lower="-0.397011" upper="1.94481" effort="2" velocity="6"/>
+  </joint>
+  <joint name="middle_dip_joint" type="revolute">
+    <parent link="middle_middle"/><child link="middle_distal"/>
+    <origin xyz="0.026117376 0 -0.00036420752" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/><limit lower="-0.381656" upper="1.57111" effort="2" velocity="6"/>
+  </joint>
+  <joint name="middle_link_pip_joint" type="revolute">
+    <parent link="middle_mount"/><child link="middle_link_pip"/>
+    <origin xyz="-0.0017499985 0 -0.0072499996" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/><limit lower="-0.404564" upper="1.49813" effort="2" velocity="6"/>
+  </joint>
+  <joint name="middle_link_dip_joint" type="revolute">
+    <parent link="middle_proximal"/><child link="middle_link_dip"/>
+    <origin xyz="0.035799209 0 -0.006146318" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/><limit lower="-0.651419" upper="1.7332" effort="2" velocity="6"/>
+  </joint>
+  <joint name="middle_actuator_pivot_joint" type="revolute">
+    <parent link="middle_mount"/><child link="middle_actuator_body"/>
+    <origin xyz="-0.092749998 0 0.00125" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/><limit lower="-0.163792" upper="-0.0462359" effort="2" velocity="6"/>
+  </joint>
+  <joint name="middle_actuator_joint" type="prismatic">
+    <parent link="middle_actuator_body"/><child link="middle_actuator_rod"/>
+    <origin xyz="0.0825 0 0" rpy="0 0 0"/>
+    <axis xyz="1 0 0"/><limit lower="0" upper="0.02406" effort="60" velocity="0.02"/>
+  </joint>
+  <link name="ring_mount">
+    <inertial><origin xyz="-0.0034703306 -0.0003683557 -0.0012137119"/><mass value="0.00641343"/><inertia ixx="4.713e-07" ixy="8.107e-09" ixz="-3.854e-08" iyy="3.119e-07" iyz="2.909e-09" izz="5.314e-07"/></inertial>
+    <visual><geometry><mesh filename="package://gundam_hand_description/meshes/ring_mount_printed.stl"/></geometry><material name="printed"/></visual>
+    <visual><geometry><mesh filename="package://gundam_hand_description/meshes/ring_mount_steel.stl"/></geometry><material name="steel"/></visual>
+    <collision><geometry><mesh filename="package://gundam_hand_description/meshes/ring_mount_collision.stl"/></geometry></collision>
+  </link>
+  <link name="ring_proximal">
+    <inertial><origin xyz="0.022303944 0 0.0032065733"/><mass value="0.00751781"/><inertia ixx="4.48e-07" ixy="2.249e-14" ixz="3.661e-07" iyy="2.267e-06" iyz="8.011e-15" izz="2.346e-06"/></inertial>
+    <visual><geometry><mesh filename="package://gundam_hand_description/meshes/ring_proximal_printed.stl"/></geometry><material name="printed"/></visual>
+    <visual><geometry><mesh filename="package://gundam_hand_description/meshes/ring_proximal_steel.stl"/></geometry><material name="steel"/></visual>
+    <collision><geometry><mesh filename="package://gundam_hand_description/meshes/ring_proximal_collision.stl"/></geometry></collision>
+  </link>
+  <link name="ring_middle">
+    <inertial><origin xyz="0.013667981 -0.00045115531 -7.0274782e-05"/><mass value="0.00554722"/><inertia ixx="4.112e-07" ixy="2.14e-08" ixz="8.46e-09" iyy="6.166e-07" iyz="-6.619e-10" izz="9.063e-07"/></inertial>
+    <visual><geometry><mesh filename="package://gundam_hand_description/meshes/ring_middle_link.stl"/></geometry><material name="link"/></visual>
+    <visual><geometry><mesh filename="package://gundam_hand_description/meshes/ring_middle_steel.stl"/></geometry><material name="steel"/></visual>
+    <collision><geometry><mesh filename="package://gundam_hand_description/meshes/ring_middle_collision.stl"/></geometry></collision>
+  </link>
+  <link name="ring_distal">
+    <inertial><origin xyz="0.0098107735 -3.1092301e-08 -0.00083254997"/><mass value="0.00539778"/><inertia ixx="2.421e-07" ixy="1.588e-13" ixz="8.962e-09" iyy="2.896e-07" iyz="1.985e-12" izz="3.478e-07"/></inertial>
+    <visual><geometry><mesh filename="package://gundam_hand_description/meshes/ring_distal_printed.stl"/></geometry><material name="printed"/></visual>
+    <collision><geometry><mesh filename="package://gundam_hand_description/meshes/ring_distal_collision.stl"/></geometry></collision>
+  </link>
+  <link name="ring_link_pip">
+    <inertial><origin xyz="0.015376934 0 0"/><mass value="0.00238834"/><inertia ixx="2.158e-08" ixy="-3.256e-22" ixz="-1.339e-23" iyy="3.51e-07" iyz="7.828e-25" izz="3.438e-07"/></inertial>
+    <visual><geometry><mesh filename="package://gundam_hand_description/meshes/ring_link_pip_link.stl"/></geometry><material name="link"/></visual>
+  </link>
+  <link name="ring_link_dip">
+    <inertial><origin xyz="0.01 0 0"/><mass value="0.00109143"/><inertia ixx="6.997e-09" ixy="-1.229e-23" ixz="1.164e-23" iyy="6.04e-08" iyz="-1.89e-24" izz="5.996e-08"/></inertial>
+    <visual><geometry><mesh filename="package://gundam_hand_description/meshes/ring_link_dip_link.stl"/></geometry><material name="link"/></visual>
+  </link>
+  <link name="ring_actuator_body">
+    <inertial><origin xyz="0.02853675 -3.5282647e-06 -6.3396852e-05"/><mass value="0.0215665"/><inertia ixx="1.021e-06" ixy="-2.221e-09" ixz="-5.788e-08" iyy="8.133e-06" iyz="4.824e-12" izz="7.854e-06"/></inertial>
+    <visual><geometry><mesh filename="package://gundam_hand_description/meshes/ring_actuator_body_actuator.stl"/></geometry><material name="actuator"/></visual>
+    <visual><geometry><mesh filename="package://gundam_hand_description/meshes/ring_actuator_body_tube.stl"/></geometry><material name="tube"/></visual>
+    <collision><geometry><mesh filename="package://gundam_hand_description/meshes/ring_actuator_body_collision.stl"/></geometry></collision>
+  </link>
+  <link name="ring_actuator_rod">
+    <inertial><origin xyz="-0.02022235 0 0"/><mass value="0.00813817"/><inertia ixx="3.991e-08" ixy="-2.143e-23" ixz="1.632e-23" iyy="9.934e-07" iyz="1.948e-14" izz="9.908e-07"/></inertial>
+    <visual><geometry><mesh filename="package://gundam_hand_description/meshes/ring_actuator_rod_actuator.stl"/></geometry><material name="actuator"/></visual>
+    <visual><geometry><mesh filename="package://gundam_hand_description/meshes/ring_actuator_rod_steel.stl"/></geometry><material name="steel"/></visual>
+  </link>
+  <joint name="ring_mount_joint" type="fixed">
+    <parent link="palm"/><child link="ring_mount"/>
+    <origin xyz="0.20719401 -0.025440225 0.0087500006" rpy="0 0 -0.12217305"/>
+  </joint>
+  <joint name="ring_mcp_joint" type="revolute">
+    <parent link="ring_mount"/><child link="ring_proximal"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/><limit lower="-0.0971727" upper="1.66775" effort="2" velocity="6"/>
+  </joint>
+  <joint name="ring_pip_joint" type="revolute">
+    <parent link="ring_proximal"/><child link="ring_middle"/>
+    <origin xyz="0.037583241 0 0" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/><limit lower="-0.102975" upper="1.92709" effort="2" velocity="6"/>
+  </joint>
+  <joint name="ring_dip_joint" type="revolute">
+    <parent link="ring_middle"/><child link="ring_distal"/>
+    <origin xyz="0.022139075 0 -0.00033368258" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/><limit lower="-0.0855289" upper="1.61052" effort="2" velocity="6"/>
+  </joint>
+  <joint name="ring_link_pip_joint" type="revolute">
+    <parent link="ring_mount"/><child link="ring_link_pip"/>
+    <origin xyz="-0.0017499998 0 -0.0072500001" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/><limit lower="-0.355563" upper="1.49965" effort="2" velocity="6"/>
+  </joint>
+  <joint name="ring_link_dip_joint" type="revolute">
+    <parent link="ring_proximal"/><child link="ring_link_dip"/>
+    <origin xyz="0.035799213 0 -0.0061463245" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/><limit lower="-0.541844" upper="1.65878" effort="2" velocity="6"/>
+  </joint>
+  <joint name="ring_actuator_pivot_joint" type="revolute">
+    <parent link="ring_mount"/><child link="ring_actuator_body"/>
+    <origin xyz="-0.09125 0 0.0012499994" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/><limit lower="-0.166348" upper="-0.046881" effort="2" velocity="6"/>
+  </joint>
+  <joint name="ring_actuator_joint" type="prismatic">
+    <parent link="ring_actuator_body"/><child link="ring_actuator_rod"/>
+    <origin xyz="0.0825 0 0" rpy="0 0 0"/>
+    <axis xyz="1 0 0"/><limit lower="0" upper="0.02257" effort="60" velocity="0.02"/>
+  </joint>
+  <link name="pinky_mount">
+    <inertial><origin xyz="-0.0034703304 -0.0003683557 -0.0012137119"/><mass value="0.00641343"/><inertia ixx="4.713e-07" ixy="8.107e-09" ixz="-3.854e-08" iyy="3.119e-07" iyz="2.909e-09" izz="5.314e-07"/></inertial>
+    <visual><geometry><mesh filename="package://gundam_hand_description/meshes/pinky_mount_printed.stl"/></geometry><material name="printed"/></visual>
+    <visual><geometry><mesh filename="package://gundam_hand_description/meshes/pinky_mount_steel.stl"/></geometry><material name="steel"/></visual>
+    <collision><geometry><mesh filename="package://gundam_hand_description/meshes/pinky_mount_collision.stl"/></geometry></collision>
+  </link>
+  <link name="pinky_proximal">
+    <inertial><origin xyz="0.018120268 0 0.0027288156"/><mass value="0.00682833"/><inertia ixx="4.076e-07" ixy="2.307e-14" ixz="2.789e-07" iyy="1.504e-06" iyz="9.377e-15" izz="1.593e-06"/></inertial>
+    <visual><geometry><mesh filename="package://gundam_hand_description/meshes/pinky_proximal_printed.stl"/></geometry><material name="printed"/></visual>
+    <visual><geometry><mesh filename="package://gundam_hand_description/meshes/pinky_proximal_steel.stl"/></geometry><material name="steel"/></visual>
+    <collision><geometry><mesh filename="package://gundam_hand_description/meshes/pinky_proximal_collision.stl"/></geometry></collision>
+  </link>
+  <link name="pinky_middle">
+    <inertial><origin xyz="0.011350065 -0.00048627359 0.00060759741"/><mass value="0.00514722"/><inertia ixx="3.803e-07" ixy="1.719e-08" ixz="-1.513e-08" iyy="4.368e-07" iyz="6.077e-10" izz="7.051e-07"/></inertial>
+    <visual><geometry><mesh filename="package://gundam_hand_description/meshes/pinky_middle_link.stl"/></geometry><material name="link"/></visual>
+    <visual><geometry><mesh filename="package://gundam_hand_description/meshes/pinky_middle_steel.stl"/></geometry><material name="steel"/></visual>
+    <collision><geometry><mesh filename="package://gundam_hand_description/meshes/pinky_middle_collision.stl"/></geometry></collision>
+  </link>
+  <link name="pinky_distal">
+    <inertial><origin xyz="0.009784666 -3.1092301e-08 0.0010976001"/><mass value="0.00539778"/><inertia ixx="2.427e-07" ixy="-2.315e-13" ixz="-1.196e-08" iyy="2.896e-07" iyz="1.978e-12" izz="3.472e-07"/></inertial>
+    <visual><geometry><mesh filename="package://gundam_hand_description/meshes/pinky_distal_printed.stl"/></geometry><material name="printed"/></visual>
+    <collision><geometry><mesh filename="package://gundam_hand_description/meshes/pinky_distal_collision.stl"/></geometry></collision>
+  </link>
+  <link name="pinky_link_pip">
+    <inertial><origin xyz="0.011860195 0 0"/><mass value="0.00195673"/><inertia ixx="1.765e-08" ixy="-1.69e-22" ixz="-7.692e-24" iyy="1.973e-07" iyz="2.225e-24" izz="1.913e-07"/></inertial>
+    <visual><geometry><mesh filename="package://gundam_hand_description/meshes/pinky_link_pip_link.stl"/></geometry><material name="link"/></visual>
+  </link>
+  <link name="pinky_link_dip">
+    <inertial><origin xyz="0.008 0 0"/><mass value="0.000913587"/><inertia ixx="5.837e-09" ixy="-9.315e-25" ixz="8.212e-24" iyy="3.679e-08" iyz="4.881e-24" izz="3.643e-08"/></inertial>
+    <visual><geometry><mesh filename="package://gundam_hand_description/meshes/pinky_link_dip_link.stl"/></geometry><material name="link"/></visual>
+  </link>
+  <link name="pinky_actuator_body">
+    <inertial><origin xyz="0.027378173 -3.6157011e-06 -6.4967236e-05"/><mass value="0.0210449"/><inertia ixx="1.003e-06" ixy="-1.934e-09" ixz="-5.63e-08" iyy="6.955e-06" iyz="4.943e-12" izz="6.679e-06"/></inertial>
+    <visual><geometry><mesh filename="package://gundam_hand_description/meshes/pinky_actuator_body_actuator.stl"/></geometry><material name="actuator"/></visual>
+    <visual><geometry><mesh filename="package://gundam_hand_description/meshes/pinky_actuator_body_tube.stl"/></geometry><material name="tube"/></visual>
+    <collision><geometry><mesh filename="package://gundam_hand_description/meshes/pinky_actuator_body_collision.stl"/></geometry></collision>
+  </link>
+  <link name="pinky_actuator_rod">
+    <inertial><origin xyz="-0.017697431 0 0"/><mass value="0.00703493"/><inertia ixx="3.498e-08" ixy="-1.482e-16" ixz="-1.586e-14" iyy="6.583e-07" iyz="1.948e-14" izz="6.557e-07"/></inertial>
+    <visual><geometry><mesh filename="package://gundam_hand_description/meshes/pinky_actuator_rod_actuator.stl"/></geometry><material name="actuator"/></visual>
+    <visual><geometry><mesh filename="package://gundam_hand_description/meshes/pinky_actuator_rod_steel.stl"/></geometry><material name="steel"/></visual>
+  </link>
+  <joint name="pinky_mount_joint" type="fixed">
+    <parent link="palm"/><child link="pinky_mount"/>
+    <origin xyz="0.19478687 -0.04856582 0.0087500006" rpy="0 0 -0.2443461"/>
+  </joint>
+  <joint name="pinky_mcp_joint" type="revolute">
+    <parent link="pinky_mount"/><child link="pinky_proximal"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/><limit lower="-0.0841097" upper="1.37042" effort="2" velocity="6"/>
+  </joint>
+  <joint name="pinky_pip_joint" type="revolute">
+    <parent link="pinky_proximal"/><child link="pinky_middle"/>
+    <origin xyz="0.030103987 0 0" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/><limit lower="-0.139072" upper="1.64208" effort="2" velocity="6"/>
+  </joint>
+  <joint name="pinky_dip_joint" type="revolute">
+    <parent link="pinky_middle"/><child link="pinky_distal"/>
+    <origin xyz="0.018153014 0 0.00084740129" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/><limit lower="-0.109817" upper="1.4688" effort="2" velocity="6"/>
+  </joint>
+  <joint name="pinky_link_pip_joint" type="revolute">
+    <parent link="pinky_mount"/><child link="pinky_link_pip"/>
+    <origin xyz="-0.0017499998 0 -0.0072500001" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/><limit lower="-0.399215" upper="1.03378" effort="2" velocity="6"/>
+  </joint>
+  <joint name="pinky_link_dip_joint" type="revolute">
+    <parent link="pinky_proximal"/><child link="pinky_link_dip"/>
+    <origin xyz="0.028422054 0 -0.0061750342" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/><limit lower="-0.674692" upper="1.04308" effort="2" velocity="6"/>
+  </joint>
+  <joint name="pinky_actuator_pivot_joint" type="revolute">
+    <parent link="pinky_mount"/><child link="pinky_actuator_body"/>
+    <origin xyz="-0.08625 0 0.0012499994" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/><limit lower="-0.175514" upper="-0.0910448" effort="2" velocity="6"/>
+  </joint>
+  <joint name="pinky_actuator_joint" type="prismatic">
+    <parent link="pinky_actuator_body"/><child link="pinky_actuator_rod"/>
+    <origin xyz="0.0775 0 0" rpy="0 0 0"/>
+    <axis xyz="1 0 0"/><limit lower="0" upper="0.02" effort="60" velocity="0.02"/>
+  </joint>
+</robot>
