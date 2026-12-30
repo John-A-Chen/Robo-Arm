@@ -1,0 +1,48 @@
+﻿Part,One index rig,Hand total,Check,Source lead
+12 V N20 with quadrature encoder and loom,1,6,"Target 600 rpm, 3 mm D shaft with 10 mm usable length. Confirm voltage, encoder levels, pinout and plug before ordering. Trial fit one first.",https://www.aliexpress.com/item/1005006217696767.html
+"Steel gear, 0.5 module, 20 teeth, 3 mm bore, set screw",1,6,"Include M3×3 grub screw, check shaft flat",https://www.aliexpress.com/item/1005008407357065.html
+Thrust bearing F4-9M,1,6,4 × 9 × 4 mm,https://www.aliexpress.com/item/1750928441.html
+Flanged bush GFM-0405-04,1,6,Match flange and length to housing,https://www.aliexpress.com/item/1005008302649405.html
+"Brass hex spacer M4 x 5, female, 5.5 mm across flats",1,6,Check thread against the eye bolt,https://www.aliexpress.com/item/1005008798318304.html
+"Eye bolt M4 x 40, threaded all the way, stainless",1,6,"Measure eye OD, bore, thread length and pitch",https://www.aliexpress.com/item/1005013004014102.html
+"Square thin nut M4, DIN 562, 7 x 2.2 mm",1,6,"Anti-rotation guide, separate from the brass drive nut",https://www.aliexpress.com/item/1005009867140248.html
+Countersunk hex screws M2 x 8,6,36,DIN 7991. Buy 10 for bench or 50 for hand. No heat-set inserts assumed.,https://www.aliexpress.com/item/1005007156195899.html
+"Print housing, lid and 22T nut gear",1,6,Sets. Confirm actuator B internals against the actual housing. Check encoder and lid fit.,
+Pololu 4036 DRV8876,1,6,One channel per motor if using carriers. A$13.74 each at lookup.,https://core-electronics.com.au/drv8876-single-brushed-dc-motor-driver-carrier-1.html
+6.8 kΩ resistor 1%,1,6,"VREF to GND. About 0.54 A chopping at 3.3 V SLEEP, about 0.81 A at 5 V. Start lower if needed.",https://www.pololu.com/product/4036
+100 µF 25 V electrolytic,1,6,At driver VIN and ground. Check polarity and transient voltage.,
+NUCLEO + USB cable,1,TBD,"Reuse for bench. Verify timer, ADC and encoder inputs before assigning six axes.",
+Current-limited 12 V supply,1,TBD,2 A capacity for one motor. Size the final supply after logging simultaneous starts.,
+"Power cut switch, inline fuse and holder",1,1,DC rated. Select fuse and cable to suit measured load and supply.,
+6-way mating harness with spare contacts,1,6,"If not bundled. Check pitch first. Label motor pair, encoder power, ground, A and B.",
+"Perfboard, headers, terminals, flex wire, heat shrink, clamps and standoffs",1 kit,as needed,Strain relief at both ends. Allow a separate moving loop for thumb and roll.,
+Force gauge or load cell with amplifier and rigid jig,1,1,Borrow if possible. Use a suitable range above the intended 50 N. Measure push and stroke independently.,
+"Print index parts, eye spacers and test fixture",1 set,full set,Use Iteration 8 index parts. Mock the new rear mount before using the older test stand. PLA for fit trials.,
+Ø4 mm smooth rod stock,2 cut pieces,see below,Bench knuckle and motor pivot. Trim to fixture width. Full lengths below.,
+Ø2 mm link pivot stock,1 cut piece,see below,Trim to fixture width. Gauge the printed holes.,
+Eye pin 3x10,1,5,Ø3 × 10 mm for four fingers and thumb. Check press fit.,
+Rod eye spacer,2,6,"Print two each for index, middle and ring only.",
+Screw M3x16 Button Head,2,8,Two per finger. Buy 10.,
+Nut M3 Thin,2,8,Match pocket thickness. Buy 10.,
+LinkPIP Far Pin,1,4,Model Ø1.95 × 15.4 mm,
+LinkDIP Near Pin,1,4,Model Ø1.45 × 9.8 mm,
+LinkDIP Fingertip Pin,1,4,Model Ø1.45 × 9.2 mm,
+Spacer M2x14,0,2,Thumb spacer screws,
+Thumb nut M2 thin,0,2,Check cheek clearance,
+Thumb pivot 3x17,0,1,Thumb tip,
+Thumb link pin 2x17,0,1,Thumb tip linkage,
+Wrist M4x14 low head,0,4,HOLD. Model assumes Ø7 × 1.2 mm head. Verify actual part before buying.,
+Wrist nut M4,0,4,Rear pockets,
+Wrist M6x12,0,4,Only for robot mounting. Check engagement.,
+Ø4 × 88 mm shared rods,0,2,Cut and deburr. Check retention and bearing clearances.,
+Ø2 × 88 mm link rod,0,1,Cut and deburr. Check retention and bearing clearances.,
+Ø4 × 32 mm roll shaft,0,1,Cut and deburr. Check retention and bearing clearances.,
+Ø4 × 31 mm roll rear and thumb motor pins,0,2,Cut and deburr. Check retention and bearing clearances.,
+Ø4 × 27 mm thumb pivot,0,1,Cut and deburr. Check retention and bearing clearances.,
+Ø2 × 27 mm thumb link,0,1,Cut and deburr. Check retention and bearing clearances.,
+Ø3 × 14 mm roll eye pin,0,1,Cut and deburr. Check retention and bearing clearances.,
+M4 socket screws for bench fixture,4,0,16 mm minimum for 9 mm pads. Size length to base and use matching nuts and washers if through-bolting.,
+Ø3 × 12 mm eye pin for stand drawing,1,0,Alternative to 3 × 10 hand pin. Cut both lengths from stock for trial fit.,
+4 mm rear dowel for stand,included above,0,Cut one Ø4 × 28 mm for Layout B stand. Confirm knuckle pin width separately.,
+FAULT pull-up resistor,1,6,10 kΩ to compatible logic rail if MCU pull-up unused.,
+Tools,1 set,0,"Calipers, hex keys matched to screws, multimeter, soldering iron, wire cutters, deburring file, pin gauges and clamps.",

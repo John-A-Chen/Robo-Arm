@@ -1,0 +1,87 @@
+Component A,Component B,Mesh volume mm3 or unresolved
+Motor N20 AliExpress encoder-5,Lid-5,unresolved
+Motor N20 AliExpress encoder-5,Housing-5,unresolved
+Motor N20 AliExpress encoder-6,Housing-6,unresolved
+Motor N20 AliExpress encoder-6,Lid-6,unresolved
+Motor N20 AliExpress encoder-4,Housing-4,unresolved
+Motor N20 AliExpress encoder-4,Lid-4,unresolved
+Finger Rod 4x88-2,First Bone Plate Left-1,0.22676
+Finger Rod 4x88-2,First Bone Plate Right-1,0.22676
+Finger Rod 4x88-2,First Bone Plate Left-2,0.22676
+Finger Rod 4x88-2,First Bone Plate Right-2,0.22676
+Finger Rod 4x88-2,First Bone Plate Right-3,0.22676
+Finger Rod 4x88-2,First Bone Plate Left-3,0.22676
+Housing-4,Lid-4,0.0
+Housing-4,Screw M2x8 countersunk-19,5.71382
+Housing-4,Screw M2x8 countersunk-20,5.71384
+Housing-4,Screw M2x8 countersunk-21,5.71383
+Housing-4,Screw M2x8 countersunk-22,5.71385
+Housing-4,Screw M2x8 countersunk-23,5.71383
+Housing-4,Screw M2x8 countersunk-24,5.71384
+Thumb Proximal Plate Right-1,Spacer M2x14-1,0.0
+Thumb Proximal Plate Right-1,Spacer M2x14-2,0.0
+Lid-5,Housing-5,0.0
+Housing-5,Screw M2x8 countersunk-25,5.71383
+Housing-5,Screw M2x8 countersunk-26,5.71384
+Housing-5,Screw M2x8 countersunk-27,5.71383
+Housing-5,Screw M2x8 countersunk-28,5.71384
+Housing-5,Screw M2x8 countersunk-29,5.71384
+Housing-5,Screw M2x8 countersunk-30,5.71385
+Housing-6,Lid-6,0.0
+Housing-6,Screw M2x8 countersunk-31,5.71383
+Housing-6,Screw M2x8 countersunk-32,5.71384
+Housing-6,Screw M2x8 countersunk-33,5.71384
+Housing-6,Screw M2x8 countersunk-34,5.71385
+Housing-6,Screw M2x8 countersunk-35,5.71383
+Housing-6,Screw M2x8 countersunk-36,5.71385
+Motor N20 AliExpress encoder-2,Lid-2,unresolved
+Motor N20 AliExpress encoder-2,Housing-2,unresolved
+Motor N20 AliExpress encoder-1,Housing-1,unresolved
+Motor N20 AliExpress encoder-1,Lid-1,unresolved
+Motor N20 AliExpress encoder-3,Lid-3,unresolved
+Motor N20 AliExpress encoder-3,Housing-3,unresolved
+Wrist Plate-1,Wrist M6x12-1,0.0
+Wrist Plate-1,Wrist M6x12-2,0.0
+Wrist Plate-1,Wrist M6x12-3,0.0
+Wrist Plate-1,Wrist M6x12-4,0.0
+First Bone Plate Left-1,First Bone Spacer-1,0.0
+First Bone Plate Left-1,Eye pin 3x10-1,0.39474
+First Bone Spacer-1,First Bone Plate Right-1,0.0
+First Bone Plate Right-1,Eye pin 3x10-1,0.39474
+Housing-1,Lid-1,0.0
+Housing-1,Screw M2x8 countersunk-1,5.71382
+Housing-1,Screw M2x8 countersunk-2,5.71384
+Housing-1,Screw M2x8 countersunk-3,5.71383
+Housing-1,Screw M2x8 countersunk-4,5.71385
+Housing-1,Screw M2x8 countersunk-5,5.71383
+Housing-1,Screw M2x8 countersunk-6,5.71385
+First Bone Plate Left-2,First Bone Spacer-2,0.0
+First Bone Plate Left-2,Eye pin 3x10-2,0.39474
+Eye bolt M4x40-1,Rod eye spacer-1,0.0
+Eye bolt M4x40-1,Rod eye spacer-2,0.0
+First Bone Plate Right-2,First Bone Spacer-2,0.0
+First Bone Plate Right-2,Eye pin 3x10-2,0.39474
+First Bone Plate Right-3,First Bone Spacer-3,0.0
+First Bone Plate Right-3,Eye pin 3x10-3,0.39474
+First Bone Spacer-3,First Bone Plate Left-3,0.0
+Housing-2,Screw M2x8 countersunk-7,5.71382
+Housing-2,Screw M2x8 countersunk-8,5.71384
+Housing-2,Screw M2x8 countersunk-9,5.71383
+Housing-2,Screw M2x8 countersunk-10,5.71385
+Housing-2,Screw M2x8 countersunk-11,5.71383
+Housing-2,Screw M2x8 countersunk-12,5.71384
+First Bone Plate Left-3,Eye pin 3x10-3,0.39474
+Eye bolt M4x40-2,Rod eye spacer-3,0.0
+Eye bolt M4x40-2,Rod eye spacer-4,0.0
+Housing-3,Screw M2x8 countersunk-13,5.71382
+Housing-3,Screw M2x8 countersunk-14,5.71384
+Housing-3,Screw M2x8 countersunk-15,5.71383
+Housing-3,Screw M2x8 countersunk-16,5.71385
+Housing-3,Screw M2x8 countersunk-17,5.71383
+Housing-3,Screw M2x8 countersunk-18,5.71385
+Little First Bone Spacer-1,Little First Bone Plate Left-1,0.0
+Little First Bone Spacer-1,Little First Bone Plate Right-1,0.0
+Eye bolt M4x40-3,Rod eye spacer-5,0.0
+Eye bolt M4x40-3,Rod eye spacer-6,0.0
+Little First Bone Plate Left-1,Eye pin 3x10-4,0.15943
+Little First Bone Plate Right-1,Eye pin 3x10-4,0.15943
