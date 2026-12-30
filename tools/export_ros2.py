@@ -13,7 +13,7 @@ from scipy.spatial import ConvexHull
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PKG = os.path.join(ROOT, "ros2", "gundam_hand_description")
-HAND = os.path.join(ROOT, "cad", "Iteration 6", "Hand 2.SLDASM")
+HAND = os.path.join(ROOT, "cad", "Hand 2", "Iteration 6", "Hand 2.SLDASM")
 sys.path.insert(0, os.path.join(PKG, "scripts"))
 import hand_kinematics as hk
 

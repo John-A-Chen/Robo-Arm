@@ -1,47 +1,28 @@
-# Robo-Arm: Gundam Hand
+# Four-bar robot hand
 
-A human-size robot hand driven by rigid linkages and visible linear actuators instead of tendons. It started from the four-bar finger in Abdul Wahit et al. (2020) and is being redesigned to beat that finger's range of motion and strength.
+I wanted to see how much of a finger I could move with one motor. Two crossed four-bars couple the middle and end joints to the knuckle. The awkward bit was getting four motors in the palm and still having somewhere to put the thumb.
 
-![Hand 2 fingers closed](renders/hand2/hand2-hero-closed.png)
+[![Hand 3 with the fingers open](cad/Hand%203/Iteration%208/animation/Open.png)](https://john-a-chen.github.io/projects/robo-arm/iteration-8.html)
 
-## How a finger moves
+[Open Iteration 8](cad/Hand%203/Iteration%208/) · [Watch the Blender simulation](cad/Hand%203/Iteration%208/animation/Hand%20Iteration%208.mp4) · [Read the design review](https://john-a-chen.github.io/projects/robo-arm/iteration-8.html)
 
-![One actuator drives all three joints](docs/img/finger-drive.svg)
+I printed an earlier index finger. The current hand is still in SolidWorks. The first bench test is one finger and one actuator.
 
-## First print (3 Dec 2026)
+## How I got here
 
-![Timelapse of the first Iteration 6 index finger printing in black PETG](docs/img/print/index-finger-timelapse.gif)
+| Hand | Files | What changed |
+| --- | --- | --- |
+| Hand 1 | [Iteration 1](cad/Hand%201/Iteration%201/) | I planned to pull tendons with servos in the wrist. The biomedical society was already working on a tendon hand and I wanted to try something else. |
+| Hand 1 | [Iterations 2–5](cad/Hand%201/Servo%20fingers/) | I worked backwards from [Abdul Wahit et al.](https://www.mdpi.com/1424-8220/20/15/4174) to get the finger moving. I kept changing the links but never worked out a palm I liked with all the servos inside. |
+| Hand 2 | [Iteration 6](cad/Hand%202/Iteration%206/) | I redrew the finger around my own hand and modelled the LA-WR linear actuators I found on AliExpress. The [geometry checks](analysis/) show how far each finger can curl. The closed length still dictated the length of the palm. |
+| Hand 3 | [Iteration 7](cad/Hand%203/Iteration%207/) | I designed a short screw actuator and tried a DYNAMIXEL layout for thumb roll. The thumb sat too far forward. |
+| Hand 3 | [Iteration 8](cad/Hand%203/Iteration%208/) | I turned a sixth copy of the actuator across the palm to roll the thumb. It saves buying a separate servo and gives me one drive to develop and test. |
 
-The eight parts of one index finger on a Bambu Lab P1S: black PETG, 0.16 mm adaptive layers, no supports, one frame per layer. Fits and motion are not checked yet. Details are in [docs/print-log.html](docs/print-log.html).
+Some older assemblies still have their working names. Use the folders above for the revision history. Keep the parts with their assemblies and retain [Shared](cad/Shared/) when opening the early fingers.
 
-## Where it stands (3 Dec 2026)
+[Linkage papers and thumb options](https://john-a-chen.github.io/projects/robo-arm/iteration-8.html#papers) · [Actuator design](https://john-a-chen.github.io/projects/robo-arm/actuator.html) · [Pinch and interference checks](https://john-a-chen.github.io/projects/robo-arm/iteration-8.html#pinch)
 
-- **Fingers:** Iteration 6 / Hand 2. Each finger has three joints coupled by two crossed four-bars (LinkPIP and LinkDIP, 6 mm thick), driven by one LA-WR mini linear actuator on a 15.44 mm lever at the knuckle. The index, middle and ring use S25 actuators and the pinky an S20. The middle and pinky have their own phalanx and link lengths, matched to human proportions.
-- **Range (model):** the index, middle and ring reach a 95° knuckle and about 296° of total curl. The paper designed for 285° and measured 225° on its print. The pinky reaches 254°.
-- **Strength (model):** the link holes reach PLA yield at 35 to 45 N at the fingertip, against about 17 N for the earlier 2.5 mm links. The 1.0 mm wire pins (about 4 N) are now the weakest part.
-- **In progress:** palm, fingertips, thumb (an S10 fits for the curl; the swing drive is still open).
-- **Not started:** pins, electronics, firmware, printing the rest of Hand 2, bench tests against the paper.
-
-The plan and status are on [docs/index.html](docs/index.html).
-
-## Documentation
-
-Open these in a browser:
-
-| Page | What it covers |
-|---|---|
-| [docs/index.html](docs/index.html) | Background, status of every workstream, next steps, plan, actuators and wiring |
-| [docs/design.html](docs/design.html) | The finger against Abdul Wahit et al. (2020): mechanism, geometry and SolidWorks sketches, range, FEA, and whether it's stronger |
-| [docs/thumb.html](docs/thumb.html) | Next step: thumb layout to scale with LA-WR actuators |
-| [docs/print-log.html](docs/print-log.html) | Printing the first index finger: slicing settings, screenshots and timelapse |
-| [docs/workspace-3d.html](docs/workspace-3d.html) | All four fingers swept through their curl, in place on the hand |
-| [docs/reading-list.html](docs/reading-list.html) | Related hand papers |
-
-Older working pages are in `docs/archive/`. Render colours are placeholders; the parts are meant to be printed in PA6 or a similar nylon.
-
-## Open, print or re-run it
-
-**CAD:** open `cad/Iteration 6/Hand 2.SLDASM` in SolidWorks. There is no firmware yet, so there is nothing to upload.
+## Hand 2 tools and early prints
 
 **Try the linkage in a browser:** the [finger calculator](https://john-a-chen.github.io/projects/four-bar.html) needs nothing installed.
 
@@ -58,25 +39,3 @@ python fea/fea_link.py 3 16 out/link1a 1.2 0.5
 ```
 
 It writes a picture and a results file to `out/`. The last two numbers are the mesh size in mm: smaller is slower and more accurate.
-
-## Repository structure
-
-```
-cad/Iteration 1..6     SolidWorks parts and assemblies, one folder per iteration (Hand 2 is in Iteration 6)
-cad/Shared             Shared parts: fingertips, the LA-WR mini and Glideforce GF01 actuator libraries
-fea/                   Link FEA scripts (gmsh + scikit-fem) and results
-renders/hand2/         Blender renders, animation (mp4, gif) and the .blend
-docs/                  The pages above (images in docs/img, old pages in docs/archive)
-print/                 Files to print (step/ for Hand 2, stl/ from earlier fingers) and the parts list
-ros2/                  ROS 2 model of the hand, for RViz on Ubuntu
-tools/                 SolidWorks export scripts
-src/                   Firmware (not started)
-```
-
-## Earlier generations
-
-Gen 1 and Gen 2 were single printed fingers driven by a hobby servo. Gen 1 was the proof of concept, with a limited range and awkward linkage angles. Gen 2 reworked the four-bar ratios for a larger, smoother range. Photos are in `docs/` (`GEN1 compare GEN2.jpg`).
-
-## Reference
-
-Abdul Wahit, M. A., Ahmad, S. A., Marhaban, M. H., Wada, C., & Izhar, L. I. (2020). *3D Printed Robot Hand Structure Using Four-Bar Linkage Mechanism for Prosthetic Application.* Sensors, 20(15), 4174. https://www.mdpi.com/1424-8220/20/15/4174

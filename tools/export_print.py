@@ -10,7 +10,7 @@ import pythoncom
 import win32com.client as w
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CAD = os.path.join(ROOT, "cad", "Iteration 6")
+CAD = os.path.join(ROOT, "cad", "Hand 2", "Iteration 6")
 OUT = os.path.join(ROOT, "print")
 STEP = os.path.join(OUT, "step")
 PARTS = ["Base", "Phalanx Proximal", "Phalanx Middle", "Phalanx Distal", "LinkPIP", "LinkDIP"]  # palm not finished
