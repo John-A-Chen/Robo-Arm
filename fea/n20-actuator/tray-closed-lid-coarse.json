@@ -1,0 +1,24 @@
+{
+ "case": "tray-closed-lid-coarse",
+ "part": "Tray+Lid",
+ "tets": 62345,
+ "along_MPa": 9.939288249582475,
+ "along_at": [
+  17.4,
+  -3.9,
+  1.6
+ ],
+ "across_MPa": 6.360090102823135,
+ "across_at": [
+  16.6,
+  -2.9,
+  3.4
+ ],
+ "raw_peak_MPa": [
+  10.213769598309478,
+  6.418436297593922
+ ],
+ "stretch_mm": 0.034224500721192666,
+ "FoS_PLA": 3.92,
+ "FoS_ABS": 4.13
+}

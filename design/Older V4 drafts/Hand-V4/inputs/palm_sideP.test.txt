@@ -1,0 +1,92 @@
+{
+ "title": "Palm, sideP",
+ "inputs": [
+  "20 N"
+ ],
+ "format": "5.0",
+ "target": 2.5,
+ "down": [
+  0,
+  0,
+  0
+ ],
+ "loadDuration": "60 s",
+ "body": "palm",
+ "maxDeflection": "0.5 mm",
+ "clamps": [
+  {
+   "name": "Screw 1",
+   "faces": [
+    [
+     "-133.5 mm",
+     "14.5 mm",
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Screw 2",
+   "faces": [
+    [
+     "-133.5 mm",
+     "-35.5 mm",
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Screw 3",
+   "faces": [
+    [
+     "-133.5 mm",
+     "14.5 mm",
+     "-14.5 mm"
+    ]
+   ]
+  },
+  {
+   "name": "Screw 4",
+   "faces": [
+    [
+     "-133.5 mm",
+     "-35.5 mm",
+     "-14.5 mm"
+    ]
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Knuckle 4",
+   "faces": [
+    [
+     0,
+     "-32.05 mm",
+     0
+    ]
+   ],
+   "force": [
+    "97.5 N",
+    0,
+    0
+   ],
+   "supports": false
+  },
+  {
+   "name": "Knuckle 5",
+   "faces": [
+    [
+     0,
+     "-51 mm",
+     0
+    ]
+   ],
+   "force": [
+    "-97.5 N",
+    "-20.0 N",
+    0
+   ],
+   "supports": false
+  }
+ ]
+}

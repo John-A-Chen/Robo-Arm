@@ -1,0 +1,24 @@
+{
+ "case": "housing-open-lid-fine",
+ "part": "Housing+Lid",
+ "tets": 160174,
+ "along_MPa": 12.46627615647068,
+ "along_at": [
+  10.9,
+  5.3,
+  -3.6
+ ],
+ "across_MPa": 12.436664416157235,
+ "across_at": [
+  44.5,
+  3.3,
+  -5.1
+ ],
+ "raw_peak_MPa": [
+  15.303795081813771,
+  14.757681512646634
+ ],
+ "stretch_mm": 0.17997348273223318,
+ "FoS_PLA": 2.81,
+ "FoS_ABS": 2.57
+}

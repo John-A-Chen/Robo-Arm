@@ -1,0 +1,26 @@
+{
+  "thumb": 34.333594973822784,
+  "index": {
+    "clear_deg": 30.4,
+    "gap": 0.11999874262902223,
+    "next_intersection_deg": 30.5
+  },
+  "common": 34.187607148383,
+  "normal_error_deg": 0,
+  "gap": 0.11999874262901873,
+  "middle": {
+    "clear_deg": 29.4,
+    "gap": 0.17861756533926965,
+    "next_intersection_deg": 29.5
+  },
+  "gauge": {
+    "clear_deg": 26.2,
+    "gap": 0.08486926264932038,
+    "next_intersection_deg": 26.3
+  },
+  "can": {
+    "clear_deg": 8.9,
+    "gap": 0.01164653798852307,
+    "next_intersection_deg": 9.0
+  }
+}

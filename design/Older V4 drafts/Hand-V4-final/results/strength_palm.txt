@@ -1,0 +1,7 @@
+p | palm_fist4 | RESULT ["palm_fist4.test"] FAIL, at a factor of 2.53 against 2.5 and 0.503 mm against 0.5. Its tab says Too flexible. Read its limits, under TEST. | It fails first (layers pull apart) at [-49.9,9.6,11]. It moves at most 0.503 mm.
+p | palm_open4 | RESULT ["palm_open4.test"] FAIL, at a factor of 2.83 against 2.5 and 0.528 mm against 0.5. Its tab says Too flexible. Read its limits, under TEST. | It fails first (layers pull apart) at [-128,13.4,-16.3]. It moves at most 0.528 mm.
+p | palm_pinky160 | RESULT ["palm_pinky160.test"] PASS, at a factor of 3.73 against 2.5 and 0.358 mm against 0.5. Report it as an estimate for one part, not as a fact tha | It fails first (layers pull apart) at [-49.9,-30.6,11]. It moves at most 0.358 mm.
+p | palm_side20 | RESULT ["palm_side20.test"] FAIL, at a factor of at most 2.21 against 2.5 and at least 1.27 mm against 0.5. It's ROUGH. Read its limits, under TEST. | It fails first (layers pull apart) at [-36,9.6,-15.5]. It moves at least 1.27 mm.
+p | palm_sideP | RESULT ["palm_sideP.test"] FAIL, at a factor of 2.47 against 2.5 and 0.752 mm against 0.5. Its tab says Too weak. Read its limits, under TEST. | It fails first (layers pull apart) at [-23.6,-52.1,-16.5]. It moves at most 0.752 mm.
+p | palm_servo8 | RESULT ["palm_servo8.test"] PASS, at a factor of 7.07 against 2.5 and 0.192 mm against 0.5. Report it as an estimate for one part, not as a fact that  | It fails first (layers shear) at [-55,37,-4.6]. It moves at most 0.192 mm.
+lowest free RAM at a start 13.1 GB

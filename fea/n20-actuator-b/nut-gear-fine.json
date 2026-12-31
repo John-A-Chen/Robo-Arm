@@ -1,0 +1,24 @@
+{
+ "case": "nut-gear-fine",
+ "part": "Nut gear 22T printed",
+ "tets": 42903,
+ "along_MPa": 6.771850229715268,
+ "along_at": [
+  33.8,
+  5.0,
+  -0.4
+ ],
+ "across_MPa": 2.6544173055520623,
+ "across_at": [
+  31.2,
+  4.9,
+  0.5
+ ],
+ "raw_peak_MPa": [
+  9.41898378443809,
+  3.6892705459257384
+ ],
+ "stretch_mm": 0.0035435545467377315,
+ "FoS_PLA": 5.76,
+ "FoS_ABS": 6.05
+}

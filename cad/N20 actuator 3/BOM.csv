@@ -1,0 +1,14 @@
+﻿Part,Choose this option,Need for 1 actuator,Need for 5,"Price shown (AUD, 28 Dec 2026, before post)",Link,Check
+N20 gearmotor with encoder,"GA12-N20, 12 V, 600 RPM, 7 PPR Hall encoder, 6-pin plug and cable, 3 mm D shaft 10 mm long",1,5,6.79,https://www.aliexpress.com/item/1005013548635442.html,12 V not confirmed: many listings titled 12 V only sell 6 V
+Motor gear,"0.5 module, 20 teeth, 3 mm bore, steel, M3 set screw and key included",1,5,1.92,https://www.aliexpress.com/item/1005008407357065.html,
+Thrust bearing,"F4-9M, 4 x 9 x 4 mm",1,5,5.79,https://www.aliexpress.com/item/1005008554076927.html,
+Flanged plastic bush,"GFM-0405-04: 4 mm bore, 5.5 mm outside, 9.5 mm flange, 4 mm long",1,5,19.49,https://www.aliexpress.com/item/1005009318881536.html,
+"Brass hex spacer, used as the nut","M4 x 5 mm, female both ends, 5.5 mm across the flats",1,5,2.27,https://www.aliexpress.com/item/1005008798318304.html,
+Hex head screw,"M4 x 30, DIN 933, threaded all the way, stainless",1,5,2.12,https://www.aliexpress.com/item/1005011847568077.html,
+Countersunk hex screws,"M2 x 8, DIN 7991",6,30,2.18,https://www.aliexpress.com/item/1005007156195899.html,
+Rear pin,4 x 16 mm steel dowel,1,5,3.19,https://www.aliexpress.com/item/1005009401701158.html,
+Rod pin,3 x 12 mm steel dowel,1,5,3.19,https://www.aliexpress.com/item/1005009401701158.html,
+"Shim washers, only if there is end play","M4, DIN 988, 0.1 mm thick",0,0,2.60,https://www.aliexpress.com/item/1005012069873254.html,
+"Motor, confirmed 12 V but slow","Waveshare WS-26377, 12 V, 200 RPM, encoder (Core Electronics)",,,14.15,https://core-electronics.com.au/n20-dc-gear-motor-magnetic-hall-encoder-all-metal-gearbox-high-precision-reduction-motor-with-l-shaped-6pin-connector.html,Size not checked against the housing
+"Motor, confirmed 12 V and full speed","Pololu 5213, 12 V, 650 RPM, encoder (Core Electronics)",,,54.72,https://core-electronics.com.au/catalog/product/view/sku/POLOLU-5213,Fits
+"Printed: housing, lid, rod, screw gear 22T","ABS, solid",1,5,,,

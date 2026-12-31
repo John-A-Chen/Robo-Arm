@@ -1,0 +1,24 @@
+{
+ "case": "housing-pull-lid-coarse",
+ "part": "Housing+Lid",
+ "tets": 99545,
+ "along_MPa": 7.3524857629315,
+ "along_at": [
+  34.3,
+  5.2,
+  -3.6
+ ],
+ "across_MPa": 7.498418535809011,
+ "across_at": [
+  35.4,
+  0.2,
+  5.5
+ ],
+ "raw_peak_MPa": [
+  7.816466463335783,
+  7.498418535809011
+ ],
+ "stretch_mm": 0.08204843312555135,
+ "FoS_PLA": 4.67,
+ "FoS_ABS": 4.27
+}

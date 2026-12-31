@@ -1,0 +1,528 @@
+{
+  "roll": {
+    "carrier/palm": [
+      0.7000007629394531,
+      71.0
+    ]
+  },
+  "swing": {
+    "thumb/fixed": [
+      0.7000007629394531,
+      "Carrier",
+      "Palm",
+      72.0
+    ],
+    "thumb/hardware": [
+      0.5104706545132125,
+      "Carrier",
+      "Pivot",
+      126.0
+    ],
+    "thumb/index": [
+      1,
+      "",
+      "",
+      0.0
+    ]
+  },
+  "self": {
+    "fork/plates": [
+      0.40000009536743164,
+      "Pad",
+      "PlateL",
+      0.0
+    ],
+    "carrier/drive": [
+      0.40000009536743164,
+      "Carrier",
+      "PlateL",
+      0.0
+    ]
+  },
+  "insertion": {
+    "gauge": [
+      20.809198464824387,
+      "Pad",
+      "Ball",
+      3
+    ],
+    "can": [
+      3.9522769414710415,
+      "Pad",
+      "Can",
+      0
+    ]
+  },
+  "open": {
+    "thumb/mount": [
+      0.9000015258789062,
+      "Carrier",
+      "Palm",
+      0
+    ],
+    "thumb/hardware": [
+      0.5104707871152748,
+      "Carrier",
+      "Pivot",
+      0
+    ],
+    "thumb/I": [
+      1,
+      "",
+      "",
+      0
+    ],
+    "I/palm": [
+      0.19999933242797852,
+      "PlateL",
+      "Palm",
+      0
+    ],
+    "thumb/M": [
+      1,
+      "",
+      "",
+      0
+    ],
+    "M/palm": [
+      0.20000028610229403,
+      "PlateL",
+      "Palm",
+      0
+    ],
+    "thumb/R": [
+      1,
+      "",
+      "",
+      0
+    ],
+    "R/palm": [
+      0.19999933242797852,
+      "PlateL",
+      "Palm",
+      0
+    ],
+    "thumb/P": [
+      1,
+      "",
+      "",
+      0
+    ],
+    "P/palm": [
+      0.19999933242797852,
+      "PlateL",
+      "Palm",
+      0
+    ],
+    "I/adjacent": [
+      3.5,
+      "Housing",
+      "Lid",
+      0
+    ],
+    "M/adjacent": [
+      3.5,
+      "Housing",
+      "Lid",
+      0
+    ],
+    "R/adjacent": [
+      3.5,
+      "Housing",
+      "Lid",
+      0
+    ]
+  },
+  "index": {
+    "thumb/mount": [
+      0.7000007629394531,
+      "Carrier",
+      "Palm",
+      0
+    ],
+    "thumb/hardware": [
+      0.5104706624749151,
+      "Carrier",
+      "Pivot",
+      0
+    ],
+    "thumb/I": [
+      0.11999874262901873,
+      "Pad",
+      "Tip",
+      12
+    ],
+    "I/palm": [
+      0.19999933242797852,
+      "PlateL",
+      "Palm",
+      0
+    ],
+    "thumb/M": [
+      1,
+      "",
+      "",
+      0
+    ],
+    "M/palm": [
+      0.20000028610229403,
+      "PlateL",
+      "Palm",
+      0
+    ],
+    "thumb/R": [
+      1,
+      "",
+      "",
+      0
+    ],
+    "R/palm": [
+      0.19999933242797852,
+      "PlateL",
+      "Palm",
+      0
+    ],
+    "thumb/P": [
+      1,
+      "",
+      "",
+      0
+    ],
+    "P/palm": [
+      0.19999933242797852,
+      "PlateL",
+      "Palm",
+      0
+    ],
+    "I/adjacent": [
+      3.5,
+      "Housing",
+      "Lid",
+      0
+    ],
+    "M/adjacent": [
+      3.5,
+      "Housing",
+      "Lid",
+      0
+    ],
+    "R/adjacent": [
+      3.5,
+      "Housing",
+      "Lid",
+      0
+    ]
+  },
+  "middle": {
+    "thumb/mount": [
+      0.7000007629394531,
+      "Carrier",
+      "Palm",
+      0
+    ],
+    "thumb/hardware": [
+      0.5104706868339943,
+      "Carrier",
+      "Pivot",
+      0
+    ],
+    "thumb/I": [
+      1,
+      "",
+      "",
+      0
+    ],
+    "I/palm": [
+      0.19999933242797852,
+      "PlateL",
+      "Palm",
+      0
+    ],
+    "thumb/M": [
+      0.17861756533928239,
+      "Pad",
+      "Tip",
+      12
+    ],
+    "M/palm": [
+      0.20000028610229403,
+      "PlateL",
+      "Palm",
+      0
+    ],
+    "thumb/R": [
+      1,
+      "",
+      "",
+      0
+    ],
+    "R/palm": [
+      0.19999933242797852,
+      "PlateL",
+      "Palm",
+      0
+    ],
+    "thumb/P": [
+      1,
+      "",
+      "",
+      0
+    ],
+    "P/palm": [
+      0.19999933242797852,
+      "PlateL",
+      "Palm",
+      0
+    ],
+    "I/adjacent": [
+      3.5,
+      "Housing",
+      "Lid",
+      0
+    ],
+    "M/adjacent": [
+      3.5,
+      "Housing",
+      "Lid",
+      0
+    ],
+    "R/adjacent": [
+      3.5,
+      "Housing",
+      "Lid",
+      0
+    ]
+  },
+  "gauge": {
+    "thumb/mount": [
+      0.7000007629394531,
+      "Carrier",
+      "Palm",
+      0
+    ],
+    "thumb/hardware": [
+      0.5104706641050062,
+      "Carrier",
+      "Pivot",
+      0
+    ],
+    "thumb/I": [
+      1,
+      "",
+      "",
+      0
+    ],
+    "I/palm": [
+      0.19999933242797852,
+      "PlateL",
+      "Palm",
+      0
+    ],
+    "I/object": [
+      0.08486926264932038,
+      "Tip",
+      "Ball",
+      12
+    ],
+    "thumb/M": [
+      1,
+      "",
+      "",
+      0
+    ],
+    "M/palm": [
+      0.20000028610229403,
+      "PlateL",
+      "Palm",
+      0
+    ],
+    "M/object": [
+      20,
+      "",
+      "",
+      0
+    ],
+    "thumb/R": [
+      1,
+      "",
+      "",
+      0
+    ],
+    "R/palm": [
+      0.19999933242797852,
+      "PlateL",
+      "Palm",
+      0
+    ],
+    "R/object": [
+      20,
+      "",
+      "",
+      0
+    ],
+    "thumb/P": [
+      1,
+      "",
+      "",
+      0
+    ],
+    "P/palm": [
+      0.19999933242797852,
+      "PlateL",
+      "Palm",
+      0
+    ],
+    "P/object": [
+      20,
+      "",
+      "",
+      0
+    ],
+    "thumb/object": [
+      0.08493792007606782,
+      "Pad",
+      "Ball",
+      12
+    ],
+    "palm/object": [
+      20,
+      "",
+      "",
+      0
+    ],
+    "I/adjacent": [
+      3.5,
+      "Housing",
+      "Lid",
+      0
+    ],
+    "M/adjacent": [
+      3.5,
+      "Housing",
+      "Lid",
+      0
+    ],
+    "R/adjacent": [
+      3.5,
+      "Housing",
+      "Lid",
+      0
+    ]
+  },
+  "can": {
+    "thumb/mount": [
+      0.7000007629394531,
+      "Carrier",
+      "Palm",
+      0
+    ],
+    "thumb/hardware": [
+      0.510470654638443,
+      "Carrier",
+      "Pivot",
+      0
+    ],
+    "thumb/I": [
+      1,
+      "",
+      "",
+      0
+    ],
+    "I/palm": [
+      0.19999933242797852,
+      "PlateL",
+      "Palm",
+      0
+    ],
+    "I/object": [
+      0.22973575050392497,
+      "Tip",
+      "Can",
+      12
+    ],
+    "thumb/M": [
+      1,
+      "",
+      "",
+      0
+    ],
+    "M/palm": [
+      0.20000028610229403,
+      "PlateL",
+      "Palm",
+      0
+    ],
+    "M/object": [
+      0.20195561691518119,
+      "Tip",
+      "Can",
+      12
+    ],
+    "thumb/R": [
+      1,
+      "",
+      "",
+      0
+    ],
+    "R/palm": [
+      0.19999933242797852,
+      "PlateL",
+      "Palm",
+      0
+    ],
+    "R/object": [
+      0.22920618009629562,
+      "Tip",
+      "Can",
+      12
+    ],
+    "thumb/P": [
+      1,
+      "",
+      "",
+      0
+    ],
+    "P/palm": [
+      0.19999933242797852,
+      "PlateL",
+      "Palm",
+      0
+    ],
+    "P/object": [
+      0.24679186912908233,
+      "Tip",
+      "Can",
+      12
+    ],
+    "thumb/object": [
+      0.15091901832948323,
+      "Pad",
+      "Can",
+      12
+    ],
+    "palm/object": [
+      20,
+      "",
+      "",
+      0
+    ],
+    "I/adjacent": [
+      3.5,
+      "Housing",
+      "Lid",
+      0
+    ],
+    "M/adjacent": [
+      3.5,
+      "Housing",
+      "Lid",
+      0
+    ],
+    "R/adjacent": [
+      3.5,
+      "Housing",
+      "Lid",
+      0
+    ]
+  }
+}

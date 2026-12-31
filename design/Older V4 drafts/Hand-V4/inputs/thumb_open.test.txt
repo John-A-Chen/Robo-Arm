@@ -1,0 +1,104 @@
+{
+ "title": "Thumb base, open",
+ "format": "5.160",
+ "target": 2.5,
+ "maxDeflection": "0.5 mm",
+ "body": "thumb",
+ "inputs": ["100 N"],
+ "partMaterial": "PLA",
+ "madeFor": {
+  "loads": "source=darnwzx2166136261;axis=z;parts=48azf,1,0 svprk,1,1;svprk:contact=-24.5,62.5,-24.5,8.7 -10,57.3,-10,35.2 -12.8,12.8,-12.8,12.8;svprk:material=PLA;100 N @  @ 100=100;svprk:layout=13600,0,-63.2,-12,-10.8,87,67.3,25.6;#=yvj6bi",
+  "touches": "0=1;0:svprk=1;1=1;1:svprk=1;2=1;2:svprk=1;3=1;3:svprk=1;4=0.94;4:svprk=0.94;5=0.78;5:svprk=0.78;6=0;7=0;8=0.78;8:svprk=0.78;9=0;10=0",
+  "strength": "formed=",
+  "answer": "source=darnwzx2166136261;axis=z;solid=2079884785;strength=3157956486;up=[0,0,1];asked=3748022304;seconds=13"
+ },
+ "partBox": [
+  [-24.5,-10,-12.8],
+  [62.53,57.32,12.8]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "loadDuration": "60 s",
+ "clamps": [
+  {
+   "name": "Horn screw 1",
+   "faces": [
+    "horn_screws hole [-1,0,0] from [-24.5,3.09,3.09] to [-21,5.39,5.39] 0t7z-kr0e-314-33ws-npme-@0qid"
+   ]
+  },
+  {
+   "name": "Horn screw 2",
+   "faces": [
+    "horn_screws hole [-1,0,0] from [-24.5,3.09,-5.39] to [-21,5.39,-3.09] 0t7z-bkrc-314-beez-83wj-@js8g"
+   ]
+  },
+  {
+   "name": "Horn screw 3",
+   "faces": [
+    "horn_screws hole [-1,0,0] from [-24.5,-5.39,3.09] to [-21,-3.09,5.39] 0t7z-c520-314-83wj-beez-@jdxf"
+   ]
+  },
+  {
+   "name": "Horn screw 4",
+   "faces": [
+    "horn_screws hole [-1,0,0] from [-24.5,-5.39,-5.39] to [-21,-3.09,-3.09] 0t7z-lbb2-314-npme-33ws-@heea"
+   ]
+  },
+  {
+   "name": "Front pin",
+   "faces": [
+    "bush hole [-1,0,0] from [5,-2.52,-2.52] to [10,2.52,2.52] 0t7z-lpm3-311-@qg0e"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Rear rod 1",
+   "faces": [
+    "rod_r hole [0,0,-1] from [6.06,18.29,-12.8] to [10.16,22.39,-9.2] 0t7z-m3x4-275-w0p1-@1mv2"
+   ],
+   "force": ["-34.8 N","-35.9 N",0],
+   "supports": false
+  },
+  {
+   "name": "Link rod 1",
+   "faces": [
+    "rod_a hole [0,0,-1] from [52.63,40.64,-12.8] to [54.69,42.7,-5.3] 0t7z-m3x4-314-l9rg-@uilr"
+   ],
+   "force": ["-23 N","-39.8 N",0],
+   "supports": false
+  },
+  {
+   "name": "Knuckle 1",
+   "faces": [
+    "rod_k hole [0,0,-1] from [48.31,46.59,-12.8] to [52.39,50.67,-5.3] 0t7z-m3x4-314-h2dy-@r6u9"
+   ],
+   "force": ["55.5 N","77.4 N",0],
+   "supports": false
+  },
+  {
+   "name": "Rear rod 2",
+   "faces": [
+    "rod_r hole [0,0,-1] from [6.06,18.29,9.2] to [10.16,22.39,12.8] 0t7z-bt4j-275-w0p1-@1mv2"
+   ],
+   "force": ["-34.8 N","-35.9 N",0],
+   "supports": false
+  },
+  {
+   "name": "Link rod 2",
+   "faces": [
+    "rod_a hole [0,0,-1] from [52.63,40.64,5.3] to [54.69,42.7,12.8] 0t7z-bt4j-314-l9rg-@uilr"
+   ],
+   "force": ["-23 N","-39.8 N",0],
+   "supports": false
+  },
+  {
+   "name": "Knuckle 2",
+   "faces": [
+    "rod_k hole [0,0,-1] from [48.31,46.59,5.3] to [52.39,50.67,12.8] 0t7z-bt4j-314-h2dy-@r6u9"
+   ],
+   "force": ["55.5 N","77.4 N",0],
+   "supports": false
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "case": "housing-push-coarse",
+ "part": "Housing",
+ "tets": 71041,
+ "along_MPa": 5.3548863040719,
+ "along_at": [
+  4.3,
+  0.2,
+  -3.8
+ ],
+ "across_MPa": 2.5879463138779193,
+ "across_at": [
+  4.7,
+  -0.5,
+  -4.1
+ ],
+ "raw_peak_MPa": [
+  5.3548863040719,
+  2.587946313877919
+ ],
+ "stretch_mm": 0.008745775683917937,
+ "FoS_PLA": 7.28,
+ "FoS_ABS": 7.66
+}

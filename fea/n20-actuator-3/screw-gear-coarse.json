@@ -1,0 +1,24 @@
+{
+ "case": "screw-gear-coarse",
+ "part": "Screw gear 22T printed",
+ "tets": 18131,
+ "along_MPa": 8.08179180295212,
+ "along_at": [
+  12.1,
+  4.9,
+  -0.4
+ ],
+ "across_MPa": 3.1310343780333443,
+ "across_at": [
+  12.1,
+  4.9,
+  -0.4
+ ],
+ "raw_peak_MPa": [
+  9.799396961394374,
+  4.131658009671835
+ ],
+ "stretch_mm": 0.004429137974756791,
+ "FoS_PLA": 4.83,
+ "FoS_ABS": 5.07
+}

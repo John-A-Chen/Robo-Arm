@@ -1,0 +1,78 @@
+index [
+  'No mesh intersection detected in this pose',
+  '0.12 mm',
+  '0.70 mm',
+  '0.0°',
+  '',
+  ''
+]
+open [
+  'No mesh intersection detected in this pose',
+  '57.75 mm',
+  '0.90 mm',
+  '149.0°',
+  '',
+  ''
+]
+443
+middle [
+  'No mesh intersection detected in this pose',
+  '0.18 mm',
+  '0.70 mm',
+  '39.3°',
+  '',
+  ''
+]
+312
+can [
+  'No mesh intersection detected in this pose',
+  '60.38 mm',
+  '0.70 mm',
+  '104.0°',
+  'Object gaps · Thumb 0.15 · Index 0.23 · Middle 0.21 · Ring 0.23 · Little 0.25 mm',
+  ''
+]
+2172
+gauge [
+  'No mesh intersection detected in this pose',
+  '10.17 mm',
+  '0.70 mm',
+  '21.3°',
+  'Object gaps · Thumb 0.09 · Index 0.09 · Middle 41.92 · Ring 51.95 · Little 66.22 mm',
+  ''
+]
+1331
+legacy [
+  'Surface contact · Thumb carrier / Thumb Lid  +  Thumb left plate / Index right plate  + 9 more',
+  '0.00 mm',
+  '0.20 mm',
+  '39.4°',
+  '',
+  ''
+]
+743
+index [
+  'No mesh intersection detected in this pose',
+  '0.12 mm',
+  '0.70 mm',
+  '0.0°',
+  '',
+  ''
+]
+396
+stop [
+  'No mesh intersection detected in this pose',
+  '0.12 mm',
+  '0.70 mm',
+  '0.0°',
+  '',
+  'Last clear 30.4° · Index pad / Thumb pad'
+]
+mobile [
+  'No mesh intersection detected in this pose',
+  '0.12 mm',
+  '0.70 mm',
+  '0.0°',
+  '',
+  'Last clear 30.4° · Index pad / Thumb pad'
+]
